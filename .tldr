@@ -1,0 +1,6155 @@
+{
+	"tldrawFileFormatVersion": 1,
+	"schema": {
+		"schemaVersion": 2,
+		"sequences": {
+			"com.tldraw.store": 5,
+			"com.tldraw.asset": 1,
+			"com.tldraw.camera": 1,
+			"com.tldraw.document": 2,
+			"com.tldraw.instance": 25,
+			"com.tldraw.instance_page_state": 5,
+			"com.tldraw.page": 1,
+			"com.tldraw.instance_presence": 6,
+			"com.tldraw.pointer": 1,
+			"com.tldraw.shape": 4,
+			"com.tldraw.asset.bookmark": 2,
+			"com.tldraw.asset.image": 5,
+			"com.tldraw.asset.video": 5,
+			"com.tldraw.shape.group": 0,
+			"com.tldraw.shape.text": 4,
+			"com.tldraw.shape.bookmark": 2,
+			"com.tldraw.shape.draw": 3,
+			"com.tldraw.shape.geo": 11,
+			"com.tldraw.shape.note": 10,
+			"com.tldraw.shape.line": 5,
+			"com.tldraw.shape.frame": 1,
+			"com.tldraw.shape.arrow": 8,
+			"com.tldraw.shape.highlight": 2,
+			"com.tldraw.shape.embed": 4,
+			"com.tldraw.shape.image": 5,
+			"com.tldraw.shape.video": 4,
+			"com.tldraw.binding.arrow": 1
+		}
+	},
+	"records": [
+		{
+			"x": 3891.8256258822785,
+			"y": 494.84868862957967,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:xXiImwAVDCLdAUZO4ptVv",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAApvAA4AABuxAA4AAAhxgA4zb7UxwA4zcLUxwA4zcbUxwA4QMjUxwA4pctuxAA4X84PRAA4Oc9ISgA4QNBETQA4QNCKTgA4QNDQTwA4QNBVUAA4ps8uUQA4Oc9lUQA4zM6bUQA4883SUQA4rMzSUQA4pcs+UgA4zMo+UgA4QMgIUgA4zcbSUQA4GsWbUQA4zb5lUQA4AAAuUQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aVQtyZXV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4168.814504663262,
+			"y": 618.8989308932372,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:7VwJXX92Yk1isqJOdJVef",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAC4QAA4AAAPRAA4AACUSAA4AAAhSwA4AAAdTgA4AABVUAA4AACbUQA4AACrUgA4AACEUwA4AABKVAA4zT6BVAA4GkXxUwA480mrUgA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0JgSnCUl",
+			"typeName": "shape"
+		},
+		{
+			"x": 3762.6774591463136,
+			"y": 1067.5189915005985,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:psOH3bA3OLfjwNllpqrnK",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zUJuxAA4zEpuxAA441DEyAA43FN3ygA4UFUVzAA4e1aCzAA4OVeCzAA4ilfIzQA4plfIzQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aZ2YCZPV",
+			"typeName": "shape"
+		},
+		{
+			"x": 0,
+			"y": 0,
+			"lastActivityTimestamp": 0,
+			"meta": {},
+			"id": "pointer:pointer",
+			"typeName": "pointer"
+		},
+		{
+			"x": 3757.5795035585543,
+			"y": 576.4159780337275,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:v_GU8jizNHr03J6KBVM8V",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA480lIOQA4pk9IOQA4W1RIOQA4HldIOQA4DFlIOQA4UlpIOQA4YltIOQA4F1xIOQA4RlxIOQA4TVxIOQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aXF5XBiV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4094.0445723506637,
+			"y": 467.659571417896,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:6vgxwEz88w_js_hiitb2H",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb5IOQA4GsVIOQA4zcZIOQA488lIOQA4zMpIOQA4rMxIOQA4hs0PRAA4Oc8PRAA4CdB2RwA449AhSwA4GdFqTAA4T9FETQA4T9GKTgA4T9H2TgA4T9HQTwA4T9GLUAA449D4UAA4dtAuUQA4ps+bUQA4zM6bUQA4882bUQA4hs2bUQA4Gc2bUQA4rMybUQA4zMplUQA488kuUQA4GsmLUAA4zcKKTgA4zT4hSwA4zULDRQA4zUYpvAA4QEjUxwA4GkmdyQA4Gkl3ygA4GkkhxgA4Gkm4QAA4Gkl2RwA4Gkn7SwA4GkmwTQA4GkmKTgA4GkljTwA4GknQTwA4GkljTwA480n2TgA4pUuwTQA4pUtETQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aullRTCV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4100.841804980408,
+			"y": 878.8946347535066,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:B2oeGdUn1Sjnt2q1THMYZ",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAAPRAA4zUIhSwA4zUaKTgA4zUbSUQA4QEgUVAA480l1VQA4P0xqVgA4rExfVwA4rEwBWAA4hk1SWAA4hk17WAA4hk1uWAA4hk1SWAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aeYtWjeV",
+			"typeName": "shape"
+		},
+		{
+			"x": 3368.252413419231,
+			"y": 773.9020689782201,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:3zgTcUtkLmuHFTmzf1CZi",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4Zr2PugA4ZsGPugA4ZsWPugA4DMg9OAA4uMh2QgA4v8r8SAA4DMwuTAA4DMzdTQA4DMzkTwA4ucz1UAA4ucyiUQA4ucx5UgA4ucx8UwA4ucwqVAA4ucyWVAA4ucysVAA4Y8zsVAA4bMsYVQA4v8oYVQA4uMgYVQA4ZsUYVQA4AAAYVQA4wEbBVAA4v0pVVAA4Y0wqVAA4Y0zTUwA4Y0z7UgA4Y0ykUgA4Y0wjUgA4Y0z4UQA4DEyiUQA4bEt2UQA4v0pLUQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aM2OXTUl",
+			"typeName": "shape"
+		},
+		{
+			"x": 2661.3467225864993,
+			"y": 814.373769777879,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:imPslbeCcFtsm0hLMCLEn",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AACFPwA4AACFPwA4AAB2QgA4AACpSQA4AADaTAA4AAA0TgA4AADkTwA4AABIUAA4Zj3KUAA4Zj31UAA4Zj2eUAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "a70o7aJV",
+			"typeName": "shape"
+		},
+		{
+			"x": 2515.648599707727,
+			"y": 889.9209281359317,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:aEcmlcWXRsAKw8oBixPm-",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4ZkGPugA4DUSPugA4wEaPugA4uEiPugA4v0qPugA4uUyPugA4bE+PugA4vFGPugA4jlSPugA4FVePugA4vFmPugA4DFyPugA4Ol2PugA4fl6PugA4gV8KwwA4ImA4xgA4WGA4xgA4XWA4xgA4WmA4xgA4WGA4xgA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aF8soOvV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4347.242950234835,
+			"y": 985.9517020964506,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:782ce_dCsl9wlW2Fw0KF1",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zUZIOQA480lIOQA4pUtIOQA4GU1IOQA4hk1IOQA4801IOQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "alJxbjdV",
+			"typeName": "shape"
+		},
+		{
+			"x": 3903.7208140997814,
+			"y": 996.147613271969,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:qd3xSLwvPAOVNvxOJqckR",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb52wQA4zcJ2wQA4zcZ2wQA4pcspvAA4Gc0PRAA4X87DRQA4ps9uSQA4dtAhSwA4T9HXTAA4htGwTQA4vNH2TgA4vNEeUAA4vNHCUAA4vNEuUQA4vNGbUQA4vNHSUQA4vNE+UgA4GdF0UgA4CdB0UgA4rMx0UgA4zUJ0UgA4pUubUQA4zE7CUAA4pk8eUAA4pk/QTwA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aa1uMsPV",
+			"typeName": "shape"
+		},
+		{
+			"x": 3769.4746917760567,
+			"y": 938.3708247646332,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:_qy1pgSqearsUijCFFB1U",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zUK4QAA4Gkm4QAA4rEy4QAA4OU+4QAA4QFBIOQA4GVFuxAA4hlHUxwA4vFGdyQA4KVJRywA4KVLvzAA4KVI1zgA4KVLozwA4KVLN0AA4KVI60QA4KVIU0gA4KVK30gA481Fa0wA4vFGQ0wA4hlHH0wA4T1H90wA4GVH90wA441D90wA4rFD90wA4CVDH0wA4zE7t0gA4zE460QA4X06CzAA4X064QAA4X07QTwA4X07xUwA4X07HVQA4X056VwA4X057WAA4X072WAA4X05VWQA4X06mWQA4X07CWQA4hk3dWQA4GU3CWQA4GU2mWQA4GU1iWQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aYNeOfzl",
+			"typeName": "shape"
+		},
+		{
+			"x": -560.0284229972733,
+			"y": -415.01217111892265,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:EpIEu5kvNYW6yRJLzNWwI",
+			"type": "text",
+			"props": {
+				"color": "black",
+				"size": "m",
+				"w": 185.97042846679688,
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1,
+				"richText": {
+					"type": "doc",
+					"attrs": {
+						"dir": "auto"
+					},
+					"content": [
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "socket()"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "   ↓"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "bind()"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "   ↓"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "listen()"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "   ↓"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "accept()"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "   ↓"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "recv() / send()"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "   ↓"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "close()"
+								}
+							]
+						}
+					]
+				}
+			},
+			"parentId": "page:page",
+			"index": "a2dtdTUl",
+			"typeName": "shape"
+		},
+		{
+			"x": 3470.7806891757455,
+			"y": 691.6095942176032,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:TvYKWZClg0GBdgvSmE7ps",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AACFPwA4AAAuTAA4AADKUAA4AABAVAA4AAAbVgA4AAD1VwA4AADIWAA4AABqWQA4AADLWQA4AAAWWgA4AAA3WgA4AABCWgA4Zr1MWgA4Zr1CWgA4Zr03WgA4Zr0WWgA4Zr0BWgA4Zr3gWQA4Zr3LWQA4Zr2qWQA4Zr2VWQA4Zr10WQA4Zr1UWQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aPGR75pV",
+			"typeName": "shape"
+		},
+		{
+			"x": -2233.2907828185425,
+			"y": -126.76036408215104,
+			"z": 0.49039265975615415,
+			"meta": {},
+			"id": "camera:page:page",
+			"typeName": "camera"
+		},
+		{
+			"x": 3934.308547626337,
+			"y": 513.5411717077291,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:9mOVN9kDR_cHuYUeySJE8",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zT5IOQA4GklIOQA4zE5IOQA4hlFIOQA4A1NIOQA43FNIOQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "atIPGqoV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4015.8758370304845,
+			"y": 629.0948420687556,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:kbczOj0rONwKCRRt7M0UI",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zcK4QAA4QMjDRQA4P8whSwA4X86wTQA4Oc/QTwA4Oc/CUAA4CdCbUQA4CdB0UgA4CdCrUgA4Oc+EUwA4X87xUwA4hs1KVAA4P8xKVAA4zMpKVAA4GsVKVAA4zUJKVAA4QEhKVAA4zEoUVAA4pUuEUwA4rEzhUgA4GU0IUgA4hk0uUQA4hk3CUAA4hk2LUAA4801VUAA4800eUAA4803CUAA4801lUQA4802rUgA4OU+7UwA4pk9KVAA4CVCBVAA4QFC3VAA4QFBKVAA4QFC7UwA4QFB0UgA4QFDSUQA4QFDCUAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0EFOUHLl",
+			"typeName": "shape"
+		},
+		{
+			"x": 2780.063728066809,
+			"y": 784.6945060568187,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:SA__v_OHP-QUrKeb7jOG2",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4Zr2PugA4DcSPugA4DMiPugA4v8qSRAA4bMtWSgA4bMuKTgA4bMtzUAA4bMvMUQA4bMv7UgA4bMv+UwA4bMuAVAA4bMusVAA4v8rsVAA4ZckYVQA4DMgtVQA4DcQtVQA4Zr0YVQA4uEisVAA4DExVVAA4ZU3+UwA4aE58UwA4FU+kUgA4wk9OUgA4wk/4UQA4wk/MUQA4wk+iUQA4bE92UQA4v052UQA4vE12UQA4bEt2UQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aCvozdyG",
+			"typeName": "shape"
+		},
+		{
+			"x": 4403.320461700187,
+			"y": 464.26095510302423,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:NqZNfb_0-uc-v4MsDKrYH",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAC4QAA4AAB2RwA4AACwTQA4AABjTwA4zb6bUQA4zcKrUgA4GsVOUwA4GsWEUwA4zcbxUwA4GsVOUwA4zcIYUwA4zb7hUgA4GkWrUgA480l0UgA4hk10UgA4KVJ0UgA4JFR0UgA4rFR0UgA4yFQ+UgA4yFQIUgA4rFTSUQA4kVSbUQA4dlRlUQA4dlQuUQA4dlT4UAA4W1TCUAA4QFSLUAA4JFSLUAA43FOLUAA4b1OLUAA4A1OLUAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b03BpgpUG",
+			"typeName": "shape"
+		},
+		{
+			"x": 3292.7052056572466,
+			"y": 808.977526536614,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:6ZItYkP5lunPT8lrmuqOa",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AACFPwA4AAB2QgA4ZkFFRwA4DUQDSwA4DEiETAA4uEiHTQA4EkqKTgA4v0o3TwA4bEs3TwA4DEyNTwA4Y0yNTwA4D02NTwA4ZU2NTwA4vE03TwA4Ek7hTgA4Ek6KTgA4aE40TgA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aKusWn2V",
+			"typeName": "shape"
+		},
+		{
+			"x": 3365.5542670966324,
+			"y": 761.7605587383225,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:1kaUKXQh4tuYcDjUC9qJq",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4Zj2PugA4ZkGFPwA4ZkHsRQA4ZkVWSgA4ZkUuTAA4ZkU0TgA4ZkWNTwA4ZkWeUAA4ZkFLUQA4Zj34UQA4Zr1OUgA4ZsGkUgA4DcTQUgA4Zr15UgA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aNxAKjpV",
+			"typeName": "shape"
+		},
+		{
+			"x": 2707.214666627423,
+			"y": 787.3926276774512,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:87aC0Bk2_bNpiAU7-nnGT",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4Zj2PugA4AACFPwA4ZsVPSAA4uMivSwA4bMuHTQA4DMzhTgA4ucyNTwA4D81IUAA4D80gUQA4D81LUQA4D82iUQA4D834UQA4D80jUgA4D81OUgA4ucx5UgA4Y8ykUgA4v8r7UgA4ZckmUwA4wMZRUwA4DcR8UwA4AADTUwA4ZkEUVAA4DUQqVAA4DEhrVAA4DEisVAA4DEjXVAA4DEgYVQA4DEhDVQA4DEiEVQA4DEiZVQA4ZkXEVQA4DUTaVQA4ZkEFVgA4Zj0FVgA4AADvVQA4AACEVQA4DUTXVAA4wEbTUwA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "a9a1zedl",
+			"typeName": "shape"
+		},
+		{
+			"x": 3381.742947416496,
+			"y": 808.977526536614,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:WJU1-V0Vi9Mt3iKxo6jyo",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4Zj09OAA4DURXwAA4ZkUKwwA4ZkXfxAA4wEZ2yAA4wEbOyQA4uEhBzAA4uEiXzAA4ZUmazQA4ZUnxzQA4EkpHzgA4v0qdzgA4bEtEzQA4bEvtzAA4bEsoywA4Y0x2yAA4Y0yFPwA4Y0z8SAA4Y0yETAA4Y0zhTgA4Y0wdUAA4Y0z1UAA4Y0xLUQA4Y0yeUAA4D02KTgA4Ek4uTAA4aE7sRQA4v04KwwA4bE8jyQA4DFAoywA4Y1BBzAA4jVCXzAA4uVCXzAA45FCXzAA4D1FBzAA4OlEoywA4OlGSxwA4ZVGPugA4ZVFFRwA4ZVGvSwA4vFGHTQA4vFE3TwA4vFEdUAA4vFGeUAA4vFHKUAA4kVH1UAA4kVHKUAA4vFFIUAA4PVI3TwA4aFIxTQA4v1KpSQA4FVN2QgA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aOyKaYzG",
+			"typeName": "shape"
+		},
+		{
+			"x": 3976.791593832201,
+			"y": 605.3043722873954,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:2yOcxYHTVdFeZSEkMGici",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zUJIOQA4zUJIOQA4GkW4QAA4GkXDRQA4GkWUSAA4GkX7SwA4GkWwTQA4GkVjTwA4GkWLUAA4AABlUQA4GsUIUgA4Gsl0UgA488mrUgA4zMrhUgA4pcvhUgA4pcurUgA4pcs+UgA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0DH73fdV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4450.90146349381,
+			"y": 499.9466442173389,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:VlImkrJJjMKS-9RxLPOUI",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zT4pvAA4GkW4QAA4zUZ2RwA480luSQA4P0xISgA4rEz7SwA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b05agll9V",
+			"typeName": "shape"
+		},
+		{
+			"x": -568.631558470677,
+			"y": -593.0337754689646,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:hT4ztgNAjVR26YlCE--9T",
+			"type": "text",
+			"props": {
+				"color": "black",
+				"size": "m",
+				"w": 1190.9389518585467,
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1.0307426460380777,
+				"richText": {
+					"type": "doc",
+					"attrs": {
+						"dir": "auto"
+					},
+					"content": [
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										},
+										{
+											"type": "italic"
+										}
+									],
+									"text": "WebSocket:"
+								},
+								{
+									"type": "text",
+									"text": " A socket is an endpoint for communication between two machines(or programs)."
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									],
+									"text": "IpAddress:"
+								},
+								{
+									"type": "text",
+									"text": " id of the machine."
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										},
+										{
+											"type": "italic"
+										}
+									],
+									"text": "PortNumber:"
+								},
+								{
+									"type": "text",
+									"text": " id of the program."
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										},
+										{
+											"type": "italic"
+										}
+									],
+									"text": "Socket: combination of Ip + Port + Protocol."
+								}
+							]
+						}
+					]
+				}
+			},
+			"parentId": "page:page",
+			"index": "a1jPwZEV",
+			"typeName": "shape"
+		},
+		{
+			"x": 3896.923581470038,
+			"y": 889.0905459290251,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:5fGgkdfOgckyTDuYbT8Mz",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zUIhSwA4GklVUAA4GU0vVAA4GU1PVgA4800OWAA4OU+kWAA4CVA6WQA4CVBwWQA4QFCZWQA4QFC0WQA4QFCZWQA4QFB+WQA4QFBHWQA441AeWQA441ARWQA441ADWQA4GVH2WAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "abpkOzU8",
+			"typeName": "shape"
+		},
+		{
+			"editingShapeId": null,
+			"croppingShapeId": null,
+			"selectedShapeIds": [],
+			"hoveredShapeId": null,
+			"erasingShapeIds": [],
+			"hintingShapeIds": [],
+			"focusedGroupId": null,
+			"meta": {},
+			"id": "instance_page_state:page:page",
+			"pageId": "page:page",
+			"typeName": "instance_page_state"
+		},
+		{
+			"x": 3277.8656479026135,
+			"y": 777.9492390581861,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:T6zKz6MjznrfyeJf6VKWL",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4Zr2PugA4ZsWPugA4DMhFRwA4Y8w0TgA4ucwgUQA4ucz7UgA4ucwqVAA4uczBVAA4bMstVQA4wMaZVQA4ZsWvVQA4Zr2vVQA4DUSvVQA4ZUlDVQA4v0oCVQA4bEuAVAA4DEwUVAA4DEx8UwA4DEz7UgA4DEx5UgA4DExOUgA4bEv4UQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aIrW2j9V",
+			"typeName": "shape"
+		},
+		{
+			"x": 4070.254071453852,
+			"y": 970.6578353331729,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:YFoyGYUdgLRdNKOasJzVu",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb5IOQA4zcJIOQA4zcZIOQA4GslIOQA4pcsPRAA4rMyUSAA4X877SwA4X86wTQA4X87QTwA4X87CUAA4X87SUQA4X84+UgA4hs3hUgA4Gc2EUwA4P8zxUwA4GsllVAA4QMiBVAA4GsWBVAA4zT6BVAA4GkWBVAA480mBVAA4pUuBVAA4GU1KVAA4hk0vVAA4X067UwA4X06EUwA4X05OUwA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "ad1K5N3V",
+			"typeName": "shape"
+		},
+		{
+			"x": 3638.063785019578,
+			"y": 761.7605587383225,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:pwHcO0JMU60QDryqrS9wq",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAB2QgA4DUSSRAA4wEbsRQA4ZUn8SAA4v0qpSQA4bEtWSgA4DEwDSwA4Y0wDSwA4uUwDSwA4D02vSwA4D00uTAA4ZU3aTAA4ZU3dTQA4vE00TgA4vE2KTgA4vE3hTgA4ZU2NTwA4ZU3kTwA4Y0xzUAA4DEwgUQA4ZUn4UQA4uEikUgA4wEZRUwA4Zj3TUwA4AABAVAA4Zr1VVAA4DcSAVAA4ZsWWVAA4ZsWsVAA4wMasVAA4ZsWsVAA4DcSsVAA4ZsGsVAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aSVY2HVV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4180.709817342571,
+			"y": 1004.6442474055033,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:EH-z9N8oCDWjuyWTot2LU",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zT5IOQA4zUJIOQA4GkW4QAA4GkUPRAA4GkV2RwA4GkVISgA4GkX7SwA4GkWwTQA4GkXQTwA4zT7CUAA4zcKbUQA4GsXSUQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aiilI8EV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4583.448308775551,
+			"y": 1008.042863720375,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:tATeb2iQgNpif76vwy8Uk",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb64QAA4zb52RwA4zT5ISgA4zULXTAA4Gkn2TgA4zEqLUAA4GU0uUQA4800IUgA4X04IUgA4zE4+UgA4zE4IUgA4OU9lUQA4pk/CUAA4pk+LUAA4CVD2TgA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "arScgLGV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4224.892016128613,
+			"y": 622.2975783235605,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:ydTp3SfcI6YxJX5KnJ1s7",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zT64QAA4zUIPRAA4GkXDRQA4GkV2RwA4GkWUSAA4GkUhSwA4GkVqTAA4GkUdTgA4GkX2TgA4zb74UAA4QMg+UgA4X85OUwA449CBVAA4htG3VAA4X9IIVQA4ltIIVQA4A9MIVQA4b9MIVQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0L7R70fV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4187.507049972314,
+			"y": 1132.0931370994842,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:KlSFyXMuTo7VAigZbqWE2",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAC4QAA4AADDRQA4AACUSAA4AABISgA4zb7XTAA4zb6KTgA4zb6LUAA4zb4IUgA4zb5OUwA4zb6BVAA4zb4IVQA4GkXHVQA4GkX9VQA4GkUYVgA4GkXiVQA4zUJ1VQA4zT4kVQA4AACcVAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0SH7ZP1V",
+			"typeName": "shape"
+		},
+		{
+			"x": 3964.8962811528922,
+			"y": 1026.7353467985245,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:GWqPQN61B_CB_LrlzXRQ-",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb5IOQA4zT64QAA4GkW4QAA4QEi4QAA4Gkm4QAA480m4QAA4pUtIOQA4P0wpvAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "acjWxbtV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4472.992438425025,
+			"y": 496.54799678701556,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:iCEXhnCWvq101pwDio7Be",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zT5IOQA4zUJIOQA4zUYPRAA4zUZ2RwA4zUb7SwA4zUYdTgA4zUbQTwA4zUZVUAA4QEj4UAA4QEguUQA4QEjCUAA4QEjQTwA4QEjXTAA4QEgPRAA4QEiCzAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b06OPaZUl",
+			"typeName": "shape"
+		},
+		{
+			"x": 4177.311138796796,
+			"y": 974.0565138789478,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:rNsl2rmcWaGgCZ-WVtxCf",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb5IOQA4zcJIOQA4zcZIOQA4QMhIOQA488nDRQA4P8zXTAA4hs1VUAA4X850UgA4X85lVAA4X85aVQA4X840VgA4hs0NVwA4rMzLVwA488kqWAA4zcJuWAA4GkWkWAA480myWAA4P0yyWAA4802yWAA4OU+kWAA4CVCJWAA4QFBSWAA4dlDLVwA4dlAoVwA4dlCFVgA4dlD9VQA4dlB1VQA4dlAIVQA4dlDtVAA4dlC3VAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "ahl28DfV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4529.069949890377,
+			"y": 1001.2455688597283,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:nUiAWEWvG02RRPnUQoMwI",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zT52RwA4zT5ISgA4zT6wTQA4zT7QTwA4AADCUAA4AAD4UAA4zb5lUQA4zb7SUQA4zcIIUgA4GsXSUQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aohkmzFG",
+			"typeName": "shape"
+		},
+		{
+			"x": 4036.2676593815213,
+			"y": 1194.9678811945794,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:zCmQGWvsbOF1fAWhfxXrQ",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAAPRAA4AACUSAA4AADXTAA4AABjTwA4AADCUAA4AACbUQA4AADhUgA4zT5OUwA4GkUUVAA4zUYvVAA4zUZlVAA4QEiBVAA4zEplVAA4rEwUVAA4zE4YUwA4QFB0UgA4T1HSUQA4vFFlUQA481H4UAA481GLUAA481FVUAA481EeUAA481H2TgA481EdTgA481FETQA481FqTAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0O5OG7WV",
+			"typeName": "shape"
+		},
+		{
+			"x": 3893.524902924263,
+			"y": 404.7847962073493,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:unJXFtcHB-AHoXWOCLfa9",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAC4QAA4AAAhSwA4AAAeUAA4zULhUgA4zULSVAA4zUL9VQA4zUIoVwA4zUIBWAA4zUIqWAA4zUJSWAA4zUJgWAA4GkVSWAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aW1thBrV",
+			"typeName": "shape"
+		},
+		{
+			"x": 2757.129731344381,
+			"y": 767.1567772776217,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:YgCI8BJppl4p-EQjPm4hF",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4Zj09OAA4ZkE9OAA4DUQ9OAA4wEY9OAA4uEh2QgA4uEiSRAA4uEhPSAA4uEipSQA4wEavSwA4ZkXaTAA4AADhTgA4ZsFIUAA4wMaeUAA4ZclLUQA4Esp2UQA4DMj1UAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aDjhqbhV",
+			"typeName": "shape"
+		},
+		{
+			"x": 3903.7208140997814,
+			"y": 630.7941502261915,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:EhH9AFn5kHM69cKX758yd",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zT64QAA4zUIPRAA4zUKUSAA4zUIhSwA4zUJETQA4zUKKTgA4zUL2TgA4zT7QTwA4zT4dTgA4zT77SwA4zT52RwA4zT52wQA4zT7UxwA4zT6dyQA4zT53ygA4zUJRywA4zUIVzAA4GkWCzAA4zUbvzAA4zEpczQA4GU3IzQA4803IzQA4OU+izgA4pk+izgA4CVCizgA4dlCizgA4rFA1zgA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0BRNSqbV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4314.955939666295,
+			"y": 496.54799678701556,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:safwtjkoiTqG7-VQnrX4S",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAC4QAA4AACUSAA4AAD7SwA4AACwTQA4zT5jTwA4zULQTwA4GkUeUAA4QEiLUAA4zEoeUAA4P0z2TgA4P0wdTgA4rExqTAA4rEyUSAA4rEwpvAA4rExuxAA4rEzEyAA4rEydyQA4rEzUxwA4rEy4QAA4rEywTQA4rExlUQA4rEzxUwA4rEx1VQA4rEzXVgA4rEzLVwA4rEwqWAA4rEx7WAA4rEyJWAA4P0yWWAA4pUuWWAA4zEqWWAA480mWWAA4zUaWWAA4zUJ7WAA4zT4qWAA4zcKwVwA4zcIoVwA4zcLXVgA4zcJqVgA4zcI0VgA4zT7iVQA4QEh1VQA480laVQA4P0wIVQA4zE6cVAA4pk9lVAA4QFBKVAA4dlAvVAA4dlAUVAA4rFC7UwA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b017UvoOl",
+			"typeName": "shape"
+		},
+		{
+			"x": 4396.5231046086365,
+			"y": 467.659571417896,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:egeXdJ5JfkCYIvO8_4zo3",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb64QAA4zcIPRAA4GsXDRQA4zcaUSAA4zcZuSQA4zcZISgA4zcbXTAA4zcYdTgA4zcZjTwA4zcaLUAA4zcYuUQA4zcbSUQA4zcZ0UgA4zcbhUgA4GsWEUwA4zcK7UwA4zb7xUwA4zT7xUwA4GkW7UwA4zUZOUwA4QEirUgA4GkkIUgA480nSUQA480llUQA480kuUQA480n4UAA480mLUAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b02BUuCLG",
+			"typeName": "shape"
+		},
+		{
+			"x": 3968.2949596986673,
+			"y": 1228.9542932669096,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:ZAmsFLGVQxey0oV53bWGc",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb4pvAA4QMgpvAA4rMwpvAA4Oc+4QAA4dtCUSAA449AhSwA449CwTQA4GdEeUAA4GdH4UAA4GdFlUQA4GdEIUgA4GdE+UgA449CrUgA4dtCrUgA4ps+rUgA4hs0+UgA488llUQA4zcJVUAA4GkWKTgA4QEhETQA4GkkhSwA4GkluSQA4zErDRQA4zEqUSAA4zEr7SwA4zErXTAA4zEpETQA4zEodTgA4pUvXTAA4P0xuSQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0MrUjwNG",
+			"typeName": "shape"
+		},
+		{
+			"x": 4197.702961147833,
+			"y": 486.3520856114971,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:IPcqIKiu1xMnbP0I6XMo_",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb4PRAA4zcJ2RwA4GsUhSwA4GsWwTQA4GsVjTwA4GsUeUAA4GsXCUAA4zcL4UAA4zb4uUQA4zUIuUQA4zUYuUQA4QEguUQA4zErCUAA4hk1jTwA4OU8dTgA4pk9qTAA4CVAhSwA4QFBISgA4QFBuSQA4QFBISgA4dlDXTAA4rFAdTgA4rFD2TgA441DQTwA4T1FVUAA4hlGLUAA481H4UAA4X1L4UAA4b1P4UAA4QFT4UAA441T4UAA4NFWLUAA4a1UeUAA4oVVjTwA4vFUdTgA4vFVETQA4vFXXTAA4vFVqTAA4vFX7SwA4vFVISgA4vFVuSQA4vFWUSAA4vFV2RwA4vFUPRAA4vFW4QAA4oVVIOQA4hlVIOQA4a1VIOQA4NFUPRAA4/lR2RwA441RISgA4yFSwTQA4yFT2TgA4yFTQTwA4yFSLUAA4yFTCUAA4/lQuUQA4GVUuUQA4NFUuUQA4a1UuUQA4hlUuUQA4vFUuUQA411XCUAA411VVUAA411VjTwA411WKTgA411WwTQA411XXTAA411UhSwA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "azJ50HuV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4508.6781275393405,
+			"y": 1001.2455688597283,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:r0PXuFQ-1OGT--i7EVPdz",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb4pvAA4GsVIOQA4GsW4QAA4zcaUSAA4zcbXTAA4zcYeUAA4zcZlUQA4zcbhUgA4zca7UwA4AACcVAA4GkXSVAA480kkVQA4P0wkVQA4GU0kVQA4zE4kVQA4pk8IVQA4QFC3VAA4dlBlVAA4rFCEUwA4rFCrUgA4rFCbUQA4rFD4UAA4rFBVUAA4rFDQTwA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "anH09KTV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4131.429538506963,
+			"y": 996.147613271969,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:0cnWLEfz3UAKeIOVQd1i5",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAC4QAA4AADDRQA4AAAhSwA4AACwTQA4AAAeUAA4AAD4UAA4GkUIUgA4GkV0UgA4zUarUgA4zUZ0UgA4zUbSUQA4zUbCUAA4zUZjTwA4zUbXTAA4zUZuSQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "afR3UlPG",
+			"typeName": "shape"
+		},
+		{
+			"x": 4639.525820240902,
+			"y": 992.7489969570973,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:pVOo6ZXoOjVeWIcbM48J_",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAAPRAA4AAB2RwA4AAAhSwA4AACwTQA4AABjTwA4AAD4UAA4AAA+UgA4AAC7UwA4AACBVAA4AADSVAA4AAAkVQA4AABaVQA4AACQVQA4AACsVQA4zT7HVQA4zUKQVQA4zUI/VQA4zULtVAA4zUKcVAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "asQ3AsqV",
+			"typeName": "shape"
+		},
+		{
+			"x": 2811.0919661413054,
+			"y": 788.7416761367845,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:rZ-sztS3RToWr7gjNsSPg",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4Zj2PugA4ZkGPugA4DUSPugA4wEY9OAA4uEh2QgA4ZUnsRQA4Ekr8SAA4v0qETAA4v0rdTQA4v0rkTwA4v0rKUAA4v0pLUQA4v0qiUQA4v0rMUQA4Ekr4UQA4ZUl2UQA4ZUmeUAA4bEs3TwA4vE0uTAA4aE6pSQA4wk9FRwA4N1CSRAA4jVCFPwA4uVCFPwA45FD8SAA45FCETAA45FAdUAA45FAjUgA45FB8UwA45FBAVAA45FBrVAA45FCsVAA45FDBVAA4uVDXVAA4jVCsVAA4jVCAVAA4jVBVVAA4jVBAVAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aE6BuhLV",
+			"typeName": "shape"
+		},
+		{
+			"x": 2728.79954078462,
+			"y": 769.8548988982543,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:MlViEYr0HJk3_C4j2uSkN",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AACPugA4DUSPugA4EkqPugA4D02PugA4FU+PugA4Y1CPugA45FCPugA4OlFXwAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aB8T4dbV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4122.932904373429,
+			"y": 374.19706268079386,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:Qm7WCcXxR2PlgKRHUOSbF",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AACUSAA4AAAdTgA4AADhUgA4AAA/VQA4AADyVgA4AADnVwA4AABSWAA4AACWWAA4AACkWAA4AAC/WAA4AACkWAA4AACJWAA4AABuWAA4AABSWAA4AAA3WAA4AAAOWAA4AAABWAA4AADnVwA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "av4OTBKV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4534.167905478136,
+			"y": 471.0582188482194,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:av4TXWLm9R-kxgAxaOdAh",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb4pvAA4GsUpvAA4Gsm4QAA4zMp2RwA4P8xuSQA4Gc1ETQA4X85jTwA4X86LUAA4X874UAA4X86bUQA4X87SUQA4X84IUgA4X850UgA4882rUgA4hs3hUgA4P8zhUgA4pcvhUgA4GskYUwA4QMgYUwA4GsVOUwA4zcKEUwA4zb4UVAA4AABKVAA4AACBVAA4AADSVAA4AAAIVQA4AAAkVQA4zb5aVQA4zcJ1VQA4zcZ1VQA4QMhaVQA4QMjSVAA4QMjxUwA4QMirUgA4zcIeUAA4GkWUSAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b08x7xKzl",
+			"typeName": "shape"
+		},
+		{
+			"x": 4139.926172640497,
+			"y": 634.1927976565149,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:nWy_v1wvnjBIWPqkj5fuD",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAC4QAA4AADDRQA4AACUSAA4zT77SwA4GkWwTQA480lVUAA4pUv4UAA4rExlUQA4GU2bUQA4GU34UAA4GU1VUAA4GU1jTwA4hk2wTQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0IxxwlDV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4418.614328463464,
+			"y": 999.546291817744,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:hIldSo2fP44Gnuj2mtlw-",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zT4pvAA4GkVIOQA4Gkl2RwA4zEohSwA4P0xETQA4GU3QTwA4hk3CUAA4hk1lUQA4hk0+UgA4hk10UgA4hk3hUgA4hk0YUwA4hk0+UgA4X07CUAA4pk9jTwA4CVDXTAA4rFAhSwA441DDRQA4GVEPRAA4T1EPRAA4hlEPRAA481EPRAA4KVIPRAA4llJuSQA4llJETQA4zFJjTwA4zFJlUQA4b1OrUgA4b1O7UwA4b1MvVAA4b1NKVAA4plNlVAA4plMUVAA4plNOUwA4plN0UgA4plMIUgA4plObUQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "am09YCaV",
+			"typeName": "shape"
+		},
+		{
+			"x": 3794.9644697148533,
+			"y": 520.3384665683758,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:oTgTdMQq01d8Rq_dYKpRT",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zT64QAA4zUa4QAA4P0y4QAA4GU24QAA4OU+4QAA4dlC4QAA441C4QAA4vFF2wQA4KVLEyAA4A1NczQA4A1Mq0AA4OVNx0QA4OVMk0wA4OVNQ1AA4OVPz1AA4OVMq1QA4OVN71QA4OVPo1QA4A1MD1gA4llID1gA4X1ID1gA4vFED1gA4hlED1gA441AD1gA4QFB71QA4X05Q1AA4GU1x0QA4GU2izgA4P0x2wQA4P0whSwA4P0zQTwA4P0zSUQA4P0wYUwA4P0xKVAA4P0yBVAA4P0zSVAA4P0ztVAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aT6vFRzl",
+			"typeName": "shape"
+		},
+		{
+			"x": 4134.828217052738,
+			"y": 941.769441079505,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:aSElZP2xRSBxn2adWpXJK",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb64QAA4zb4PRAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "agt7viKV",
+			"typeName": "shape"
+		},
+		{
+			"x": 3327.780712619572,
+			"y": 783.3454575974853,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:6JL675vnpM8ITC2hBrFTR",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AACFPwA4Zr12QgA4Zr1FRwA4Zr0DSwA4Zr3dTQA4Zr0dUAA4Zr12UQA4ZsHQUgA4ZsH+UwA4ZsFVVAA4ZsGWVAA4ZsGsVAA4ZsHBVAA4Zr2WVAA4Zj1VVAA4ZkEUVAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aL9HAiUl",
+			"typeName": "shape"
+		},
+		{
+			"x": 4557.958530836754,
+			"y": 394.58888503183084,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:wUfuKqOkWmUXyoG-oH9Se",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAC4QAA4AACUSAA4AAAhSwA4GkVjTwA4zUYuUQA4zUZOUwA4GkntVAA4GklqVgA4GknLVwA480lFWAA480mJWAA480mWWAA480luWAA480k3WAA480kBWAA480lfVwA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b09V8XNcV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4223.192739086629,
+			"y": 630.7941502261915,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:r53RRJXRCQ08uy8mkQCYM",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAC4QAA4zb64QAA4zcK4QAA4GsW4QAA4Gsl2RwA4GskhSwA488kdTgA488nQTwA488kuUQA488mbUQA488l0UgA488mrUgA4GskYUwA4zcZOUwA4GsWEUwA4zb6EUwA4zT6EUwA4GkVOUwA4QEjhUgA4GkmrUgA4Gkk+UgA4GkmbUQA480kuUQA480mLUAA480nQTwA4pUsdTgA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0KyHXolV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4296.263394357243,
+			"y": 423.47731040095033,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:-WL_yLUYyVlTfR9cUYXzc",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb52RwA4zb77SwA4zb6KTgA4zb74UAA4zb6EUwA4zb7tVAA4zb7iVQA4zb5qVgA4zb7XVgA4AAANVwA4zT68VgA4zUKgVgA4GkVPVgA4zUYYVgA4QEjiVQA4GknHVQA480msVQA4zEqQVQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b00ONaBPV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4265.675660830687,
+			"y": 994.4483362299848,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:j3A3shUxRDFjRf6am-_5-",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zT64QAA4zULDRQA4zUZISgA4QEiwTQA4Gkn4UAA4pUvSUQA4pUurUgA4pUtOUwA4pUu7UwA4pUsvVAA4pUtKVAA4zEplVAA4zEpKVAA4zEqEUwA4zEp0UgA4P0zSUQA4rEzCUAA4GU1VUAA4803QTwA4X04eUAA4zE5VUAA4OU/4UAA4QFAIUgA4dlCrUgA4rFCEUwA441BKVAA4T1G3VAA4vFEkVQA481E/VQA481FaVQA481HtVAA481GcVAA481EUVAA481E+UgA481HCUAA481EdTgA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "ajUGnrCl",
+			"typeName": "shape"
+		},
+		{
+			"x": 4107.639037610151,
+			"y": 618.8989308932372,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:urgRjcDJKtRLNHWQFvvl3",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zT5IOQA4zUIPRAA4zUJ2RwA4zUJISgA4zULXTAA4zUIdTgA4zULQTwA4zUKLUAA4AAD4UAA4zb6bUQA4zcLSUQA4zT5lUQA4zUbCUAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0HDUZF0l",
+			"typeName": "shape"
+		},
+		{
+			"x": 4063.4568388241087,
+			"y": 623.9968864809964,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:GXaqTgQbC_FwtZmN-oTmC",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0FpzT7Fl",
+			"typeName": "shape"
+		},
+		{
+			"x": 1116.6404822343607,
+			"y": -682.952278619671,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:9ZcXQYiWWtoi8fvBappep",
+			"type": "text",
+			"props": {
+				"color": "black",
+				"size": "m",
+				"w": 1095.475411358557,
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": false,
+				"scale": 1,
+				"richText": {
+					"type": "doc",
+					"attrs": {
+						"dir": "auto"
+					},
+					"content": [
+						{
+							"type": "heading",
+							"attrs": {
+								"dir": "auto",
+								"level": 1
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									],
+									"text": "Full Explanation of Your Server Code"
+								}
+							]
+						},
+						{
+							"type": "heading",
+							"attrs": {
+								"dir": "auto",
+								"level": 2
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									],
+									"text": "1️⃣ Include headers"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "#include <iostream> #include <sys/types.h> #include <sys/socket.h> #include <netdb.h> #include <arpa/inet.h> #include <unistd.h> #include <string.h> #include <errno.h> "
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "Each header provides specific functionality:"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "HeaderPurpose"
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "<iostream>"
+								},
+								{
+									"type": "text",
+									"text": "For C++ input/output ("
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "std::cout"
+								},
+								{
+									"type": "text",
+									"text": ", "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "std::cerr"
+								},
+								{
+									"type": "text",
+									"text": ")"
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "<sys/types.h>"
+								},
+								{
+									"type": "text",
+									"text": "Defines data types used in sockets, e.g., "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "socklen_t<sys/socket.h>"
+								},
+								{
+									"type": "text",
+									"text": "Core socket functions: "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "socket()"
+								},
+								{
+									"type": "text",
+									"text": ", "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "bind()"
+								},
+								{
+									"type": "text",
+									"text": ", "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "listen()"
+								},
+								{
+									"type": "text",
+									"text": ", "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "accept()"
+								},
+								{
+									"type": "text",
+									"text": ", "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "send()"
+								},
+								{
+									"type": "text",
+									"text": ", "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "recv()<netdb.h>"
+								},
+								{
+									"type": "text",
+									"text": "Network database functions: "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "getnameinfo()"
+								},
+								{
+									"type": "text",
+									"text": ", "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "getaddrinfo()<arpa/inet.h>"
+								},
+								{
+									"type": "text",
+									"text": "IP conversion functions: "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "inet_pton()"
+								},
+								{
+									"type": "text",
+									"text": ", "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "inet_ntop()"
+								},
+								{
+									"type": "text",
+									"text": ", byte-order conversion functions ("
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "htons()"
+								},
+								{
+									"type": "text",
+									"text": ", "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "ntohs()"
+								},
+								{
+									"type": "text",
+									"text": ")"
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "<unistd.h>"
+								},
+								{
+									"type": "text",
+									"text": "POSIX functions: "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "close()"
+								},
+								{
+									"type": "text",
+									"text": ", "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "read()"
+								},
+								{
+									"type": "text",
+									"text": ", "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "write()<string.h>"
+								},
+								{
+									"type": "text",
+									"text": "C string functions: "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "memset()"
+								},
+								{
+									"type": "text",
+									"text": ", "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "strlen()<errno.h>"
+								},
+								{
+									"type": "text",
+									"text": "For error numbers ("
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "errno"
+								},
+								{
+									"type": "text",
+									"text": ") when system calls fail"
+								}
+							]
+						},
+						{
+							"type": "heading",
+							"attrs": {
+								"dir": "auto",
+								"level": 2
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									],
+									"text": "2️⃣ Create a socket"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "int listening = socket(AF_INET, SOCK_STREAM, 0); if (listening == -1) {     std::cerr << \"Can't create socket: \" << strerror(errno) << std::endl;     return -1; } "
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														},
+														{
+															"type": "code"
+														}
+													],
+													"text": "socket()"
+												},
+												{
+													"type": "text",
+													"text": " creates a communication endpoint."
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Parameters:"
+												}
+											]
+										},
+										{
+											"type": "bulletList",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "listItem",
+													"attrs": {
+														"dir": "auto"
+													},
+													"content": [
+														{
+															"type": "paragraph",
+															"attrs": {
+																"dir": "auto"
+															},
+															"content": [
+																{
+																	"type": "text",
+																	"marks": [
+																		{
+																			"type": "code"
+																		}
+																	],
+																	"text": "AF_INET"
+																},
+																{
+																	"type": "text",
+																	"text": " → IPv4 internet protocols"
+																}
+															]
+														}
+													]
+												},
+												{
+													"type": "listItem",
+													"attrs": {
+														"dir": "auto"
+													},
+													"content": [
+														{
+															"type": "paragraph",
+															"attrs": {
+																"dir": "auto"
+															},
+															"content": [
+																{
+																	"type": "text",
+																	"marks": [
+																		{
+																			"type": "code"
+																		}
+																	],
+																	"text": "SOCK_STREAM"
+																},
+																{
+																	"type": "text",
+																	"text": " → TCP (connection-oriented)"
+																}
+															]
+														}
+													]
+												},
+												{
+													"type": "listItem",
+													"attrs": {
+														"dir": "auto"
+													},
+													"content": [
+														{
+															"type": "paragraph",
+															"attrs": {
+																"dir": "auto"
+															},
+															"content": [
+																{
+																	"type": "text",
+																	"marks": [
+																		{
+																			"type": "code"
+																		}
+																	],
+																	"text": "0"
+																},
+																{
+																	"type": "text",
+																	"text": " → Use default protocol (TCP)"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Returns a "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "file descriptor"
+												},
+												{
+													"type": "text",
+													"text": ", which is an integer representing the socket."
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "If it fails, it returns "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "-1"
+												},
+												{
+													"type": "text",
+													"text": " and sets "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "errno"
+												},
+												{
+													"type": "text",
+													"text": "."
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "strerror(errno)"
+												},
+												{
+													"type": "text",
+													"text": " prints a human-readable error message."
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "heading",
+							"attrs": {
+								"dir": "auto",
+								"level": 2
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									],
+									"text": "3️⃣ Allow reuse of address"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "int opt = 1; setsockopt(listening, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt)); "
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "setsockopt()"
+												},
+												{
+													"type": "text",
+													"text": " allows modifying socket options."
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "SO_REUSEADDR"
+												},
+												{
+													"type": "text",
+													"text": " lets you "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "reuse the port immediately"
+												},
+												{
+													"type": "text",
+													"text": " after restarting the server."
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Without it, sometimes the OS keeps the port in "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "TIME_WAIT"
+												},
+												{
+													"type": "text",
+													"text": " state and you can’t bind to it again immediately."
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "heading",
+							"attrs": {
+								"dir": "auto",
+								"level": 2
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									],
+									"text": "4️⃣ Bind socket to IP and port"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "struct sockaddr_in hint; hint.sin_family = AF_INET; hint.sin_port = htons(54000); inet_pton(AF_INET, \"0.0.0.0\", &hint.sin_addr);  bind(listening, (struct sockaddr*)&hint, sizeof(hint)); "
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "sockaddr_in"
+												},
+												{
+													"type": "text",
+													"text": " is a "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "C struct"
+												},
+												{
+													"type": "text",
+													"text": " that stores address info."
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Fields:"
+												}
+											]
+										},
+										{
+											"type": "bulletList",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "listItem",
+													"attrs": {
+														"dir": "auto"
+													},
+													"content": [
+														{
+															"type": "paragraph",
+															"attrs": {
+																"dir": "auto"
+															},
+															"content": [
+																{
+																	"type": "text",
+																	"marks": [
+																		{
+																			"type": "code"
+																		}
+																	],
+																	"text": "sin_family"
+																},
+																{
+																	"type": "text",
+																	"text": " → must be "
+																},
+																{
+																	"type": "text",
+																	"marks": [
+																		{
+																			"type": "code"
+																		}
+																	],
+																	"text": "AF_INET"
+																},
+																{
+																	"type": "text",
+																	"text": " for IPv4"
+																}
+															]
+														}
+													]
+												},
+												{
+													"type": "listItem",
+													"attrs": {
+														"dir": "auto"
+													},
+													"content": [
+														{
+															"type": "paragraph",
+															"attrs": {
+																"dir": "auto"
+															},
+															"content": [
+																{
+																	"type": "text",
+																	"marks": [
+																		{
+																			"type": "code"
+																		}
+																	],
+																	"text": "sin_port"
+																},
+																{
+																	"type": "text",
+																	"text": " → port number in "
+																},
+																{
+																	"type": "text",
+																	"marks": [
+																		{
+																			"type": "bold"
+																		}
+																	],
+																	"text": "network byte order"
+																},
+																{
+																	"type": "text",
+																	"text": " ("
+																},
+																{
+																	"type": "text",
+																	"marks": [
+																		{
+																			"type": "code"
+																		}
+																	],
+																	"text": "htons()"
+																},
+																{
+																	"type": "text",
+																	"text": " converts host → network)"
+																}
+															]
+														}
+													]
+												},
+												{
+													"type": "listItem",
+													"attrs": {
+														"dir": "auto"
+													},
+													"content": [
+														{
+															"type": "paragraph",
+															"attrs": {
+																"dir": "auto"
+															},
+															"content": [
+																{
+																	"type": "text",
+																	"marks": [
+																		{
+																			"type": "code"
+																		}
+																	],
+																	"text": "sin_addr"
+																},
+																{
+																	"type": "text",
+																	"text": " → IP address"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "\"0.0.0.0\""
+												},
+												{
+													"type": "text",
+													"text": " → listen on all interfaces"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "bind()"
+												},
+												{
+													"type": "text",
+													"text": " attaches the socket to the IP and port."
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "heading",
+							"attrs": {
+								"dir": "auto",
+								"level": 2
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									],
+									"text": "5️⃣ Listen for incoming connections"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "listen(listening, 10); "
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "listen()"
+												},
+												{
+													"type": "text",
+													"text": " turns the socket into a "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "passive socket"
+												},
+												{
+													"type": "text",
+													"text": " that waits for connections."
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Second parameter: backlog queue length (max pending connections)."
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "heading",
+							"attrs": {
+								"dir": "auto",
+								"level": 2
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									],
+									"text": "6️⃣ Accept a client"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "struct sockaddr_in client; socklen_t clientSize = sizeof(client); int clientSocket = accept(listening, (struct sockaddr*)&client, &clientSize); "
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "accept()"
+												},
+												{
+													"type": "text",
+													"text": " waits for a client to connect."
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Returns a "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "new socket descriptor"
+												},
+												{
+													"type": "text",
+													"text": " ("
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "clientSocket"
+												},
+												{
+													"type": "text",
+													"text": ") for "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "communication with that client"
+												},
+												{
+													"type": "text",
+													"text": "."
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "The original "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "listening"
+												},
+												{
+													"type": "text",
+													"text": " socket continues to listen (but here we close it because we handle one client)."
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "heading",
+							"attrs": {
+								"dir": "auto",
+								"level": 2
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									],
+									"text": "7️⃣ Get client info"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "char host[NI_MAXHOST]; char service[NI_MAXSERV]; memset(host, 0, NI_MAXHOST); memset(service, 0, NI_MAXSERV);  int result = getnameinfo((struct sockaddr*)&client, clientSize,                          host, NI_MAXHOST,                          service, NI_MAXSERV, 0); "
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "getnameinfo()"
+												},
+												{
+													"type": "text",
+													"text": " converts the client’s address into a "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "hostname"
+												},
+												{
+													"type": "text",
+													"text": " and "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "service/port string"
+												},
+												{
+													"type": "text",
+													"text": "."
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "host"
+												},
+												{
+													"type": "text",
+													"text": " → client IP or hostname"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "service"
+												},
+												{
+													"type": "text",
+													"text": " → port number as string"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "If it fails, fallback using:"
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "inet_ntop(AF_INET, &client.sin_addr, host, NI_MAXHOST); "
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "ntohs(client.sin_port)"
+												},
+												{
+													"type": "text",
+													"text": " converts the port number from "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "network byte order to host byte order"
+												},
+												{
+													"type": "text",
+													"text": "."
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "heading",
+							"attrs": {
+								"dir": "auto",
+								"level": 2
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									],
+									"text": "8️⃣ Receive messages and echo back"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "char buf[4096]; int bytesReceived;  while (1) {     memset(buf, 0, 4096);     bytesReceived = recv(clientSocket, buf, 4096, 0);      if (bytesReceived "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "highlight"
+										},
+										{
+											"type": "code"
+										}
+									],
+									"text": " -1)         break;      if (bytesReceived "
+								},
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": " 0)         break;      for (int i = 0; i < bytesReceived; ++i)         std::cout << buf[i];      send(clientSocket, buf, bytesReceived, 0); } "
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														},
+														{
+															"type": "code"
+														}
+													],
+													"text": "recv()"
+												},
+												{
+													"type": "text",
+													"text": ":"
+												}
+											]
+										},
+										{
+											"type": "bulletList",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "listItem",
+													"attrs": {
+														"dir": "auto"
+													},
+													"content": [
+														{
+															"type": "paragraph",
+															"attrs": {
+																"dir": "auto"
+															},
+															"content": [
+																{
+																	"type": "text",
+																	"text": "Reads data from the client socket."
+																}
+															]
+														}
+													]
+												},
+												{
+													"type": "listItem",
+													"attrs": {
+														"dir": "auto"
+													},
+													"content": [
+														{
+															"type": "paragraph",
+															"attrs": {
+																"dir": "auto"
+															},
+															"content": [
+																{
+																	"type": "text",
+																	"text": "Blocks until data arrives."
+																}
+															]
+														}
+													]
+												},
+												{
+													"type": "listItem",
+													"attrs": {
+														"dir": "auto"
+													},
+													"content": [
+														{
+															"type": "paragraph",
+															"attrs": {
+																"dir": "auto"
+															},
+															"content": [
+																{
+																	"type": "text",
+																	"text": "Returns:"
+																}
+															]
+														},
+														{
+															"type": "bulletList",
+															"attrs": {
+																"dir": "auto"
+															},
+															"content": [
+																{
+																	"type": "listItem",
+																	"attrs": {
+																		"dir": "auto"
+																	},
+																	"content": [
+																		{
+																			"type": "paragraph",
+																			"attrs": {
+																				"dir": "auto"
+																			},
+																			"content": [
+																				{
+																					"type": "text",
+																					"marks": [
+																						{
+																							"type": "code"
+																						}
+																					],
+																					"text": ">0"
+																				},
+																				{
+																					"type": "text",
+																					"text": " → bytes read"
+																				}
+																			]
+																		}
+																	]
+																},
+																{
+																	"type": "listItem",
+																	"attrs": {
+																		"dir": "auto"
+																	},
+																	"content": [
+																		{
+																			"type": "paragraph",
+																			"attrs": {
+																				"dir": "auto"
+																			},
+																			"content": [
+																				{
+																					"type": "text",
+																					"marks": [
+																						{
+																							"type": "code"
+																						}
+																					],
+																					"text": "0"
+																				},
+																				{
+																					"type": "text",
+																					"text": " → client disconnected"
+																				}
+																			]
+																		}
+																	]
+																},
+																{
+																	"type": "listItem",
+																	"attrs": {
+																		"dir": "auto"
+																	},
+																	"content": [
+																		{
+																			"type": "paragraph",
+																			"attrs": {
+																				"dir": "auto"
+																			},
+																			"content": [
+																				{
+																					"type": "text",
+																					"marks": [
+																						{
+																							"type": "code"
+																						}
+																					],
+																					"text": "-1"
+																				},
+																				{
+																					"type": "text",
+																					"text": " → error"
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Echoing back"
+												},
+												{
+													"type": "text",
+													"text": ": "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "send()"
+												},
+												{
+													"type": "text",
+													"text": " sends the same bytes back to the client."
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "heading",
+							"attrs": {
+								"dir": "auto",
+								"level": 2
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									],
+									"text": "9️⃣ Close the client socket"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "code"
+										}
+									],
+									"text": "close(clientSocket); "
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Releases the file descriptor and frees resources."
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "Always close sockets when done."
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "heading",
+							"attrs": {
+								"dir": "auto",
+								"level": 2
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									],
+									"text": "Summary Flow"
+								}
+							]
+						},
+						{
+							"type": "orderedList",
+							"attrs": {
+								"dir": "auto",
+								"start": 1,
+								"type": null
+							},
+							"content": [
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Create socket"
+												},
+												{
+													"type": "text",
+													"text": " → "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "socket()"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Reuse port"
+												},
+												{
+													"type": "text",
+													"text": " → "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "setsockopt()"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Bind"
+												},
+												{
+													"type": "text",
+													"text": " → "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "bind()"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Listen"
+												},
+												{
+													"type": "text",
+													"text": " → "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "listen()"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Accept client"
+												},
+												{
+													"type": "text",
+													"text": " → "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "accept()"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Print client info"
+												},
+												{
+													"type": "text",
+													"text": " → "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "getnameinfo()"
+												},
+												{
+													"type": "text",
+													"text": " or "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "inet_ntop()"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Receive messages"
+												},
+												{
+													"type": "text",
+													"text": " → "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "recv()"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Echo messages"
+												},
+												{
+													"type": "text",
+													"text": " → "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "send()"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Close socket"
+												},
+												{
+													"type": "text",
+													"text": " → "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "close()"
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "heading",
+							"attrs": {
+								"dir": "auto",
+								"level": 3
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									],
+									"text": "Key Networking Concepts"
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Socket"
+												},
+												{
+													"type": "text",
+													"text": " → endpoint for communication"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Port"
+												},
+												{
+													"type": "text",
+													"text": " → identifies application/service on a host"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Binding"
+												},
+												{
+													"type": "text",
+													"text": " → associate socket with IP & port"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Listening"
+												},
+												{
+													"type": "text",
+													"text": " → make socket accept connections"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Accepting"
+												},
+												{
+													"type": "text",
+													"text": " → create socket for a specific client"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Sending/Receiving"
+												},
+												{
+													"type": "text",
+													"text": " → exchange data with client"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Byte order"
+												},
+												{
+													"type": "text",
+													"text": " → network vs host order ("
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "htons"
+												},
+												{
+													"type": "text",
+													"text": ", "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "ntohs"
+												},
+												{
+													"type": "text",
+													"text": ")"
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							}
+						}
+					]
+				}
+			},
+			"parentId": "page:page",
+			"index": "a5a1FQDV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4547.762619661236,
+			"y": 1016.539435623006,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:hK-ijyG5FhrRtU5-52MSI",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAApvAA4AABIOQA4AAAPRAA4AACUSAA4AABqTAA4AAAdTgA4zUIeUAA4GkWLUAA4zUb4UAA4QEguUQA4GkllUQA480llUQA4P0wuUQA4rEz4UAA4hk1VUAA4zE7QTwA4pk/2TgA4QFAdTgA4QFDXTAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "apvtpzUt",
+			"typeName": "shape"
+		},
+		{
+			"x": 4172.213183209036,
+			"y": 1177.9747373893172,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:TIqmJQJnIqzoiYluvu7hr",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4GkVIOQA480lIOQA4rExIOQA4zE5IOQA4dlBIOQA4T1FIOQA4llIpvAA4b1MpvAA4CVQpvAA4JFQpvAA4plMpvAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0TTruoTV",
+			"typeName": "shape"
+		},
+		{
+			"x": 3805.160380890372,
+			"y": 1369.9976482203776,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:_bK1GApymcvZGoGY-GhGI",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb64QAA4AAC4QAA4zUK4QAA4Gkm4QAA4CVC4QAA4CVS4QAA4OVe4QAA4hlm4QAA4CVy4QAA4T124QAA4ll64QAA4il+4QAA4JGC4QAA4XmC4QAA4eWC4QAA4fWC4QAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0UZFQDwV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4003.9806488129816,
+			"y": 1193.268604152595,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:il-Q6Els7lSSUm3kbnzQU",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb5IOQA4zcJIOQA4zcYPRAA4QMghSwA4zModTgA4zMpVUAA4zMplUQA4zMrSUQA4zMp0UgA4zMqrUgA488kYUwA4GskYUwA4GsUYUwA4zcIYUwA4zT4YUwA4zUarUgA4Gkk+UgA4zEoIUgA4pUubUQA4pUsuUQA4pUv4UAA4P0weUAA4GU1jTwA4hk2KTgA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0NFTT7eV",
+			"typeName": "shape"
+		},
+		{
+			"x": 2642.4599453479686,
+			"y": 699.7039343775349,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:DQDwQ3ge_LqmhjnPCL6QB",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAB2QgA4AACvSwA4AABzUAA4AADQUgA4AAAYVQA4AACcVgA4AAD1VwA4AAA7WAA4DcSdWAA4DcTIWAA4DcTTWAA4ZsXoWAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "a6e2PsMV",
+			"typeName": "shape"
+		},
+		{
+			"x": 3269.7713077426815,
+			"y": 772.5529958169209,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:35JpydA2kX0LNYyTnnbdf",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4Zj2FPwA4DUSSRAA4DUTsRQA4ZkVPSAA4ZkX8SAA4ZkUDSwA4ZkUuTAA4ZkWHTQA4ZkU3TwA4ZkXkTwA4ZkVzUAA4DUTKUAA4ZkEgUQA4ZkFLUQA4Zj12UQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aJ3zZtgl",
+			"typeName": "shape"
+		},
+		{
+			"x": 4082.1492596713547,
+			"y": 1188.1706485648358,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:QbEFE790xyq8JTdi-raNv",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zT4pvAA4zT5IOQA4zT64QAA4zT5uSQA4zT5qTAA4zT6wTQA4zT72TgA4zcIeUAA4zcaLUAA4QMjCUAA4zMplUQA4pcvSUQA4rMzSUQA4Gc3SUQA4hs2bUQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0QHGID6V",
+			"typeName": "shape"
+		},
+		{
+			"x": 4136.527494094722,
+			"y": 476.1561744359786,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:cHuik70S9ltXOKwUdoUqR",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AABIOQA4AAB2RwA4AADXTAA4AADQTwA4AAAuUQA4AACrUgA4AABOUwA4AAC7UwA4AADxUwA4AACEUwA4zT50UgA4zULCUAA4zUKKTgA4zULXTAA4zUKUSAA4zULDRQA4zUIpvAA4zULEyAA4GkV3ygA4GkUVzAA4QEjvzAA4GklczQA480nIzQA4pUvIzQA4P0xczQA4P0yCzAA4rEwVzAA4GU1RywA4GU0VzAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "awmHRn6V",
+			"typeName": "shape"
+		},
+		{
+			"x": -319.92431976502894,
+			"y": -417.9050030528715,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:ZL4htavIEyzRLQCQnafm1",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4cUFcswA47EOAQAA47EP7RQA4cUZ4SQA4rkeZTAA4dkgVTwA4dkjwUAA4dkjNUgA4dkhBVAA4dkhrVQA4dkiBVgA4dkg0VwA4dkjTVwA4dkhDWAA4dkh+WAA4dki6WAA4dkgAWQA4dkgnWQA4dkhZWQA4dkiUWQA4dkioWQA4dkjGWQA4dkjuWQA4dkgCWgA4dkggWgA4dkg9WgA4dkhbWgA4dkh5WgA4dkiXWgA4dki1WgA4dkjIWgA4dkjwWgA4dkgEWwA4dkgsWwA4dkhnWwA4dkiZWwA4dkjVWwA4dkj8WwA4dkgcXAA4dkgwXAA4dkhEXAA4dkhYXAA4dkhiXAA4dkhwXAA4dkh1XAA4dkiEXAA4dkiJXAA4dkiTXAA4dkiiXAA4FkmsXAA4FknAXAA4FknUXAA4FknjXAA4FknyXAA4Fkn7XAA4FkkKXQA4FkkPXQA4FkkjXQA4FkkoXQA4FkktXQA4Fkk8XQA4FklGXQA4FklQXQA4FklaXQA4FklpXQA4FklzXQA4Fkl4XQA4FkmCXQA4FkmHXQA4FkmMXQA4FkmQXQA4FkmfXQA4FkmkXQA4FkmpXQA4FkmzXQA4Fkm4XQA4Fkm9XQA4FknMXQA4FknRXQA4FknWXQA4FknbXQA4FknlXQA4FknqXQA4FknvXQA4Fkn0XQA4Fkn+XQA4FkkDXgA4FkkIXgA4FkkSXgA4FkkXXgA4FkkcXgA4FkkhXgA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": -0.36562347668952355,
+				"scaleY": 0.8454862003112528
+			},
+			"parentId": "page:page",
+			"index": "a3YMygIV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4462.796527249507,
+			"y": 471.0582188482194,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:UFlEBZJFdbccdEH6hfdKb",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb4PRAA4zcKUSAA4GsXXTAA4GsXQTwA4zcYuUQA4zcZ0UgA4GsmEUwA4pcucVAA4pcu3VAA4pcvtVAA4P8wIVQA4P8zSVAA4P8xlVAA4P8wUVAA4pcuEUwA488k+UgA488kIUgA488llUQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b04k66dUG",
+			"typeName": "shape"
+		},
+		{
+			"meta": {},
+			"id": "page:page",
+			"name": "Page 1",
+			"index": "a1",
+			"typeName": "page"
+		},
+		{
+			"gridSize": 10,
+			"name": "",
+			"meta": {},
+			"id": "document:document",
+			"typeName": "document"
+		},
+		{
+			"x": 4100.841804980408,
+			"y": 1215.3597035456162,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:WbsNydVoGxGUzHOWXpveY",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AACUSAA4AABqTAA4AADQTwA4AACbUQA4AAAYUwA4AADxUwA4AACBVAA4AAC3VAA4AABlVAA4AAC7UwA4AAB0UgA4zUIuUQA4zUJjTwA4zULXTAA4zUJuSQA4zUJIOQA4zUIhxgA4zUIVzAA4zUKizgA4zUIq0AA4zUIE0QA4zULd0QA4GkUU0gA4zUZK0gA4zUa30gA4QEjt0gA4Gknt0gA480nt0gA4pUu30gA4P0yB0gA4hk3d0QA4801x0QA4X07N0AA4zE5h0AA4OU8q0AA4pk/ozwA4pk8OzwA4pk+izgA4pk9czQA4pk/vzAA4pk9RywA4pk/EyAA4pk9uxAA4pk8pvAA4OU/DRQA4zE52RwA4X05uSQA4X05ISgA4X05uSQA4X04PRAA4X052wQA4X07UxwA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0RaRk4OV",
+			"typeName": "shape"
+		},
+		{
+			"followingUserId": null,
+			"opacityForNextShape": 1,
+			"stylesForNextShape": {},
+			"brush": null,
+			"scribbles": [],
+			"cursor": {
+				"type": "cross",
+				"rotation": 0
+			},
+			"isFocusMode": false,
+			"exportBackground": true,
+			"isDebugMode": false,
+			"isToolLocked": false,
+			"screenBounds": {
+				"x": 0,
+				"y": 0,
+				"w": 1360,
+				"h": 1359.1666259765625
+			},
+			"insets": [
+				false,
+				false,
+				true,
+				false
+			],
+			"zoomBrush": null,
+			"isGridMode": false,
+			"isPenMode": false,
+			"chatMessage": "",
+			"isChatting": false,
+			"highlightedUserIds": [],
+			"isFocused": true,
+			"devicePixelRatio": 1.2000000476837158,
+			"isCoarsePointer": false,
+			"isHoveringCanvas": true,
+			"openMenus": [],
+			"isChangingStyle": false,
+			"isReadonly": false,
+			"meta": {},
+			"duplicateProps": null,
+			"id": "instance:instance",
+			"currentPageId": "page:page",
+			"typeName": "instance"
+		},
+		{
+			"x": 3776.2719244058007,
+			"y": 545.828244507172,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:51vZDQZ0k7mvz9s3RMeu6",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zT5IOQA4QEhIOQA4zE5IOQA4vFFIOQA4plNIOQA4W1RIOQA4yFQpvAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aUCKMwsV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4168.814504663262,
+			"y": 450.6663964971824,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:4OJNhrZp5Mpt2O_MvRaA7",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zT64QAA4zT52RwA4zT5uSQA4zT5qTAA4zT72TgA4zT6LUAA4zT7SUQA4zT6rUgA4AAC7UwA4zb4vVAA4zb6cVAA4zcK3VAA4zcLSVAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "ayXnnxXV",
+			"typeName": "shape"
+		},
+		{
+			"x": 2951.393895182744,
+			"y": 818.4209398578449,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:f0Vy_qafroTIvA0AzlBRI",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AACPugA4DEiPugA4wk+PugA4IlSPugA4U1aPugA4LFiPugA4uViPugA4BFkKwwA4D1nfxAA4BFk4xgA471g4xgA45Fg4xgA4uVg4xgA4g1hXwAA4eFhXwAA4YliPugA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aGFZJukV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4343.8443961508665,
+			"y": 914.5803238678213,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:8uSyddtAmxz-OMc7qiP6S",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AADDRQA4zT77SwA4zT6bUQA4zT7SVAA4zUZqVgA4zUbLVwA4Gkl7WAA480mkWAA480nNWAA4zEraWAA4zErNWAA4zEqWWAA4zEpuWAA4zEpFWAA4zEoqWAA4zEoOWAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "akrQMjzG",
+			"typeName": "shape"
+		},
+		{
+			"x": 4586.846862859519,
+			"y": 1013.1408193081343,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:EuYhH-s3NjYM7mXjEUhSL",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAAPRAA4AABISgA4AACwTQA4AADQTwA4AAD4UAA4AABlUQA4AACbUQA4AAD4UAA4AAAeUAA4AACKTgA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aqp1xeUG",
+			"typeName": "shape"
+		},
+		{
+			"x": 3543.6297506151313,
+			"y": 821.1190367765116,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:Dqh87uu2ZS4ow-XFMQrMe",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4Zj2PugA4DURXwAA4EkpXwAA4aE44xgA4ZVF7ygA4DFRBzAA45FREzQA4e1VHzgA4kVVHzgA4plVHzgA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aRJ6zLnl",
+			"typeName": "shape"
+		},
+		{
+			"x": 3951.301815893405,
+			"y": 615.5002834629138,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:goix7OTaNgvCCt7jNQ6IR",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zT64QAA4zT7DRQA4zb6USAA4zcL7SwA4zcJETQA4zcL2TgA4zcIeUAA4zcIuUQA4zcLSUQA4zcI+UgA4AADhUgA4zT4YUwA4GkWEUwA4zUaEUwA4GkmEUwA4pUuEUwA4GU2EUwA4X06EUwA4OU9OUwA4CVDhUgA4QFCrUgA4dlAIUgA4rFCbUQA4rFAuUQA4rFDCUAA4rFDQTwA4rFD2TgA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0CipmoWV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4100.841804980408,
+			"y": 617.1996227358013,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:RTmdcAjEiTpG5_oUK87DT",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4GsUPRAA4QMiUSAA4Gsn7SwA4pcuKTgA4P8z4UAA4P8x0UgA4P8yEUwA4pcsvVAA4QMiBVAA4zca3VAA4zb7tVAA4zUIIVQA4GkUIVQA4GkkIVQA4zErtVAA4rEycVAA4zE4UVAA4OU+7UwA4CVAYUwA4CVCrUgA4QFAIUgA4QFDSUQA4QFCbUQA4QFAuUQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0GEO7PnV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4156.919316445759,
+			"y": 464.26095510302423,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:XkP6UD73v_OWQd0F6ceq-",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAC4QAA4AAAPRAA4AACUSAA4AADXTAA4AABjTwA4AAAuUQA4AACrUgA4AAC7UwA4AACBVAA4AAC3VAA4zT4/VQA4zUJaVQA4zUZ1VQA4QEh1VQA4GklaVQA4GkkkVQA4zErtVAA4zEplVAA4pUvxUwA4pUsYUwA4pUurUgA4pUsIUgA4pUubUQA4pUv4UAA4pUvCUAA4pUtVUAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "axH7xIFV",
+			"typeName": "shape"
+		},
+		{
+			"x": 2739.59202726715,
+			"y": 701.0530075388341,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:abwYAel7keWl2eDouIkUT",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AABPSAA4AACKTgA4AACkUgA4AACsVAA4AABGVgA4AABJVwA4AAAGWAA4AABRWAA4AAB8WAA4AACdWAA4AACnWAA4AAB8WAA4AAA7WAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aAUPiVlG",
+			"typeName": "shape"
+		},
+		{
+			"x": 3095.742994304149,
+			"y": 769.8548988982543,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:CFmgl7yu-mYom0yG99N6j",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4DUQ9OAA4uEiSRAA4D01FRwA4wk+pSQA4ZVEDSwA4wlOvSwA45FSETAA4e1XdTQA4vFXdTQA40VXdTQA451XdTQA451U0TgA451U3TwA451XkTwA451VzUAA4ZVV2UQA4zlR5UgA4TVR8UwA4bFNVVAA4v1KsVAA4aFLXVAA4aFLsVAA4lFICVQA4v1ICVQA4FVPsVAA4l1PXVAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aHR47UOl",
+			"typeName": "shape"
+		},
+		{
+			"x": 4083.848661175145,
+			"y": 1194.9678811945794,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:13s7dpL3kZ0RAXlRsHWGD",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4zb4pvAA4GsUpvAA4zca4QAA4QMhISgA4zMqwTQA4zMoeUAA4zMouUQA4zMoIUgA4zMqrUgA4zMoYUwA4GsnxUwA4QMgUVAA4GsUUVAA4zcIUVAA4zT4UVAA4zUIUVAA4GkUUVAA4zUa7UwA4zUaEUwA4zUZOUwA4QEh0UgA4QEg+UgA4QEibUQA4QEhlUQA4QEiLUAA4QEjQTwA4QEiKTgA4QEiwTQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0PXeNUJl",
+			"typeName": "shape"
+		},
+		{
+			"x": 4583.448308775551,
+			"y": 431.9738823035814,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:srQzEvzw23K2bX8_mBdn2",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4GklIOQA4rExuxAA4X04hxgA4OU/UxwA4OU8hxgA4zE52wQA4X052wQA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b0AFi6SHV",
+			"typeName": "shape"
+		},
+		{
+			"x": -277.9410232515954,
+			"y": -400.3451840138782,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:f5M5n5Pdt1TrpJbdEuHXa",
+			"type": "text",
+			"props": {
+				"color": "black",
+				"size": "m",
+				"w": 1156.335205078125,
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1,
+				"richText": {
+					"type": "doc",
+					"attrs": {
+						"dir": "auto"
+					},
+					"content": [
+						{
+							"type": "heading",
+							"attrs": {
+								"dir": "auto",
+								"level": 4
+							},
+							"content": [
+								{
+									"type": "text",
+									"marks": [
+										{
+											"type": "bold"
+										}
+									],
+									"text": "Key tasks:"
+								}
+							]
+						},
+						{
+							"type": "bulletList",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Create a socket"
+												},
+												{
+													"type": "text",
+													"text": " using "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "socket()"
+												},
+												{
+													"type": "text",
+													"text": "."
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Bind the socket"
+												},
+												{
+													"type": "text",
+													"text": " to the address (usually "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "127.0.0.1"
+												},
+												{
+													"type": "text",
+													"text": " or "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "INADDR_ANY"
+												},
+												{
+													"type": "text",
+													"text": ")."
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Set socket to non-blocking mode"
+												},
+												{
+													"type": "text",
+													"text": " using "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "fcntl()"
+												},
+												{
+													"type": "text",
+													"text": " or "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "ioctl()"
+												},
+												{
+													"type": "text",
+													"text": "."
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Listen for incoming connections"
+												},
+												{
+													"type": "text",
+													"text": " using "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "code"
+														}
+													],
+													"text": "listen()"
+												},
+												{
+													"type": "text",
+													"text": "."
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														}
+													],
+													"text": "Use "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														},
+														{
+															"type": "code"
+														}
+													],
+													"text": "poll()"
+												},
+												{
+													"type": "text",
+													"text": " or "
+												},
+												{
+													"type": "text",
+													"marks": [
+														{
+															"type": "bold"
+														},
+														{
+															"type": "code"
+														}
+													],
+													"text": "select()"
+												},
+												{
+													"type": "text",
+													"text": " for non-blocking I/O (only one call to monitor all client sockets)."
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "heading",
+							"attrs": {
+								"dir": "auto",
+								"level": 4
+							}
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							}
+						}
+					]
+				}
+			},
+			"parentId": "page:page",
+			"index": "a4JXetTV",
+			"typeName": "shape"
+		},
+		{
+			"x": 4479.789795516575,
+			"y": 431.9738823035814,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:PeVN4VEFVqSBP6pFJs4RU",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4AAC4QAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "b07xzs5tG",
+			"typeName": "shape"
+		},
+		{
+			"x": 3455.941131421113,
+			"y": 796.8360162967163,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:8Oi1XHaWL8rN6TKavmQQP",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4Zj2PugA4ZkGPugA4ZkWPugA4wEaPugA4uEiPugA4v0qPugA4uUyPugA4D02PugA4vE2PugA4aE6PugA4v06PugA4FU+PugA4bE9XwAA4wk8KwwA4wk8KwwA4DFDfxAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "aQRJfZcV",
+			"typeName": "shape"
+		},
+		{
+			"x": 2666.7429658277642,
+			"y": 783.3454575974853,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:5SQ8gxY7ksVNst-CZYehe",
+			"type": "draw",
+			"props": {
+				"segments": [
+					{
+						"type": "free",
+						"points": "AAAAAAA4"
+					}
+				],
+				"color": "black",
+				"fill": "none",
+				"dash": "draw",
+				"size": "m",
+				"isComplete": true,
+				"isClosed": false,
+				"isPen": false,
+				"scale": 1,
+				"scaleX": 1,
+				"scaleY": 1
+			},
+			"parentId": "page:page",
+			"index": "a8lzILiG",
+			"typeName": "shape"
+		}
+	]
+}
