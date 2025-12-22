@@ -109,7 +109,7 @@ void Server::handleClient(int client_fd) {
         removeClient(client_fd);
     } else {
         std::cout << "Received from socket " << client_fd << ": " << buffer << "\n";
-        vle[cliafd].re = buf;
+       
         
         // Echo back
         send(client_fd, buffer, bytes_received, 0);
