@@ -1,5 +1,10 @@
 #include "server_linux.hpp"
 
+Client::Client()
+{
+    std::cout << "\n\nhh\n\n";
+    flag = 0;
+}
 Server::Server(int port) {
     this->port = port;
     listening_socket = 0;
@@ -72,7 +77,43 @@ void Server::run() {
         }
     }
 }
+#include "sstream"
 
+int is_method(std::string method)
+{
+    return (method == "GET" || method == "POST" || method == "DELETE" || method == "PUT");
+}
+
+int RequestLine(std::string line)
+{
+    
+}
+void Server::parceRequest(int client_fd, std::string request)
+{
+    std::cout << "request : [" << request << ']' << std::endl;
+    std::stringstream ss(request);
+    std::string str;
+
+    std::getline(ss , str, '\n');
+    std::string save;
+    std::stringstream s(str);
+    std::getline(s, save, ' ');
+    if (!is_method(save))
+        clients[client_fd].flag = 1;
+    while (std::getline(s, save, ' '))
+    {
+        std::cout << "save : " << save << std::endl;
+    }
+    
+    
+    std::cout << "str : " << str << std::endl;
+    std::getline(ss , str, ':');
+    std::cout << "str :" << str << std::endl;
+    
+    std::cout << 
+    
+    std::cout << "-----------------------request--------------------------------\n";
+}
 void Server::acceptNewClient() {
     struct sockaddr_in client_addr;
     socklen_t addrlen = sizeof(client_addr);
@@ -108,8 +149,9 @@ void Server::handleClient(int client_fd) {
 
         removeClient(client_fd);
     } else {
-        std::cout << "Received from socket " << client_fd << ": " << buffer << "\n";
-       
+        // std::cout << "Received from socket " << client_fd << ": " << buffer << "\n";
+       clients[client_fd].request = buffer;
+       parce_request(clients[client_fd].request);
         
         // Echo back
         send(client_fd, buffer, bytes_received, 0);

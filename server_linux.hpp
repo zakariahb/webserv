@@ -15,7 +15,11 @@
 
 #define BUFFER_SIZE 1024
 
-struct Client {
+class Client {
+    public :
+    Client();
+    int flag;
+    std::string request;
     int socket_fd;
     std::string ip;
     int port;
@@ -38,6 +42,7 @@ private:
     void acceptNewClient();
     void handleClient(int client_fd);
     void removeClient(int client_fd);
+    void parceRequest(int client_fd, std::string request)
 };
 
 #endif
