@@ -1,10 +1,5 @@
 #include "server_linux.hpp"
 
-Client::Client()
-{
-    std::cout << "\n\nhh\n\n";
-    flag = 0;
-}
 Server::Server(int port) {
     this->port = port;
     listening_socket = 0;
@@ -113,8 +108,8 @@ void Server::handleClient(int client_fd) {
 
         removeClient(client_fd);
     } else {
-        // std::cout << "Received from socket " << client_fd << ": " << buffer << "\n";
-        
+        std::cout << "Received from socket " << client_fd << ": " << buffer << "\n";
+
         // Echo back
         send(client_fd, buffer, bytes_received, 0);
     }
