@@ -73,6 +73,156 @@
 			"typeName": "shape"
 		},
 		{
+			"x": 4452.151352519761,
+			"y": 4053.5874054842907,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:G4CqqTkDTokQKdBB4Qx2B",
+			"type": "text",
+			"props": {
+				"color": "black",
+				"size": "m",
+				"w": 397.5126647949219,
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1,
+				"richText": {
+					"type": "doc",
+					"attrs": {
+						"dir": "auto"
+					},
+					"content": [
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "HTTP request"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "   ↓"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "Server parses request"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "   ↓"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "Builds envp from headers + URL"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "Sets stdin from request body"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "   ↓"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "fork()"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "   ↓"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "execve(filename, argv, envp)"
+								}
+							]
+						}
+					]
+				}
+			},
+			"parentId": "page:page",
+			"index": "aratvcTV",
+			"typeName": "shape"
+		},
+		{
 			"x": 4341.864684458085,
 			"y": 3158.0706826349633,
 			"rotation": 0,
@@ -332,9 +482,9 @@
 			"typeName": "shape"
 		},
 		{
-			"x": -3587.873637502832,
-			"y": -2932.134370049716,
-			"z": 0.6478045812239727,
+			"x": -4106.974558057588,
+			"y": -3843.422613300484,
+			"z": 0.8131991598259318,
 			"meta": {},
 			"id": "camera:page:page",
 			"typeName": "camera"
@@ -578,10 +728,10 @@
 			"typeName": "shape"
 		},
 		{
-			"editingShapeId": null,
+			"editingShapeId": "shape:04qMlX_U7JMUvUyIRxgsl",
 			"croppingShapeId": null,
 			"selectedShapeIds": [
-				"shape:DxX9TKs6F09CQshOOlGD8"
+				"shape:04qMlX_U7JMUvUyIRxgsl"
 			],
 			"hoveredShapeId": null,
 			"erasingShapeIds": [],
@@ -1206,6 +1356,48 @@
 			"typeName": "shape"
 		},
 		{
+			"x": 4437.893789484732,
+			"y": 4976.405383971629,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:04qMlX_U7JMUvUyIRxgsl",
+			"type": "text",
+			"props": {
+				"color": "black",
+				"size": "m",
+				"w": 515.202880859375,
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1,
+				"richText": {
+					"type": "doc",
+					"attrs": {
+						"dir": "auto"
+					},
+					"content": [
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "pipe : commnunicate  a parent with child "
+								}
+							]
+						}
+					]
+				}
+			},
+			"parentId": "page:page",
+			"index": "as9TzILl",
+			"typeName": "shape"
+		},
+		{
 			"x": 4852.178968235319,
 			"y": 2028.409288776396,
 			"rotation": 0,
@@ -1761,7 +1953,7 @@
 			"brush": null,
 			"scribbles": [],
 			"cursor": {
-				"type": "move",
+				"type": "default",
 				"rotation": 0
 			},
 			"isFocusMode": false,
@@ -1771,7 +1963,7 @@
 			"screenBounds": {
 				"x": 0,
 				"y": 0,
-				"w": 1220.289794921875,
+				"w": 1066.0869140625,
 				"h": 1111.884033203125
 			},
 			"insets": [

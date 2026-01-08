@@ -6,17 +6,20 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/06 11:49:34 by zalaksya          #+#    #+#             */
-/*   Updated: 2026/01/07 10:37:26 by zalaksya         ###   ########.fr       */
+/*   Updated: 2026/01/08 14:30:45 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "server_linux.hpp"
 
+void delete()
+{
+    
+}
+
+
 char **set_env()
 {
-    const char **env = { 
-         
-    }
     char *envp[] = {
     "GATEWAY_INTERFACE=CGI/1.1",
     "SERVER_PROTOCOL=HTTP/1.1",
@@ -31,14 +34,19 @@ char **set_env()
     NULL
 };
 
+return envp;
+
 }
 
+#include "iostream"
 void cgi_file()
 {
-    pid_t pid = fork();
-    if (pid == 0)
-    {
-        set_env();
-        execve(  , envp);
-    }     
+    std::string j ;
+    // pid_t pid = fork();
+    // char **enp = set_env();
+    // if (pid == 0)
+    // {
+    //     set_env();
+    //     execve(  , envp);
+    // }     
 }
