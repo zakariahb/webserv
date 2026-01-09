@@ -6,7 +6,7 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/06 11:49:34 by zalaksya          #+#    #+#             */
-/*   Updated: 2026/01/09 11:01:12 by zalaksya         ###   ########.fr       */
+/*   Updated: 2026/01/09 17:26:53 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,11 @@ void cgi_file()
 	{
 		close(in_fd[0]);
 		close(out_fd[1]);
+
+		std::string body;
+		
+		int n = 0;
+		while((n = read(in_fd[0])))
 		
 		
 	}
