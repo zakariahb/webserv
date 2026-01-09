@@ -6,20 +6,32 @@
 /*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/06 11:49:34 by zalaksya          #+#    #+#             */
-/*   Updated: 2026/01/08 14:30:45 by zalaksya         ###   ########.fr       */
+/*   Updated: 2026/01/09 11:01:12 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "server_linux.hpp"
 
-void delete()
-{
+// void delete()
+// {
     
-}
+// }
 
 
-char **set_env()
+// char **set_env()
+// {
+    
+
+// return envp;
+
+// }
+
+#include "iostream"
+void cgi_file()
 {
+    std::string j ;
+	std::string path = "/login.cgi";
+	char  *argv[] = { "/cgi-bin/login.cgi", NULL};
     char *envp[] = {
     "GATEWAY_INTERFACE=CGI/1.1",
     "SERVER_PROTOCOL=HTTP/1.1",
@@ -33,20 +45,26 @@ char **set_env()
     "HTTP_USER_AGENT=curl/8.5.0",
     NULL
 };
-
-return envp;
-
-}
-
-#include "iostream"
-void cgi_file()
-{
-    std::string j ;
-    // pid_t pid = fork();
-    // char **enp = set_env();
-    // if (pid == 0)
-    // {
-    //     set_env();
-    //     execve(  , envp);
-    // }     
+    int in_fd[2];
+    int out_fd[2];
+	pipe(in_fd);
+	pipe(out_fd);
+    pid_t pid = fork();
+	if (pid == 0)
+    {
+		dup2(in_fd[0], STDIN_FILENO);		
+		dup2(out_fd[1], STDOUT_FILENO);
+		close (in_fd[1]);
+		close (out_fd[0]);		
+        execve(path.c_str(), argv , envp);
+		exit(1);
+    }
+	else
+	{
+		close(in_fd[0]);
+		close(out_fd[1]);
+		
+		
+	}
+	wait(&pid);     
 }
