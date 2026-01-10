@@ -39,7 +39,7 @@ void Server::setupSocket() {
         exit(-1);
     }
 
-    if (listen(listening_socket, 10) < 0) {
+    if (listen(listening_socket, SOMAXCONN) < 0) {
         std::cerr << "Listen failed: " << strerror(errno) << "\n";
         close(listening_socket);
         exit(-1);
@@ -104,13 +104,12 @@ void Server::handleClient(int client_fd) {
         if (bytes_received == 0)
             std::cout << "Client disconnected: socket " << client_fd << "\n";
         else
-            std::cerr << "recv() error on socket " << client_fd << ": " << strerror(errno) << "\n";
+            std::cerr << "recv() error on socket " << client_fd << ": " << "Error"<< "\n";
 
         removeClient(client_fd);
     } else {
         std::cout << "Received from socket " << client_fd << ": " << buffer << "\n";
-
-        // Echo back
+        
         send(client_fd, buffer, bytes_received, 0);
     }
 }

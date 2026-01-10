@@ -18,6 +18,8 @@
 struct Client {
     int socket_fd;
     std::string ip;
+    //class request; //std::string status; //failed in parsing
+    //class response;
     int port;
 };
 
@@ -33,7 +35,7 @@ private:
     fd_set master;
     int fdmax;
     std::vector<Client> clients;
-
+    
     void setupSocket();
     void acceptNewClient();
     void handleClient(int client_fd);

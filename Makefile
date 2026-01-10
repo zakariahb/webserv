@@ -3,9 +3,9 @@ NAME = main
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRCS = server_linux.cpp main.cpp
+SRCS = server_linux.cpp main.cpp config/ConfigParser.cpp config/Location.cpp config/ServerConfig.cpp
 OBJS = $(SRCS:.cpp=.o)
-DEPS = server_linux.hpp
+DEPS = server_linux.hpp config/ConfigParser.hpp config/Location.hpp config/ServerConfig.hpp
 
 all: $(NAME)
 
