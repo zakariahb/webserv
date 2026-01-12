@@ -1,0 +1,10 @@
+*
+
+!Makefile
+!*.cpp
+!*.hpp
+!*.conf
+!*.html
+!.gitignore
+
+!*/
