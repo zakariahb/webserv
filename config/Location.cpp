@@ -1,6 +1,5 @@
 #include "Location.hpp"
 
-/* Orthodox Canonical Form */
 Location::Location()
     : autoindex(false),
       upload_enabled(false),
@@ -8,7 +7,6 @@ Location::Location()
 
 Location::~Location() {}
 
-/* Getters */
 std::string Location::getPath() const { return path; }
 std::vector<std::string> Location::getAllowedMethods() const { return allowed_methods; }
 std::string Location::getRoot() const { return root; }
@@ -19,7 +17,6 @@ std::string Location::getUploadPath() const { return upload_path; }
 std::pair<int, std::string> Location::getRedirect() const { return redirect; }
 std::map<std::string, std::string> Location::getCgiExtensions() const { return cgi_extensions; }
 
-/* Setters */
 void Location::setPath(const std::string &p) { path = p; }
 void Location::addAllowedMethod(const std::string &method) { allowed_methods.push_back(method); }
 void Location::setRoot(const std::string &r) { root = r; }

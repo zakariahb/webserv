@@ -1,16 +1,17 @@
 #include "config/ConfigParser.hpp"
-
 #include <iostream>
 
 int main(int ac, char **av)
 {
+    // Server server(5600);
+    //     server.run();
+    
+    
     if (ac != 2)
     {
         std::cerr << "Usage: ./webserv config.conf" << std::endl;
         return 1;
     }
-    // Server server(5600);
-    //     server.run();
     try
     {
         

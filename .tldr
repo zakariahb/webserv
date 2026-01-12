@@ -34,8 +34,8 @@
 	},
 	"records": [
 		{
-			"x": -9843.794675743007,
-			"y": 51207.53181582417,
+			"x": -11104.211545860195,
+			"y": 51203.88679629292,
 			"rotation": 0,
 			"isLocked": false,
 			"opacity": 1,
@@ -45,7 +45,7 @@
 			"props": {
 				"color": "black",
 				"size": "m",
-				"w": 762.5885009765625,
+				"w": 7810.4988160858775,
 				"font": "draw",
 				"textAlign": "start",
 				"autoSize": true,
@@ -172,7 +172,7 @@
 							"content": [
 								{
 									"type": "text",
-									"text": "│          PARSER           │  ← tokens → structure (AST)"
+									"text": "│          PARSER           │  ← tokens → structure"
 								}
 							]
 						},
@@ -370,6 +370,50 @@
 			"meta": {},
 			"id": "pointer:pointer",
 			"typeName": "pointer"
+		},
+		{
+			"x": -5326.946683461472,
+			"y": 79618.75202715416,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:0-u1DBAAUCUQ7bpzJWiOC",
+			"type": "arrow",
+			"props": {
+				"kind": "arc",
+				"elbowMidPoint": 0.5,
+				"dash": "draw",
+				"size": "m",
+				"fill": "none",
+				"color": "black",
+				"labelColor": "black",
+				"bend": 0,
+				"start": {
+					"x": 0,
+					"y": 200
+				},
+				"end": {
+					"x": 200,
+					"y": 0
+				},
+				"arrowheadStart": "none",
+				"arrowheadEnd": "arrow",
+				"richText": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph"
+						}
+					]
+				},
+				"labelPosition": 0.5,
+				"font": "draw",
+				"scale": 1
+			},
+			"parentId": "page:page",
+			"index": "ac0B8l4V",
+			"typeName": "shape"
 		},
 		{
 			"x": 7644.953344444541,
@@ -589,8 +633,8 @@
 			"typeName": "shape"
 		},
 		{
-			"x": 5316.094591023957,
-			"y": -35034.02381213162,
+			"x": 1140.136571547113,
+			"y": -30038.481602149583,
 			"z": 0.05,
 			"meta": {},
 			"id": "camera:page:page",
@@ -862,9 +906,10 @@
 			"editingShapeId": null,
 			"croppingShapeId": null,
 			"selectedShapeIds": [
-				"shape:E5E0fkr6hNAx2PvU8lm3b"
+				"shape:EZ6EiG6or_WbhfXnr8QlT",
+				"shape:CGHki0DaUtf_Nl8bM86mx"
 			],
-			"hoveredShapeId": "shape:E5E0fkr6hNAx2PvU8lm3b",
+			"hoveredShapeId": null,
 			"erasingShapeIds": [],
 			"hintingShapeIds": [],
 			"focusedGroupId": null,
@@ -1882,6 +1927,168 @@
 			"typeName": "shape"
 		},
 		{
+			"x": -7369.522155113244,
+			"y": 62954.120113987374,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:TbceLtp9I3wOq2uxOwvoQ",
+			"type": "text",
+			"props": {
+				"color": "black",
+				"size": "xl",
+				"w": 997.4319053001675,
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": false,
+				"scale": 5.225698241209161,
+				"richText": {
+					"type": "doc",
+					"attrs": {
+						"dir": "auto"
+					},
+					"content": [
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "A webserver needs to be able to handle multiple clients, as in a normal situation there would be numerous users trying to access a singular website."
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "We can achieve this by having an array of socket descriptors."
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "As long as the server is running, we:"
+								}
+							]
+						},
+						{
+							"type": "orderedList",
+							"attrs": {
+								"dir": "auto",
+								"start": 1,
+								"type": null
+							},
+							"content": [
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "poll the whole array"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "check for new connections and handle them"
+												}
+											]
+										}
+									]
+								},
+								{
+									"type": "listItem",
+									"attrs": {
+										"dir": "auto"
+									},
+									"content": [
+										{
+											"type": "paragraph",
+											"attrs": {
+												"dir": "auto"
+											},
+											"content": [
+												{
+													"type": "text",
+													"text": "handle current connections"
+												},
+												{
+													"type": "hardBreak",
+													"attrs": {
+														"dir": "auto"
+													}
+												},
+												{
+													"type": "text",
+													"text": "a. if current socket is POLLIN, read data, set to POLLIN"
+												},
+												{
+													"type": "hardBreak",
+													"attrs": {
+														"dir": "auto"
+													}
+												},
+												{
+													"type": "text",
+													"text": "b. if current socket is POLLOUT, send data, set to POLLOUT"
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							}
+						}
+					]
+				}
+			},
+			"parentId": "page:page",
+			"index": "agpDthIV",
+			"typeName": "shape"
+		},
+		{
 			"x": 7430.098901911337,
 			"y": 6643.759097843607,
 			"rotation": 0,
@@ -1948,8 +2155,8 @@
 			"typeName": "shape"
 		},
 		{
-			"x": 4866.445495178683,
-			"y": 40621.29795489788,
+			"x": 3559.1536250614954,
+			"y": 39440.82951007366,
 			"rotation": 0,
 			"isLocked": false,
 			"opacity": 1,
@@ -2227,6 +2434,85 @@
 			},
 			"parentId": "page:page",
 			"index": "aWwfUiLl",
+			"typeName": "shape"
+		},
+		{
+			"x": -1050.6975226948725,
+			"y": 64152.92168827831,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:CGHki0DaUtf_Nl8bM86mx",
+			"type": "geo",
+			"props": {
+				"w": 3556.2499237060547,
+				"h": 677.068258521587,
+				"geo": "rectangle",
+				"dash": "draw",
+				"growY": 0,
+				"url": "",
+				"scale": 1,
+				"color": "black",
+				"labelColor": "black",
+				"fill": "none",
+				"size": "xl",
+				"font": "draw",
+				"align": "middle",
+				"verticalAlign": "middle",
+				"richText": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph"
+						}
+					]
+				}
+			},
+			"parentId": "page:page",
+			"index": "af59NtLV",
+			"typeName": "shape"
+		},
+		{
+			"x": -376.33498965415856,
+			"y": 64343.07561213119,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:EZ6EiG6or_WbhfXnr8QlT",
+			"type": "text",
+			"props": {
+				"color": "black",
+				"size": "m",
+				"w": 2078.9019400820243,
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 9.573759518495711,
+				"richText": {
+					"type": "doc",
+					"attrs": {
+						"dir": "auto"
+					},
+					"content": [
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "Multiples servers"
+								}
+							]
+						}
+					]
+				}
+			},
+			"parentId": "page:page",
+			"index": "abWWGPEp",
 			"typeName": "shape"
 		},
 		{
@@ -2773,6 +3059,48 @@
 			"typeName": "shape"
 		},
 		{
+			"x": -5263.405271107957,
+			"y": 80146.04349100609,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:WcF7BrKEQjZPWGz-ZIezk",
+			"type": "text",
+			"props": {
+				"color": "black",
+				"size": "m",
+				"w": 23.05729103088379,
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1,
+				"richText": {
+					"type": "doc",
+					"attrs": {
+						"dir": "auto"
+					},
+					"content": [
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "m"
+								}
+							]
+						}
+					]
+				}
+			},
+			"parentId": "page:page",
+			"index": "adGBRCwV",
+			"typeName": "shape"
+		},
+		{
 			"x": 6863.407980888307,
 			"y": 34742.42739764639,
 			"rotation": 0,
@@ -3068,6 +3396,43 @@
 			"typeName": "shape"
 		},
 		{
+			"x": -7391.3225226948725,
+			"y": 61959.43169804393,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:F6OxiT9H2u6jdlN6kDRvF",
+			"type": "geo",
+			"props": {
+				"w": 3556.2499237060547,
+				"h": 677.068258521587,
+				"geo": "rectangle",
+				"dash": "draw",
+				"growY": 0,
+				"url": "",
+				"scale": 1,
+				"color": "black",
+				"labelColor": "black",
+				"fill": "none",
+				"size": "xl",
+				"font": "draw",
+				"align": "middle",
+				"verticalAlign": "middle",
+				"richText": {
+					"type": "doc",
+					"content": [
+						{
+							"type": "paragraph"
+						}
+					]
+				}
+			},
+			"parentId": "page:page",
+			"index": "aeVVSRUl",
+			"typeName": "shape"
+		},
+		{
 			"x": 7021.062614451128,
 			"y": -3457.0150400930634,
 			"rotation": 0,
@@ -3092,8 +3457,8 @@
 			"typeName": "shape"
 		},
 		{
-			"x": -6422.168195830916,
-			"y": 64283.70061213119,
+			"x": -6716.959989654159,
+			"y": 62149.58562189682,
 			"rotation": 0,
 			"isLocked": false,
 			"opacity": 1,
@@ -3103,386 +3468,26 @@
 			"props": {
 				"color": "black",
 				"size": "m",
-				"w": 1375.5859375,
+				"w": 1977.1807451980073,
 				"font": "draw",
 				"textAlign": "start",
 				"autoSize": true,
 				"scale": 9.573759518495711,
 				"richText": {
 					"type": "doc",
+					"attrs": {
+						"dir": "auto"
+					},
 					"content": [
 						{
 							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
 							"content": [
 								{
 									"type": "text",
-									"text": "while i < tokens.size():"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "    token = tokens[i]"
-								}
-							]
-						},
-						{
-							"type": "paragraph"
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "    switch (state):"
-								}
-							]
-						},
-						{
-							"type": "paragraph"
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "        case NONE:"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "            if token.type == TOKEN_WORD and token.value == \"server\":"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                expect next token to be TOKEN_LBRACE"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                create new ServerConfig"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                state = SERVER"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                i += 2  // skip 'server {'"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "            else:"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                throw ParseError(\"Unexpected token outside server block\")"
-								}
-							]
-						},
-						{
-							"type": "paragraph"
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "        case SERVER:"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "            if token.type == TOKEN_WORD and token.value == \"location\":"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                expect next token TOKEN_WORD(path) and next TOKEN_LBRACE"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                create new Location"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                state = LOCATION"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                i += 3  // skip 'location PATH {'"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "            else if token.type == TOKEN_WORD:"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                parse server directive (listen, root, server_name, index, error_page, client_max_body_size)"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                expect following tokens according to directive"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                must end with TOKEN_SEMICOLON"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "            else if token.type == TOKEN_RBRACE:"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                // end of server block"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                push currentServer to servers"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                currentServer = NULL"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                state = NONE"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "            else:"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                throw ParseError(\"Unexpected token in server block\")"
-								}
-							]
-						},
-						{
-							"type": "paragraph"
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "        case LOCATION:"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "            if token.type == TOKEN_WORD:"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                parse location directive (root, index, autoindex, allowed_methods, upload, upload_path, return, cgi)"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                must end with TOKEN_SEMICOLON"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "            else if token.type == TOKEN_RBRACE:"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                // end of location block"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                add currentLocation to currentServer"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                currentLocation = NULL"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                state = SERVER"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "            else:"
-								}
-							]
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "                throw ParseError(\"Unexpected token in location block\")"
-								}
-							]
-						},
-						{
-							"type": "paragraph"
-						},
-						{
-							"type": "paragraph",
-							"content": [
-								{
-									"type": "text",
-									"text": "    i += 1"
+									"text": "Multiples clients"
 								}
 							]
 						}
@@ -4567,8 +4572,8 @@
 			"screenBounds": {
 				"x": 0,
 				"y": 0,
-				"w": 1230,
-				"h": 1211.6666259765625
+				"w": 616.6666259765625,
+				"h": 795.8333129882812
 			},
 			"insets": [
 				false,
@@ -4583,9 +4588,9 @@
 			"isChatting": false,
 			"highlightedUserIds": [],
 			"isFocused": true,
-			"devicePixelRatio": 1.2000000476837158,
+			"devicePixelRatio": 1.440000057220459,
 			"isCoarsePointer": false,
-			"isHoveringCanvas": true,
+			"isHoveringCanvas": null,
 			"openMenus": [],
 			"isChangingStyle": false,
 			"isReadonly": false,
@@ -4596,8 +4601,8 @@
 			"typeName": "instance"
 		},
 		{
-			"x": -1270.1829324513874,
-			"y": 50186.47841428065,
+			"x": -2200.391367509981,
+			"y": 49126.32216428065,
 			"rotation": 0,
 			"isLocked": false,
 			"opacity": 1,

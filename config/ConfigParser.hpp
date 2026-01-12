@@ -1,7 +1,6 @@
 #ifndef CONFIG_PARSER_HPP
 #define CONFIG_PARSER_HPP
 
-
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -10,20 +9,7 @@
 #include <stdexcept>
 
 #include "ServerConfig.hpp"
-
-enum TokenType
-{
-    TOKEN_WORD,
-    TOKEN_LBRACE,
-    TOKEN_RBRACE,
-    TOKEN_SEMICOLON
-};
-
-struct Token
-{
-    TokenType type;
-    std::string value;
-};
+#include "Token.hpp"
 
 enum ParseState
 {

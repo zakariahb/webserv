@@ -36,13 +36,13 @@ void Server::setupSocket() {
     if (bind(listening_socket, (struct sockaddr *)&addr, sizeof(addr)) < 0) {
         std::cerr << "Bind failed: " << strerror(errno) << "\n";
         close(listening_socket);
-        exit(-1);
+        return ;
     }
 
     if (listen(listening_socket, SOMAXCONN) < 0) {
         std::cerr << "Listen failed: " << strerror(errno) << "\n";
         close(listening_socket);
-        exit(-1);
+        return ;
     }
 
     FD_SET(listening_socket, &master);
@@ -87,7 +87,7 @@ void Server::acceptNewClient() {
 
     Client c;
     c.socket_fd = client_fd;
-    c.ip = inet_ntoa(client_addr.sin_addr);
+    c.ip = inet_ntoa(client_addr.sin_addr); // forbiden function try to chabge it
     c.port = ntohs(client_addr.sin_port);
     clients.push_back(c);
 

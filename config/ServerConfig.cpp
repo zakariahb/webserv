@@ -1,9 +1,15 @@
 #include "ServerConfig.hpp"
 
-ServerConfig::ServerConfig() : client_max_body_size(0) {}
+ServerConfig::ServerConfig()
+    : server_name("localhost"),       // optional default
+      index("index.html"),            // optional default
+      auto_index(false),              // default: off
+      timeout(4),                     // default max timeout in seconds
+      client_max_body_size(1024)     // optional default
+{}
+
 ServerConfig::~ServerConfig() {}
 
-/* Getters */
 std::vector<std::pair<std::string, int> > ServerConfig::getListens() const { return listens; }
 std::string ServerConfig::getServerName() const { return server_name; }
 std::string ServerConfig::getRoot() const { return root; }
@@ -11,8 +17,9 @@ std::string ServerConfig::getIndex() const { return index; }
 std::map<int, std::string> ServerConfig::getErrorPages() const { return error_pages; }
 size_t ServerConfig::getClientMaxBodySize() const { return client_max_body_size; }
 std::vector<Location> ServerConfig::getLocations() const { return locations; }
+int ServerConfig::getTimeout() const { return timeout;}
+bool ServerConfig::getAutoindex() const { return auto_index;}
 
-/* Setters */
 void ServerConfig::addListen(const std::string &ip, int port)
 {
     listens.push_back(std::make_pair(ip, port));
@@ -33,14 +40,19 @@ void ServerConfig::addLocation(const Location &loc)
     locations.push_back(loc);
 }
 
+void ServerConfig::setTimeout(const int &t){ timeout = t;}
+void ServerConfig::setAutoindex(const bool &a){auto_index = a;}
+
 void ServerConfig::print() const
 {
-    std::cout << "========== SERVER ==========" << std::endl;
+    std::cout << "SERVER" << std::endl;
 
     std::cout << "Server name: " << server_name << std::endl;
     std::cout << "Root: " << root << std::endl;
     std::cout << "Index: " << index << std::endl;
     std::cout << "Client max body size: " << client_max_body_size << std::endl;
+    std::cout << "AutoIndex: " << auto_index << std::endl;
+    std::cout << "Timeout: " << timeout << std::endl;
 
     std::cout << "\n-- Listens --" << std::endl;
     for (size_t i = 0; i < listens.size(); i++)

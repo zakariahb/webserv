@@ -39,6 +39,7 @@ std::vector<Token> tokenize(const std::string &input)
 {
     std::vector<Token> tokens;
     std::string current;
+    Token t = Token(TOKEN_NONE, "");
 
     for (size_t i = 0; i < input.size(); i++)
     {
@@ -48,9 +49,7 @@ std::vector<Token> tokenize(const std::string &input)
         {
             if (!current.empty())
             {
-                Token t;
-                t.type = TOKEN_WORD;
-                t.value = current;
+                t.setToken(TOKEN_WORD, current);
                 tokens.push_back(t);
                 current.clear();
             }
@@ -59,20 +58,17 @@ std::vector<Token> tokenize(const std::string &input)
         {
             if (!current.empty())
             {
-                Token t;
-                t.type = TOKEN_WORD;
-                t.value = current;
+                t.setToken(TOKEN_WORD, current);
                 tokens.push_back(t);
                 current.clear();
             }
 
-            Token t;
             if (c == '{')
-                t.type = TOKEN_LBRACE;
+                t.setToken(TOKEN_LBRACE, "");
             else if (c == '}')
-                t.type = TOKEN_RBRACE;
+            t.setToken(TOKEN_RBRACE, "");
             else
-                t.type = TOKEN_SEMICOLON;
+                t.setToken(TOKEN_SEMICOLON, "");
             tokens.push_back(t);
         }
         else
@@ -81,17 +77,14 @@ std::vector<Token> tokenize(const std::string &input)
 
     if (!current.empty())
     {
-        Token t;
-        t.type = TOKEN_WORD;
-        t.value = current;
+        t.setToken(TOKEN_WORD, current);
         tokens.push_back(t);
     }
 
     return tokens;
 }
 
-void parseConfigTokens(
-    const std::vector<Token> &tokens,
+void parseConfigTokens( const std::vector<Token> &tokens,
     std::vector<ServerConfig> &servers)
 {
     ParseState state = NONE;
@@ -103,9 +96,9 @@ void parseConfigTokens(
     {
         if (state == NONE)
         {
-            if (tokens[i].type == TOKEN_WORD && tokens[i].value == "server")
+            if (tokens[i].getType_val() == TOKEN_WORD && tokens[i].getToken_val() == "server")
             {
-                if (i + 1 >= tokens.size() || tokens[i + 1].type != TOKEN_LBRACE)
+                if (i + 1 >= tokens.size() || tokens[i + 1].getType_val() != TOKEN_LBRACE)
                     throw std::runtime_error("Expected '{' after server");
 
                 currentServer = ServerConfig();
@@ -118,31 +111,31 @@ void parseConfigTokens(
 
         else if (state == SERVER)
         {
-            if (tokens[i].type == TOKEN_WORD && tokens[i].value == "location")
+            if (tokens[i].getType_val() == TOKEN_WORD && tokens[i].getToken_val() == "location")
             {
-                if (i + 2 >= tokens.size() || tokens[i + 1].type != TOKEN_WORD || tokens[i + 2].type != TOKEN_LBRACE)
+                if (i + 2 >= tokens.size() || tokens[i + 1].getType_val()  != TOKEN_WORD || tokens[i + 2].getType_val() != TOKEN_LBRACE)
                     throw std::runtime_error("Invalid location directive");
 
                 currentLocation = Location();
-                currentLocation.setPath(tokens[i + 1].value);
+                currentLocation.setPath(tokens[i + 1].getToken_val());
                 state = LOCATION;
                 i += 3;
             }
-            else if (tokens[i].type == TOKEN_WORD)
+            else if (tokens[i].getType_val() == TOKEN_WORD)
             {
-                std::string directive = tokens[i].value;
+                std::string directive = tokens[i].getToken_val();
                 i++;
 
                 std::vector<std::string> args;
-                while (i < tokens.size() && tokens[i].type != TOKEN_SEMICOLON)
+                while (i < tokens.size() && tokens[i].getType_val() != TOKEN_SEMICOLON)
                 {
-                    if (tokens[i].type != TOKEN_WORD)
+                    if (tokens[i].getType_val() != TOKEN_WORD)
                         throw std::runtime_error("Invalid token in server directive");
-                    args.push_back(tokens[i].value);
+                    args.push_back(tokens[i].getToken_val());
                     i++;
                 }
 
-                if (i >= tokens.size() || tokens[i].type != TOKEN_SEMICOLON)
+                if (i >= tokens.size() || tokens[i].getType_val() != TOKEN_SEMICOLON)
                     throw std::runtime_error("Missing ';' in server directive");
 
                 i++;
@@ -175,11 +168,21 @@ void parseConfigTokens(
                     int code = std::atoi(args[0].c_str());
                     currentServer.addErrorPage(code, args[1]);
                 }
-
+                else if(directive == "auto_index" && args.size() == 1)
+                {
+                    currentServer.setAutoindex(args[0] == "on");
+                }
+                else if(directive == "timeout" && args.size() == 1)
+                {
+                    int timeout = std::atoi(args[0].c_str());
+                    if(timeout >= 60 || timeout <= 4)
+                            throw std::runtime_error("Error Timeout");
+                    currentServer.setTimeout(timeout);
+                }
                 else
                     throw std::runtime_error("Unknown or invalid server directive");
             }
-            else if (tokens[i].type == TOKEN_RBRACE)
+            else if (tokens[i].getType_val() == TOKEN_RBRACE)
             {
                 servers.push_back(currentServer);
                 state = NONE;
@@ -191,21 +194,21 @@ void parseConfigTokens(
 
         else if (state == LOCATION)
         {
-            if (tokens[i].type == TOKEN_WORD)
+            if (tokens[i].getType_val() == TOKEN_WORD)
             {
-                std::string directive = tokens[i].value;
+                std::string directive = tokens[i].getToken_val();
                 i++;
 
                 std::vector<std::string> args;
-                while (i < tokens.size() && tokens[i].type != TOKEN_SEMICOLON)
+                while (i < tokens.size() && tokens[i].getType_val() != TOKEN_SEMICOLON)
                 {
-                    if (tokens[i].type != TOKEN_WORD)
+                    if (tokens[i].getType_val() != TOKEN_WORD)
                         throw std::runtime_error("Invalid token in location directive");
-                    args.push_back(tokens[i].value);
+                    args.push_back(tokens[i].getToken_val());
                     i++;
                 }
 
-                if (i >= tokens.size() || tokens[i].type != TOKEN_SEMICOLON)
+                if (i >= tokens.size() || tokens[i].getType_val() != TOKEN_SEMICOLON)
                     throw std::runtime_error("Missing ';' in location directive");
 
                 i++;
@@ -243,7 +246,7 @@ void parseConfigTokens(
                 else
                     throw std::runtime_error("Unknown or invalid location directive");
             }
-            else if (tokens[i].type == TOKEN_RBRACE)
+            else if (tokens[i].getType_val() == TOKEN_RBRACE)
             {
                 currentServer.addLocation(currentLocation);
                 state = SERVER;
@@ -268,7 +271,4 @@ void ConfigParser::parseFile(const std::string &filename)
     parseConfigTokens(tokens, servers);
 }
 
-const std::vector<ServerConfig> &ConfigParser::getServers() const
-{
-    return servers;
-}
+const std::vector<ServerConfig> &ConfigParser::getServers() const { return servers; }
