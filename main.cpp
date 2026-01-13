@@ -1,33 +1,11 @@
-#include "config/ConfigParser.hpp"
-#include <iostream>
+#include "Request.hpp"
+#include "Response.hpp"
 
-int main(int ac, char **av)
+int main()
 {
-    // Server server(5600);
-    //     server.run();
-    
-    
-    if (ac != 2)
-    {
-        std::cerr << "Usage: ./webserv config.conf" << std::endl;
-        return 1;
-    }
-    try
-    {
-        
-        ConfigParser parser;
-        parser.parseFile(av[1]);
-
-        const std::vector<ServerConfig> &servers = parser.getServers();
-
-        for (size_t i = 0; i < servers.size(); i++)
-            servers[i].print();
-    }
-    catch (std::exception &e)
-    {
-        std::cerr << "Error: " << e.what() << std::endl;
-        return 1;
-    }
-
+    std::cout << "Hello " << std::endl;
+    std::string rawData = "";
+    Request request(rawData);
+    Response response(request);
     return 0;
 }
