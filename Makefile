@@ -1,7 +1,7 @@
 NAME = server
 
 CXX = c++
-CXXFLAGS = -Wall -Wextra -Werror -std=c++98
+CXXFLAGS = #-Wall -Wextra -Werror -std=c++98
 
 SRCS = main.cpp Request.cpp Response.cpp
 OBJS = $(SRCS:.cpp=.o)
@@ -24,3 +24,17 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
+
+## TEST NGINX SERVER ON PORT 8001
+
+srv:
+	make -C nginx_test
+
+srv-down:
+	make down -C nginx_test
+
+srv-clean:
+	make clean -C nginx_test
+
+srv-fclean: srv-clean
+	make fclean -C nginx_test

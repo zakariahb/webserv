@@ -8,5 +8,6 @@
 !.gitignore
 !Dockerfile
 !*.tldr
+!*.yml
 
 !*/
