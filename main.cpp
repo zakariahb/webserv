@@ -4,8 +4,10 @@
 int main()
 {
     std::cout << "Hello " << std::endl;
-    std::string rawData = "";
+    std::string rawData = "GET /";
     Request request(rawData);
+    Response response(request);
+    
     // Response response(request);
     return 0;
 }

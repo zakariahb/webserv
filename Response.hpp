@@ -1,12 +1,14 @@
 
 #pragma once
-
+#include "Request.hpp"
 #include <iostream>
-
+class Request;
 class Response {
   private:
-    std::string method;
+    int status_code;
+    std::string content;
   public:
-    Response(std::string rawData);
+    Response(Request req);
+    void serve();
     ~Response();
 };
