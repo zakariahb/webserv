@@ -6,7 +6,7 @@
 //     return 0;
 // }
 
-
+#include "sys/wait.h"
 #include "iostream"
 #include <unistd.h>
 #include "iostream"
@@ -46,7 +46,7 @@ std::string cgi_file()
 		dup2(out_fd[1], STDOUT_FILENO);
 		close (in_fd[1]);
 		close (out_fd[0]);
-        execve(run_args[0], run_args, environ);
+        execve(run_args[0], run_args, envp);
 
 		exit(1);
     }
@@ -78,3 +78,8 @@ std::string cgi_file()
 
 
 
+int main()
+{
+    cgi_file();
+    return 0;
+}
