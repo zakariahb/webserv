@@ -1,12 +1,12 @@
 
 #pragma once
 #include "Request.hpp"
-#include <iostream>
 class Request;
 class Response {
   private:
     int status_code;
-    std::string content;
+    std::stringstream content;
+    std::map<int, std::string> status;
   public:
     Response(Request req);
     void serve();

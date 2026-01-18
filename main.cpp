@@ -7,7 +7,6 @@ int main()
     std::string rawData = "GET /";
     Request request(rawData);
     Response response(request);
-    
-    // Response response(request);
+    response.serve();
     return 0;
 }
