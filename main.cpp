@@ -1,11 +1,3 @@
-// #include "server_linux.hpp"
-
-// int main() {
-//     Server server(5600);
-//     server.run();
-//     return 0;
-// }
-
 #include "sys/wait.h"
 #include "iostream"
 #include <unistd.h>
@@ -38,10 +30,8 @@ std::string cgi_file()
 	pipe(in_fd);
 	pipe(out_fd);
     pid_t pid = fork();
-	// std::cout << "zakaria0\n";
 	if (pid == 0)
     {
-		// std::cout << "zakaria1\n";
 		dup2(in_fd[0], STDIN_FILENO);		
 		dup2(out_fd[1], STDOUT_FILENO);
 		close (in_fd[1]);
@@ -52,7 +42,6 @@ std::string cgi_file()
     }
 	else
 	{
-		// std::cout << "zakaria2\n";
 		close(in_fd[0]);
 		close(out_fd[1]);
 
@@ -72,14 +61,60 @@ std::string cgi_file()
 		std::cout <<   "cgi : " << out << std::endl;
 		return out;
 	}
-	// std::cout << "zakaria3\n";
 }
+
+
+
+//#include <fcntl.h>
+//
+//fcntl(pipefd[0], F_SETFL, O_NONBLOCK);
+//fcntl(pipefd[1], F_SETFL, O_NONBLOCK);
+//
+int main()
+{
+
+    ewhfghwegf
+    tru
+
+    cgi_file();
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
 
 int main()
 {
-    cgi_file();
-    return 0;
+    try {
+        
+        eewdf
+    }
+    catch
 }
