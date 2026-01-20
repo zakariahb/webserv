@@ -11,12 +11,11 @@ class Request {
     std::string rawData;
     std::string method;
     std::string uri;
-    std::string httpVersion;
     std::map<std::string, std::string> headers;
     std::string body;
     size_t contentLength;
-    void  parseLine(std::string &line);
     bool completed;
+    void  parseLine(std::string &line);
 
   public:
     Request(std::string rawData);

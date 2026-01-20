@@ -1,6 +1,7 @@
 #include "Request.hpp"
 
-Request::Request(std::string rawdata): completed(true), method(NULL),  {
+Request::Request(std::string rawdata)
+    : method(NULL), uri("/"), body(""), contentLength(0), completed(true) {
     std::stringstream data_stream(rawdata);
     std::string line;
     while (std::getline(data_stream, line)) {
@@ -25,7 +26,6 @@ void Request::parseLine(std::string &line) {
             // create a 400 response, from response class 
         }
 }
-
 
 
 
