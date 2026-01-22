@@ -1,6 +1,7 @@
 #include "Response.hpp"
 
 Response::Response(Request req): status_code(200),content("") {
+    (void)req;
     std::time_t now = std::time(0);
     std::string dt = std::ctime(&now);
 
