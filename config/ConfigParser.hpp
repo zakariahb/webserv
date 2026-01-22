@@ -7,6 +7,8 @@
 #include <vector>
 #include <cstdlib>
 #include <stdexcept>
+#include <sstream>
+#include <cctype>
 
 #include "ServerConfig.hpp"
 #include "Token.hpp"

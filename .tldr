@@ -19,13 +19,13 @@
 			"com.tldraw.shape.group": 0,
 			"com.tldraw.shape.text": 4,
 			"com.tldraw.shape.bookmark": 2,
-			"com.tldraw.shape.draw": 3,
+			"com.tldraw.shape.draw": 4,
 			"com.tldraw.shape.geo": 11,
 			"com.tldraw.shape.note": 10,
 			"com.tldraw.shape.line": 5,
 			"com.tldraw.shape.frame": 1,
 			"com.tldraw.shape.arrow": 8,
-			"com.tldraw.shape.highlight": 2,
+			"com.tldraw.shape.highlight": 3,
 			"com.tldraw.shape.embed": 4,
 			"com.tldraw.shape.image": 5,
 			"com.tldraw.shape.video": 4,
@@ -633,8 +633,8 @@
 			"typeName": "shape"
 		},
 		{
-			"x": 1140.136571547113,
-			"y": -30038.481602149583,
+			"x": 4063.7480217424254,
+			"y": -64316.25792133547,
 			"z": 0.05,
 			"meta": {},
 			"id": "camera:page:page",
@@ -654,6 +654,156 @@
 				"isAnimated": false
 			},
 			"meta": {}
+		},
+		{
+			"x": -2977.163103824265,
+			"y": 68941.98322424364,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:mTyr3n-svFUouW9iqO3V_",
+			"type": "text",
+			"props": {
+				"color": "black",
+				"size": "m",
+				"w": 16801.088568865656,
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 28.7227073703678,
+				"richText": {
+					"type": "doc",
+					"attrs": {
+						"dir": "auto"
+					},
+					"content": [
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "vector of index index.html index.php kkk.html; "
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "Vector inside locations"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "Error pages"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "check duplicate from server to server"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "Multiport"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "inheritance of server attribute for locations  "
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "redirection 301 to 308"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "php -> python, cgi"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "allowed methods check get post delete "
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "WAHADATE CHECK IN CLIENT MAX BODY SIZE "
+								}
+							]
+						}
+					]
+				}
+			},
+			"parentId": "page:page",
+			"index": "aijWCvTV",
+			"typeName": "shape"
 		},
 		{
 			"x": -5006.176584927089,
@@ -906,8 +1056,7 @@
 			"editingShapeId": null,
 			"croppingShapeId": null,
 			"selectedShapeIds": [
-				"shape:EZ6EiG6or_WbhfXnr8QlT",
-				"shape:CGHki0DaUtf_Nl8bM86mx"
+				"shape:mTyr3n-svFUouW9iqO3V_"
 			],
 			"hoveredShapeId": null,
 			"erasingShapeIds": [],
@@ -2774,6 +2923,48 @@
 			"typeName": "shape"
 		},
 		{
+			"x": -7021.861387602974,
+			"y": 70286.09932868749,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:MHwXDb5_b6G-ubiJX36w5",
+			"type": "text",
+			"props": {
+				"color": "black",
+				"size": "m",
+				"w": 89.82378387451172,
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1,
+				"richText": {
+					"type": "doc",
+					"attrs": {
+						"dir": "auto"
+					},
+					"content": [
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "server "
+								}
+							]
+						}
+					]
+				}
+			},
+			"parentId": "page:page",
+			"index": "ahaNKERV",
+			"typeName": "shape"
+		},
+		{
 			"x": -5350.8416108264555,
 			"y": 9563.95691641489,
 			"rotation": 0,
@@ -4562,7 +4753,7 @@
 			"brush": null,
 			"scribbles": [],
 			"cursor": {
-				"type": "default",
+				"type": "move",
 				"rotation": 0
 			},
 			"isFocusMode": false,
@@ -4572,8 +4763,8 @@
 			"screenBounds": {
 				"x": 0,
 				"y": 0,
-				"w": 616.6666259765625,
-				"h": 795.8333129882812
+				"w": 443.7499694824219,
+				"h": 868.0555419921875
 			},
 			"insets": [
 				false,
@@ -4590,7 +4781,7 @@
 			"isFocused": true,
 			"devicePixelRatio": 1.440000057220459,
 			"isCoarsePointer": false,
-			"isHoveringCanvas": null,
+			"isHoveringCanvas": true,
 			"openMenus": [],
 			"isChangingStyle": false,
 			"isReadonly": false,
@@ -5633,7 +5824,7 @@
 				"segments": [
 					{
 						"type": "free",
-						"points": "AAAAAAA4"
+						"path": "AAAAAAAAAAAAAAA/"
 					}
 				],
 				"color": "black",

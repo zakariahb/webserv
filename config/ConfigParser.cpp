@@ -1,56 +1,69 @@
 #include "ConfigParser.hpp"
 
-std::string cleanLine(const std::string &line)
+static std::string trim(const std::string &s)
 {
-    std::string l = line;
-    size_t pos = l.find('#');
-    if (pos != std::string::npos)
-        l = l.substr(0, pos);
-
     size_t start = 0;
-    while (start < l.size() && std::isspace(l[start]))
+    while (start < s.size() && std::isspace(static_cast<unsigned char>(s[start])))
         start++;
 
-    size_t end = l.size();
-    while (end > start && std::isspace(l[end - 1]))
+    size_t end = s.size();
+    while (end > start && std::isspace(static_cast<unsigned char>(s[end - 1])))
         end--;
 
-    if (start >= end)
-        return "";
-    return l.substr(start, end - start);
+    return s.substr(start, end - start);
 }
 
-std::string cleaner_liner(const std::string &filename)
+static std::string cleanLine(const std::string &line)
+{
+    size_t pos = line.find('#');
+    std::string noComment = (pos == std::string::npos) ? line : line.substr(0, pos);
+    return trim(noComment);
+}
+
+static int toInt(const std::string &s, const std::string &err)
+{
+    std::stringstream ss(s);
+    int value;
+    char extra;
+
+    if (!(ss >> value) || (ss >> extra))
+        throw std::runtime_error(err);
+
+    return value;
+}
+
+static std::string readConfigFile(const std::string &filename)
 {
     std::ifstream file(filename.c_str());
-    if (!file.is_open())
+    if (!file)
         throw std::runtime_error("Cannot open config file");
 
     std::string line;
-    std::string result;
+    std::ostringstream content;
 
     while (std::getline(file, line))
-        result += cleanLine(line) + " ";
-
-    return result;
+    {
+        std::string cleaned = cleanLine(line);
+        if (!cleaned.empty())
+            content << cleaned << '\n';
+    }
+    return content.str();
 }
 
 std::vector<Token> tokenize(const std::string &input)
 {
     std::vector<Token> tokens;
     std::string current;
-    Token t = Token(TOKEN_NONE, "");
 
     for (size_t i = 0; i < input.size(); i++)
     {
         char c = input[i];
-        
-        if (std::isspace(c))
+
+        if (std::isspace(static_cast<unsigned char>(c)))
         {
             if (!current.empty())
             {
-                t.setToken(TOKEN_WORD, current);
-                tokens.push_back(t);
+                tokens.push_back(Token(TOKEN_WORD, current));
                 current.clear();
             }
         }
@@ -58,34 +71,48 @@ std::vector<Token> tokenize(const std::string &input)
         {
             if (!current.empty())
             {
-                t.setToken(TOKEN_WORD, current);
-                tokens.push_back(t);
+                tokens.push_back(Token(TOKEN_WORD, current));
                 current.clear();
             }
 
             if (c == '{')
-                t.setToken(TOKEN_LBRACE, "");
+                tokens.push_back(Token(TOKEN_LBRACE, ""));
             else if (c == '}')
-            t.setToken(TOKEN_RBRACE, "");
+                tokens.push_back(Token(TOKEN_RBRACE, ""));
             else
-                t.setToken(TOKEN_SEMICOLON, "");
-            tokens.push_back(t);
+                tokens.push_back(Token(TOKEN_SEMICOLON, ""));
         }
         else
             current += c;
     }
 
     if (!current.empty())
-    {
-        t.setToken(TOKEN_WORD, current);
-        tokens.push_back(t);
-    }
+        tokens.push_back(Token(TOKEN_WORD, current));
 
     return tokens;
 }
 
-void parseConfigTokens( const std::vector<Token> &tokens,
-    std::vector<ServerConfig> &servers)
+static std::vector<std::string> collectArgs(const std::vector<Token> &tokens, size_t &i)
+{
+    std::vector<std::string> args;
+
+    while (i < tokens.size() && tokens[i].getType_val() != TOKEN_SEMICOLON)
+    {
+        if (tokens[i].getType_val() != TOKEN_WORD)
+            throw std::runtime_error("Invalid argument");
+        args.push_back(tokens[i].getToken_val());
+        i++;
+    }
+
+    if (i >= tokens.size() || tokens[i].getType_val() != TOKEN_SEMICOLON)
+        throw std::runtime_error("Missing ';'");
+
+    i++;
+    return args;
+}
+
+void parseConfigTokens(const std::vector<Token> &tokens,
+                       std::vector<ServerConfig> &servers)
 {
     ParseState state = NONE;
     ServerConfig currentServer;
@@ -96,9 +123,11 @@ void parseConfigTokens( const std::vector<Token> &tokens,
     {
         if (state == NONE)
         {
-            if (tokens[i].getType_val() == TOKEN_WORD && tokens[i].getToken_val() == "server")
+            if (tokens[i].getType_val() == TOKEN_WORD &&
+                tokens[i].getToken_val() == "server")
             {
-                if (i + 1 >= tokens.size() || tokens[i + 1].getType_val() != TOKEN_LBRACE)
+                if (i + 1 >= tokens.size() ||
+                    tokens[i + 1].getType_val() != TOKEN_LBRACE)
                     throw std::runtime_error("Expected '{' after server");
 
                 currentServer = ServerConfig();
@@ -106,15 +135,18 @@ void parseConfigTokens( const std::vector<Token> &tokens,
                 i += 2;
             }
             else
-                throw std::runtime_error("Unexpected token outside server");
+                throw std::runtime_error("Unexpected token outside server block");
         }
 
         else if (state == SERVER)
         {
-            if (tokens[i].getType_val() == TOKEN_WORD && tokens[i].getToken_val() == "location")
+            if (tokens[i].getType_val() == TOKEN_WORD &&
+                tokens[i].getToken_val() == "location")
             {
-                if (i + 2 >= tokens.size() || tokens[i + 1].getType_val()  != TOKEN_WORD || tokens[i + 2].getType_val() != TOKEN_LBRACE)
-                    throw std::runtime_error("Invalid location directive");
+                if (i + 2 >= tokens.size() ||
+                    tokens[i + 1].getType_val() != TOKEN_WORD ||
+                    tokens[i + 2].getType_val() != TOKEN_LBRACE)
+                    throw std::runtime_error("Invalid location syntax");
 
                 currentLocation = Location();
                 currentLocation.setPath(tokens[i + 1].getToken_val());
@@ -126,61 +158,40 @@ void parseConfigTokens( const std::vector<Token> &tokens,
                 std::string directive = tokens[i].getToken_val();
                 i++;
 
-                std::vector<std::string> args;
-                while (i < tokens.size() && tokens[i].getType_val() != TOKEN_SEMICOLON)
-                {
-                    if (tokens[i].getType_val() != TOKEN_WORD)
-                        throw std::runtime_error("Invalid token in server directive");
-                    args.push_back(tokens[i].getToken_val());
-                    i++;
-                }
-
-                if (i >= tokens.size() || tokens[i].getType_val() != TOKEN_SEMICOLON)
-                    throw std::runtime_error("Missing ';' in server directive");
-
-                i++;
+                std::vector<std::string> args = collectArgs(tokens, i);
 
                 if (directive == "server_name" && args.size() == 1)
                     currentServer.setServerName(args[0]);
-
                 else if (directive == "root" && args.size() == 1)
                     currentServer.setRoot(args[0]);
-
-                else if (directive == "index" && args.size() == 1)
-                    currentServer.setIndex(args[0]);
-
+                else if (directive == "index")
+                    for (size_t j = 0; j < args.size(); j++)
+                        currentServer.setIndex(args[j]);
                 else if (directive == "client_max_body_size" && args.size() == 1)
-                    currentServer.setClientMaxBodySize(std::atoi(args[0].c_str()));
-
+                    currentServer.setClientMaxBodySize(toInt(args[0], "Invalid body size"));
                 else if (directive == "listen" && args.size() == 1)
                 {
                     size_t pos = args[0].find(':');
                     if (pos == std::string::npos)
-                        throw std::runtime_error("Invalid listen format");
+                        throw std::runtime_error("listen must be ip:port");
 
-                    std::string ip = args[0].substr(0, pos);
-                    int port = std::atoi(args[0].substr(pos + 1).c_str());
-                    currentServer.addListen(ip, port);
+                    currentServer.addListen(
+                        args[0].substr(0, pos),
+                        toInt(args[0].substr(pos + 1), "Invalid port"));
                 }
-
                 else if (directive == "error_page" && args.size() == 2)
-                {
-                    int code = std::atoi(args[0].c_str());
-                    currentServer.addErrorPage(code, args[1]);
-                }
-                else if(directive == "auto_index" && args.size() == 1)
-                {
+                    currentServer.addErrorPage(toInt(args[0], "Invalid error code"), args[1]);
+                else if (directive == "autoindex" && args.size() == 1)
                     currentServer.setAutoindex(args[0] == "on");
-                }
-                else if(directive == "timeout" && args.size() == 1)
+                else if (directive == "timeout" && args.size() == 1)
                 {
-                    int timeout = std::atoi(args[0].c_str());
-                    if(timeout >= 60 || timeout <= 4)
-                            throw std::runtime_error("Error Timeout");
-                    currentServer.setTimeout(timeout);
+                    int t = toInt(args[0], "Invalid timeout");
+                    if (t < 5 || t > 60)
+                        throw std::runtime_error("Timeout must be 5–60 seconds");
+                    currentServer.setTimeout(t);
                 }
                 else
-                    throw std::runtime_error("Unknown or invalid server directive");
+                    throw std::runtime_error("Unknown server directive");
             }
             else if (tokens[i].getType_val() == TOKEN_RBRACE)
             {
@@ -199,52 +210,28 @@ void parseConfigTokens( const std::vector<Token> &tokens,
                 std::string directive = tokens[i].getToken_val();
                 i++;
 
-                std::vector<std::string> args;
-                while (i < tokens.size() && tokens[i].getType_val() != TOKEN_SEMICOLON)
-                {
-                    if (tokens[i].getType_val() != TOKEN_WORD)
-                        throw std::runtime_error("Invalid token in location directive");
-                    args.push_back(tokens[i].getToken_val());
-                    i++;
-                }
-
-                if (i >= tokens.size() || tokens[i].getType_val() != TOKEN_SEMICOLON)
-                    throw std::runtime_error("Missing ';' in location directive");
-
-                i++;
+                std::vector<std::string> args = collectArgs(tokens, i);
 
                 if (directive == "root" && args.size() == 1)
                     currentLocation.setRoot(args[0]);
-
-                else if (directive == "index" && args.size() == 1)
-                    currentLocation.setIndex(args[0]);
-
+                else if (directive == "index")
+                    for(size_t j = 0; j < args.size(); j++)
+                        currentLocation.setIndex(args[j]);
                 else if (directive == "autoindex" && args.size() == 1)
                     currentLocation.setAutoindex(args[0] == "on");
-
-                else if (directive == "allowed_methods" && args.size() >= 1)
-                {
+                else if (directive == "allowed_methods")
                     for (size_t j = 0; j < args.size(); j++)
                         currentLocation.addAllowedMethod(args[j]);
-                }
-
                 else if (directive == "upload" && args.size() == 1)
                     currentLocation.setUploadEnabled(args[0] == "on");
-
                 else if (directive == "upload_path" && args.size() == 1)
                     currentLocation.setUploadPath(args[0]);
-
                 else if (directive == "cgi" && args.size() == 2)
                     currentLocation.addCgiExtension(args[0], args[1]);
-
                 else if (directive == "return" && args.size() == 2)
-                {
-                    int code = std::atoi(args[0].c_str());
-                    currentLocation.setRedirect(code, args[1]);
-                }
-
+                    currentLocation.setRedirect(toInt(args[0], "Invalid return code"), args[1]);
                 else
-                    throw std::runtime_error("Unknown or invalid location directive");
+                    throw std::runtime_error("Unknown location directive");
             }
             else if (tokens[i].getType_val() == TOKEN_RBRACE)
             {
@@ -266,9 +253,13 @@ ConfigParser::~ConfigParser() {}
 
 void ConfigParser::parseFile(const std::string &filename)
 {
-    std::string content = cleaner_liner(filename);
+    std::string content = readConfigFile(filename);
     std::vector<Token> tokens = tokenize(content);
     parseConfigTokens(tokens, servers);
 }
 
-const std::vector<ServerConfig> &ConfigParser::getServers() const { return servers; }
+const std::vector<ServerConfig> &ConfigParser::getServers() const
+{
+    return servers;
+}
+
