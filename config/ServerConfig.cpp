@@ -4,12 +4,7 @@ ServerConfig::ServerConfig()
     : server_name("localhost"),
       auto_index(false),
       timeout(4),
-      client_max_body_size(1024),
-      server_name_set(false),
-      root_set(false),
-      autoindex_set(false),
-      timeout_set(false),
-      body_size_set(false)
+      client_max_body_size(1024)
 {
 }
 
@@ -47,17 +42,11 @@ void ServerConfig::addListen(const std::string &ip, int port)
 
 void ServerConfig::setServerName(const std::string &name)
 {
-    if (server_name_set)
-        throw std::runtime_error("Duplicate server_name directive");
-    server_name_set = true;
     server_name = name;
 }
 
 void ServerConfig::setRoot(const std::string &r)
 {
-    if (root_set)
-        throw std::runtime_error("Duplicate root directive in server");
-    root_set = true;
     root = r;
 }
 
@@ -73,16 +62,11 @@ void ServerConfig::setIndex(const std::string &idx)
 
 void ServerConfig::setClientMaxBodySize(size_t size)
 {
-    if (body_size_set)
-        throw std::runtime_error("Duplicate client_max_body_size");
-    body_size_set = true;
     client_max_body_size = size;
 }
 
 void ServerConfig::addErrorPage(int code, const std::string &path)
 {
-    if (error_pages.count(code))
-        throw std::runtime_error("Duplicate error_page directive");
     error_pages[code] = path;
 }
 
@@ -98,17 +82,11 @@ void ServerConfig::addLocation(const Location &loc)
 
 void ServerConfig::setTimeout(const int &t)
 {
-    if (timeout_set)
-        throw std::runtime_error("Duplicate timeout directive");
-    timeout_set = true;
     timeout = t;
 }
 
 void ServerConfig::setAutoindex(const bool &a)
 {
-    if (autoindex_set)
-        throw std::runtime_error("Duplicate autoindex directive");
-    autoindex_set = true;
     auto_index = a;
 }
 

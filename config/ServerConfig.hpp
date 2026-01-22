@@ -22,12 +22,6 @@ private:
     size_t client_max_body_size;
     std::vector<Location> locations;
 
-    bool server_name_set;
-    bool root_set;
-    bool autoindex_set;
-    bool timeout_set;
-    bool body_size_set;
-
 public:
     ServerConfig();
     ~ServerConfig();
