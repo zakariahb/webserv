@@ -1,36 +1,39 @@
 #include "Request.hpp"
 
 Request::Request(std::string rawdata)
-    : method(NULL), uri("/"), body(""), contentLength(0), completed(true) {
+    : method(Method::NONE_), uri(""), httpVersion(""), body(""), contentLength(0), completed(true) {
     std::stringstream data_stream(rawdata);
     std::string line;
     std::cout << "done very very "<< std::endl;
-    while (std::getline(data_stream, line)) {
-        parseLine(line);
-        if (!completed) {
-            // serveErrorPage
-            break ;
-        }
-    }
-    std::cout << "method is " << method << std::endl;
+    if (std::getline(data_stream, line))
+        parseRequest(line);
+    // parseHeader
+    
+    
+    std::cout << "method is " << method;
+    std::cout << " uri is " << uri;
+    std::cout << " httpVersion is " << httpVersion;
+    std::cout << std::endl;
 }
 
-void Request::parseLine(std::string &line) {
+void Request::parseRequest(std::string &line) {
 
-    if (method.empty())
+    std::istringstream iss(line);
+    std::string w;
+
+    if (method == Method::NONE_ && (iss >> w))
     {
-        if (line.compare(0, 4, "GET "))
-            method = "GET";
-        else if (line.compare(0, 5, "POST "))
-            method = "POST";
-        else if (line.compare(0, 7, "DELETE "))
-            method = "DELETE";
-        else {
-            completed = false;
-            method = "";
-            // create a 400 response, from response class 
-        }
+        if (w == "GET")
+            method = Method::GET_;
+        else if (w == "POST")
+            method = Method::POST_;
+        else if (w == "DELETE")
+            method = Method::DELETE_;
     }
+    if (!(iss >> uri))
+        return ;
+    if (!(iss >> httpVersion))
+        return ;
 }
 
 

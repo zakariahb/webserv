@@ -5,17 +5,20 @@
 #include <sstream>
 #include <map>
 #include <ctime>
+#include "Enums.hpp"
+
 
 class Request {
   private:
     std::string rawData;
-    std::string method;
+    Method::type method;
     std::string uri;
+    std::string httpVersion;
     std::map<std::string, std::string> headers;
     std::string body;
     size_t contentLength;
     bool completed;
-    void  parseLine(std::string &line);
+    void  parseRequest(std::string &line);
 
   public:
     Request(std::string rawData);
