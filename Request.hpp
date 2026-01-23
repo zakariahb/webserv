@@ -26,4 +26,5 @@ class Request {
     Request &operator=(Request const &other);
     ~Request();
     static std::pair<std::string, std::string> splitLine(const std::string &line);
+    static std::string strTrim(const std::string &line, const std::string &ws);
 };
