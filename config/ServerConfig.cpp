@@ -4,7 +4,12 @@ ServerConfig::ServerConfig()
     : server_name("localhost"),
       auto_index(false),
       timeout(4),
-      client_max_body_size(1024)
+      client_max_body_size(1024),
+      hasserver_name(false),
+      has_root(false),
+      hasauto_index(false),
+      hastime_out(false),
+      has_client_maxbs(false)
 {
 }
 
@@ -42,11 +47,17 @@ void ServerConfig::addListen(const std::string &ip, int port)
 
 void ServerConfig::setServerName(const std::string &name)
 {
+    if(hasserver_name)
+        throw std::runtime_error("Duplicate timeout");
+    hasserver_name = true;
     server_name = name;
 }
 
 void ServerConfig::setRoot(const std::string &r)
 {
+    if(has_root)
+        throw std::runtime_error("Duplicate timeout");
+    has_root = true;
     root = r;
 }
 
@@ -62,6 +73,9 @@ void ServerConfig::setIndex(const std::string &idx)
 
 void ServerConfig::setClientMaxBodySize(size_t size)
 {
+    if(has_client_maxbs)
+        throw std::runtime_error("duplicate cient max body size");
+    has_client_maxbs = true;
     client_max_body_size = size;
 }
 
@@ -82,11 +96,17 @@ void ServerConfig::addLocation(const Location &loc)
 
 void ServerConfig::setTimeout(const int &t)
 {
+    if(hastime_out)
+        throw std::runtime_error("Duplicate timeout");
+    hastime_out = true;
     timeout = t;
 }
 
 void ServerConfig::setAutoindex(const bool &a)
 {
+    if(hasauto_index)
+        throw std::runtime_error("Duplicate autoindex");
+    hasauto_index = true;
     auto_index = a;
 }
 

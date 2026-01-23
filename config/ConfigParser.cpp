@@ -1,7 +1,5 @@
 #include "ConfigParser.hpp"
 
-// ================= UTILS =================
-
 static std::string trim(const std::string &s)
 {
     size_t start = 0;
@@ -52,7 +50,6 @@ static std::string readConfigFile(const std::string &filename)
     return content.str();
 }
 
-// ================= TOKENIZER =================
 
 std::vector<Token> tokenize(const std::string &input)
 {
@@ -117,8 +114,6 @@ static std::vector<std::string> collectArgs(const std::vector<Token> &tokens, si
     return args;
 }
 
-// ================= VALIDATION HELPERS =================
-
 static bool isMethodValid(const std::string &m)
 {
     return (m == "GET" || m == "POST" || m == "DELETE");
@@ -130,23 +125,15 @@ static void checkOnOff(const std::string &v, const std::string &name)
         throw std::runtime_error(name + " must be 'on' or 'off'");
 }
 
-// ================= PARSER =================
-
 void parseConfigTokens(const std::vector<Token> &tokens,
                        std::vector<ServerConfig> &servers)
 {
     ParseState state = NONE;
     ServerConfig currentServer;
     Location currentLocation;
-
-    // duplicate checks
-    bool hasServerName = false;
-    bool hasRoot = false;
-
     size_t i = 0;
     while (i < tokens.size())
     {
-        // ================= NONE =================
         if (state == NONE)
         {
             if (tokens[i].getType_val() == TOKEN_WORD &&
@@ -157,9 +144,6 @@ void parseConfigTokens(const std::vector<Token> &tokens,
                     throw std::runtime_error("Expected '{' after server");
 
                 currentServer = ServerConfig();
-                hasServerName = false;
-                hasRoot = false;
-
                 state = SERVER;
                 i += 2;
             }
@@ -167,7 +151,6 @@ void parseConfigTokens(const std::vector<Token> &tokens,
                 throw std::runtime_error("Only 'server' allowed at top level");
         }
 
-        // ================= SERVER =================
         else if (state == SERVER)
         {
             if (tokens[i].getType_val() == TOKEN_WORD &&
@@ -195,29 +178,20 @@ void parseConfigTokens(const std::vector<Token> &tokens,
 
                 std::vector<std::string> args = collectArgs(tokens, i);
 
-                // ---- server_name ----
                 if (directive == "server_name")
                 {
                     if (args.size() != 1)
                         throw std::runtime_error("server_name must have exactly 1 argument");
-                    if (hasServerName)
-                        throw std::runtime_error("Duplicate server_name");
-                    hasServerName = true;
                     currentServer.setServerName(args[0]);
                 }
 
-                // ---- root ----
                 else if (directive == "root")
                 {
                     if (args.size() != 1)
                         throw std::runtime_error("root must have exactly 1 argument");
-                    if (hasRoot)
-                        throw std::runtime_error("Duplicate root");
-                    hasRoot = true;
                     currentServer.setRoot(args[0]);
                 }
 
-                // ---- index ----
                 else if (directive == "index")
                 {
                     if (args.empty())
@@ -226,7 +200,6 @@ void parseConfigTokens(const std::vector<Token> &tokens,
                         currentServer.setIndex(args[j]);
                 }
 
-                // ---- client_max_body_size ----
                 else if (directive == "client_max_body_size")
                 {
                     if (args.size() != 1)
@@ -237,16 +210,13 @@ void parseConfigTokens(const std::vector<Token> &tokens,
                     currentServer.setClientMaxBodySize(size);
                 }
 
-                // ---- listen ----
                 else if (directive == "listen")
                 {
                     if (args.size() != 1)
                         throw std::runtime_error("listen must be ip:port");
-
                     size_t pos = args[0].find(':');
                     if (pos == std::string::npos)
                         throw std::runtime_error("listen must be ip:port");
-
                     int port = toInt(args[0].substr(pos + 1), "Invalid port");
                     if (port < 1 || port > 65535)
                         throw std::runtime_error("Port out of range (1-65535)");
@@ -254,7 +224,6 @@ void parseConfigTokens(const std::vector<Token> &tokens,
                     currentServer.addListen(args[0].substr(0, pos), port);
                 }
 
-                // ---- error_page ----
                 else if (directive == "error_page")
                 {
                     if (args.size() != 2)
@@ -265,7 +234,6 @@ void parseConfigTokens(const std::vector<Token> &tokens,
                     currentServer.addErrorPage(code, args[1]);
                 }
 
-                // ---- autoindex ----
                 else if (directive == "autoindex")
                 {
                     if (args.size() != 1)
@@ -274,7 +242,6 @@ void parseConfigTokens(const std::vector<Token> &tokens,
                     currentServer.setAutoindex(args[0] == "on");
                 }
 
-                // ---- timeout ----
                 else if (directive == "timeout")
                 {
                     if (args.size() != 1)
@@ -298,7 +265,6 @@ void parseConfigTokens(const std::vector<Token> &tokens,
                 throw std::runtime_error("Invalid token in server block");
         }
 
-        // ================= LOCATION =================
         else if (state == LOCATION)
         {
             if (tokens[i].getType_val() == TOKEN_WORD)
@@ -384,8 +350,6 @@ void parseConfigTokens(const std::vector<Token> &tokens,
     if (state != NONE)
         throw std::runtime_error("Unclosed block");
 }
-
-// ================= CLASS =================
 
 ConfigParser::ConfigParser() {}
 ConfigParser::~ConfigParser() {}
