@@ -13,7 +13,12 @@ Request::Request(std::string rawdata)
     std::cout << "method is " << method;
     std::cout << " uri is " << uri;
     std::cout << " httpVersion is " << httpVersion;
-    std::cout << std::endl;
+    std::cout << std::endl << std::endl;
+    std::cout << "Header Fields: " << std::endl;
+    for (std::map<std::string, std::string>::iterator it = headers.begin(); it != headers.end(); ++it) {
+        std::cout << "[" << it->first << "]: " << it->second << std::endl;  
+    }
+
 }
 
 void Request::parseRequest(std::string &line) {
