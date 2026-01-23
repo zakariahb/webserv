@@ -25,4 +25,5 @@ class Request {
     Request(Request const &other);
     Request &operator=(Request const &other);
     ~Request();
+    static std::pair<std::string, std::string> splitLine(const std::string &line);
 };
