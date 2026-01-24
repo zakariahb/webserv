@@ -10,10 +10,11 @@
 
 class Request {
   private:
-    std::string rawData;
     Method::type method;
     std::string uri;
     std::string httpVersion;
+    std::string path;
+    std::string query;
     std::map<std::string, std::string> headers;
     std::string body;
     size_t contentLength;
@@ -21,10 +22,11 @@ class Request {
     void  parseRequest(std::string &line);
 
   public:
-    Request(std::string rawData);
-    Request(Request const &other);
+    Request(const std::string &rawData);
+    Request(const Request &other);
     Request &operator=(Request const &other);
     ~Request();
+    void parseData(const std::string &rawData);
     static std::pair<std::string, std::string> splitLine(const std::string &line);
-    static std::string strTrim(const std::string &line, const std::string &ws);
+    static std::string trim(const std::string &line);
 };

@@ -1,33 +1,65 @@
 #include "Request.hpp"
 
-std::string Request::strTrim(const std::string &line, const std::string &ws) {
-    (void)line, (void)ws;
-    return "";
+std::string Request::trim(const std::string &line)
+{
+    size_t start = 0;
+    while (start < line.size() && std::isspace(static_cast<unsigned char>(line[start])))
+        start++;
+    size_t end = line.size();
+    while (end > start && std::isspace(static_cast<unsigned char>(line[end - 1])))
+        end--;
+    return line.substr(start, end - start);
 }
 
 std::pair<std::string, std::string> Request::splitLine(const std::string &line) {
     size_t pos = line.find(":");
     if (pos != std::string::npos)
         return std::make_pair(
-                line.substr(0, pos),
-                line.substr(pos + 1)
+                Request::trim(line.substr(0, pos)),
+                Request::trim(line.substr(pos + 1))
         );
     return std::make_pair("","");
 }
 
-Request::Request(std::string rawdata)
-    : method(Method::NONE_), uri(""), httpVersion(""), body(""), contentLength(0), completed(true) {
-    std::stringstream data_stream(rawdata);
+Request::Request(const std::string &rawData)
+    : method(Method::NONE_), uri(""), httpVersion(""), path(""), 
+    query(""), body(""), contentLength(0), completed(true) {
+    
+    
+    parseData(rawData);
+
+    
+
+    // parseHeader
+    
+   
+    
+    // std::cout << "METHOD [" << method;
+    // std::cout << "] URI [" << uri;
+    // std::cout << "] HTTP_VERSION [" << httpVersion << "]";
+    // std::cout << std::endl << std::endl;
+    // std::cout << "Header Fields: " << std::endl;
+    // for (std::map<std::string, std::string>::iterator it = headers.begin(); it != headers.end(); ++it) {
+    //     std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;  
+    // }
+
+    // std::cout << "Body ---Start--- \n" << body << "Body ---End--- \n" << std::endl; 
+
+}
+
+void Request::parseData(const std::string &rawData) {
+    std::stringstream data_stream(rawData);
     std::string line;
-    std::cout << "done very very "<< std::endl;
+
     if (std::getline(data_stream, line))
         parseRequest(line);
 
-    // parseHeader
     while (std::getline(data_stream, line)) {
+        if (!line.empty() && line[line.size() - 1] == '\r')
+            line.erase();
         if (line.find(":") != std::string::npos)
             headers.insert(Request::splitLine(line));
-        else
+        if (line.empty())
             break ;
     }
 
@@ -37,18 +69,6 @@ Request::Request(std::string rawdata)
         body += line;
         // std::cout << line << std::endl;
     }
-    
-    std::cout << "METHOD [" << method;
-    std::cout << "] URI [" << uri;
-    std::cout << "] HTTP_VERSION [" << httpVersion << "]";
-    std::cout << std::endl << std::endl;
-    std::cout << "Header Fields: " << std::endl;
-    for (std::map<std::string, std::string>::iterator it = headers.begin(); it != headers.end(); ++it) {
-        std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;  
-    }
-
-    std::cout << "Body ---Start--- \n" << body << "Body ---End--- \n" << std::endl; 
-
 }
 
 void Request::parseRequest(std::string &line) {
