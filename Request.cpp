@@ -23,7 +23,7 @@ std::pair<std::string, std::string> Request::splitLine(const std::string &line) 
 
 Request::Request(const std::string &rawData)
     : method(Method::NONE_), uri(""), httpVersion(""), path(""), 
-    query(""), body(""), contentLength(0), completed(true), errorCode(0) {
+    query(""), body(""), contentLength(0), errorCode(0) {
     
     
     parseData(rawData);
@@ -34,16 +34,16 @@ Request::Request(const std::string &rawData)
     
    
     
-    // std::cout << "METHOD [" << method;
-    // std::cout << "] URI [" << uri;
-    // std::cout << "] HTTP_VERSION [" << httpVersion << "]";
-    // std::cout << std::endl << std::endl;
-    // std::cout << "Header Fields: " << std::endl;
-    // for (std::map<std::string, std::string>::iterator it = headers.begin(); it != headers.end(); ++it) {
-    //     std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;  
-    // }
+    std::cout << "METHOD [" << (method == Method::GET_ ? "GET" : (method == Method::POST_ ? "POST" : (method == Method::DELETE_ ? "DELETE" : "NONE")));
+    std::cout << "] URI [" << uri;
+    std::cout << "] HTTP_VERSION [" << httpVersion << "]";
+    std::cout << std::endl << std::endl;
+    std::cout << "Header Fields: " << std::endl;
+    for (std::map<std::string, std::string>::iterator it = headers.begin(); it != headers.end(); ++it) {
+        std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;  
+    }
 
-    // std::cout << "Body ---Start--- \n" << body << "Body ---End--- \n" << std::endl; 
+    std::cout << "Body ---Start--- \n" << body << "Body ---End--- \n" << std::endl; 
 
 }
 
@@ -56,7 +56,7 @@ void Request::parseData(const std::string &rawData) {
 
     while (std::getline(data_stream, line)) {
         if (!line.empty() && line[line.size() - 1] == '\r')
-            line.erase();
+            line.erase(line.size() - 1);
         if (line.find(":") != std::string::npos)
             headers.insert(Request::splitLine(line));
         if (line.empty())

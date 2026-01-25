@@ -18,7 +18,6 @@ class Request {
     std::map<std::string, std::string> headers;
     std::string body;
     size_t contentLength;
-    bool completed;
     int errorCode;
     void  parseRequest(std::string &line);
 
