@@ -23,7 +23,7 @@ std::pair<std::string, std::string> Request::splitLine(const std::string &line) 
 
 Request::Request(const std::string &rawData)
     : method(Method::NONE_), uri(""), httpVersion(""), path(""), 
-    query(""), body(""), contentLength(0), completed(true) {
+    query(""), body(""), contentLength(0), completed(true), errorCode(0) {
     
     
     parseData(rawData);
@@ -64,10 +64,9 @@ void Request::parseData(const std::string &rawData) {
     }
 
     std::cout << "Start Body " << line << std::endl;
-    // parseBody
+
     while (std::getline(data_stream, line)) {
         body += line;
-        // std::cout << line << std::endl;
     }
 }
 
@@ -85,10 +84,14 @@ void Request::parseRequest(std::string &line) {
         else if (w == "DELETE")
             method = Method::DELETE_;
     }
-    if (!(iss >> uri))
+    if (!(iss >> uri)) {
+        errorCode = 400;
         return ;
+    }
     if (!(iss >> httpVersion))
         return ;
+    if (httpVersion != "HTTP/1.0")
+        errorCode = 505;
 }
 
 
@@ -96,4 +99,4 @@ Request::Request(const Request &other) {
     (void)other;
 }
 
-Request::~Request(){}
+Request::~Request(){ }

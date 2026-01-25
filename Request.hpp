@@ -19,7 +19,9 @@ class Request {
     std::string body;
     size_t contentLength;
     bool completed;
+    int errorCode;
     void  parseRequest(std::string &line);
+
 
   public:
     Request(const std::string &rawData);
