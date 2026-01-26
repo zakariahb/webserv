@@ -28,12 +28,7 @@ Request::Request(const std::string &rawData)
     
     parseData(rawData);
 
-    
 
-    // parseHeader
-    
-   
-    
     std::cout << "METHOD [" << (method == Method::GET_ ? "GET" : (method == Method::POST_ ? "POST" : (method == Method::DELETE_ ? "DELETE" : "NONE")));
     std::cout << "] URI [" << uri;
     std::cout << "] HTTP_VERSION [" << httpVersion << "]";
@@ -86,16 +81,19 @@ void Request::parseRequest(std::string &line) {
             method = Method::DELETE_;
     }
 
-    if (method == Method::NONE_ || !(iss >> uri)) {
+    if (method == Method::NONE_ || !(iss >> uri) || uri[0] != '/') {
         errorCode = 400;
         return ;
     }
-    if (uri[0] != '/')
-    
+
     if (!(iss >> httpVersion))
         return ;
-    if (httpVersion != "HTTP/1.0")
+    if (httpVersion == "HTTP/1.0")
+        return ;
+    else if (httpVersion.size() >= 5)
         errorCode = 505;
+    else
+        errorCode = 400;
 }
 
 
