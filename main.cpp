@@ -7,16 +7,16 @@ std::string cgi_file()
     std::string j ;
 
     char *run_args[] = {
-    (char *)"/usr/bin/python3",
-    (char *)"file.py",
+    (char *)"/usr/bin/php",
+    (char *)"file.php",
     NULL
     };
 
     char *envp[] = {
     (char *)"GATEWAY_INTERFACE=CGI/1.1",
-    (char *)"SERVER_PROTOCOL=HTTP/1.1",
+    (char *)"SERVER_PROTOCOL=HTTP/1.0",
     (char *)"REQUEST_METHOD=GET",
-    (char *)"SCRIPT_NAME=/cgi-bin/test.cgi",
+    // (char *)"SCRIPT_NAME=/cgi-bin/test.cgi",
     (char *)"SCRIPT_FILENAME=/var/www/cgi-bin/test.cgi",
     (char *)"QUERY_STRING=name=bob",
     (char *)"SERVER_NAME=localhost",
@@ -72,10 +72,6 @@ std::string cgi_file()
 //
 int main()
 {
-
-    ewhfghwegf
-    tru
-
     cgi_file();
     return 0;
 }
@@ -102,19 +98,3 @@ int main()
 
 
 
-
-
-
-
-
-
-
-
-int main()
-{
-    try {
-        
-        eewdf
-    }
-    catch
-}
