@@ -85,14 +85,13 @@ void Request::parseRequest(std::string &line) {
         else if (w == "DELETE")
             method = Method::DELETE_;
     }
-    if (method == Method::NONE_) {
+
+    if (method == Method::NONE_ || !(iss >> uri)) {
         errorCode = 400;
         return ;
     }
-    if (!(iss >> uri)) {
-        errorCode = 400;
-        return ;
-    }
+    if (uri[0] != '/')
+    
     if (!(iss >> httpVersion))
         return ;
     if (httpVersion != "HTTP/1.0")
