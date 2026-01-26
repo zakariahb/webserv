@@ -7,8 +7,9 @@ class Response {
     int status_code;
     std::stringstream content;
     std::map<int, std::string> status;
+    Request &req;
   public:
-    Response(Request req);
+    Response(Request &req);
     void serve();
     ~Response();
 };
