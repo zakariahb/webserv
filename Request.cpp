@@ -37,6 +37,7 @@ Request::Request(const std::string &rawData)
     std::cout << "METHOD [" << (method == Method::GET_ ? "GET" : (method == Method::POST_ ? "POST" : (method == Method::DELETE_ ? "DELETE" : "NONE")));
     std::cout << "] URI [" << uri;
     std::cout << "] HTTP_VERSION [" << httpVersion << "]";
+    std::cout << "] ERROR [" << errorCode << "]";
     std::cout << std::endl << std::endl;
     std::cout << "Header Fields: " << std::endl;
     for (std::map<std::string, std::string>::iterator it = headers.begin(); it != headers.end(); ++it) {
@@ -83,6 +84,10 @@ void Request::parseRequest(std::string &line) {
             method = Method::POST_;
         else if (w == "DELETE")
             method = Method::DELETE_;
+    }
+    if (method == Method::NONE_) {
+        errorCode = 400;
+        return ;
     }
     if (!(iss >> uri)) {
         errorCode = 400;
