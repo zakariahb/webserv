@@ -18,7 +18,7 @@ std::string readFile(const std::string& filename)
 
 int main()
 {
-    std::string rawData = readFile("query.conf");
+    std::string rawData = readFile("query.txt");
     Request request(rawData);
     // Response response(request);
     // response.serve();
