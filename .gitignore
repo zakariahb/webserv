@@ -9,5 +9,6 @@
 !Dockerfile
 !*.tldr
 !*.yml
+!*.txt
 
 !*/
