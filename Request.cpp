@@ -31,6 +31,7 @@ Request::Request(const std::string &rawData)
 
     std::cout << "METHOD [" << (method == Method::GET_ ? "GET" : (method == Method::POST_ ? "POST" : (method == Method::DELETE_ ? "DELETE" : "NONE")));
     std::cout << "] URI [" << uri;
+    std::cout << "] Query [" << query;
     std::cout << "] HTTP_VERSION [" << httpVersion << "]";
     std::cout << "] ERROR [" << errorCode << "]";
     std::cout << std::endl << std::endl;
@@ -85,7 +86,11 @@ void Request::parseRequest(std::string &line) {
         errorCode = 400;
         return ;
     }
-
+    size_t qpos = uri.find("?");
+    if (qpos != std::string::npos) {
+        query = uri.substr(qpos + 1);
+        uri = uri.substr(0, qpos);
+    }
     if (!(iss >> httpVersion))
         return ;
     if (httpVersion == "HTTP/1.0")
