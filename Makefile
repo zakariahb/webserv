@@ -39,4 +39,4 @@ srv-clean:
 srv-fclean: srv-clean
 	make fclean -C nginx_test
 
-srv-re: srv-clean srv
+srv-re: srv-fclean srv

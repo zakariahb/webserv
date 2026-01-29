@@ -4,6 +4,7 @@
 #include <iostream>
 #include <sstream>
 #include <map>
+#include <vector>
 #include <ctime>
 #include "Enums.hpp"
 
@@ -16,18 +17,18 @@ class Request {
     std::string path;
     std::string query;
     std::map<std::string, std::string> headers;
-    std::string body;
+    std::vector<char> body;
     size_t contentLength;
     int errorCode;
     void  parseRequest(std::string &line);
 
 
   public:
-    Request(const std::string &rawData);
+    Request(std::vector<char> &rawData);
     Request(const Request &other);
     Request &operator=(Request const &other);
     ~Request();
-    void parseData(const std::string &rawData);
+    void parseData(const std::vector<char> &rawData);
     static std::pair<std::string, std::string> splitLine(const std::string &line);
     static std::string trim(const std::string &line);
 };

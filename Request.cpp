@@ -21,9 +21,9 @@ std::pair<std::string, std::string> Request::splitLine(const std::string &line) 
     return std::make_pair("","");
 }
 
-Request::Request(const std::string &rawData)
+Request::Request(std::vector<char> &rawData)
     : method(Method::NONE_), uri(""), httpVersion(""), path(""), 
-    query(""), body(""), contentLength(0), errorCode(0) {
+    query(""), body(), contentLength(0), errorCode(0) {
     
     
     parseData(rawData);
@@ -39,31 +39,53 @@ Request::Request(const std::string &rawData)
     for (std::map<std::string, std::string>::iterator it = headers.begin(); it != headers.end(); ++it) {
         std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;  
     }
-
-    std::cout << "Body ---Start--- \n" << body << "Body ---End--- \n" << std::endl; 
+    std::cout << "Body ---Start--- \n";
+    std::cout.write(&body[0], body.size());  // Use write for binary safety
+    std::cout << "\nBody ---End--- \n" << std::endl;
 
 }
 
-void Request::parseData(const std::string &rawData) {
-    std::stringstream data_stream(rawData);
+void Request::parseData(const std::vector<char> &rawData) {
+    size_t pos = 0;
     std::string line;
-
-    if (std::getline(data_stream, line))
-        parseRequest(line);
-
-    while (std::getline(data_stream, line)) {
+    
+    // Find first line ending
+    size_t lineEnd = 0;
+    while (lineEnd < rawData.size() && rawData[lineEnd] != '\n')
+        lineEnd++;
+    
+    if (lineEnd > 0) {
+        line.assign(rawData.begin(), rawData.begin() + lineEnd);
         if (!line.empty() && line[line.size() - 1] == '\r')
             line.erase(line.size() - 1);
+        parseRequest(line);
+    }
+    
+    pos = lineEnd + 1;
+    
+    // Parse headers
+    while (pos < rawData.size()) {
+        lineEnd = pos;
+        while (lineEnd < rawData.size() && rawData[lineEnd] != '\n')
+            lineEnd++;
+        
+        line.assign(rawData.begin() + pos, rawData.begin() + lineEnd);
+        if (!line.empty() && line[line.size() - 1] == '\r')
+            line.erase(line.size() - 1);
+        
+        if (line.empty())
+            break;  // End of headers
+        
         if (line.find(":") != std::string::npos)
             headers.insert(Request::splitLine(line));
-        if (line.empty())
-            break ;
+        
+        pos = lineEnd + 1;
     }
-
-    std::cout << "Start Body " << line << std::endl;
-
-    while (std::getline(data_stream, line)) {
-        body += line;
+    
+    // Body starts after empty line
+    if (pos < rawData.size()) {
+        body.assign(rawData.begin() + pos, rawData.end());
+        contentLength = body.size();
     }
 }
 
