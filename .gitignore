@@ -5,6 +5,7 @@
 !*.hpp
 !*.conf
 !*.html
+!*.php
 !.gitignore
 !Dockerfile
 !*.tldr

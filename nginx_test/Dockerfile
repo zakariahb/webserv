@@ -1,9 +1,15 @@
-FROM nginx:alpine
+FROM alpine:3.19
+
+RUN apk add --no-cache \
+    nginx \
+    php82 \
+    php82-fpm \
+    php82-mysqli
 
 COPY nginx.conf /etc/nginx/nginx.conf
-COPY test.html /usr/share/nginx/html/test.html
-RUN chmod -R 777 /usr/share/nginx/html
+COPY html /usr/share/nginx/html
+
 EXPOSE 8001
 
-CMD ["nginx", "-g", "daemon off;"]
+CMD sh -c "php-fpm82 && nginx -g 'daemon off;'"
 
