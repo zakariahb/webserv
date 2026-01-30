@@ -41,14 +41,24 @@ void post()
         parce_text(vec);    
 }
 
+bool is_valid(std::string &line)
+{
+
+    return (true);
+}
 int main()
 {
 
-    std::string name = "filenmae";
-    std::ifstream file(name.c_str());
+    std::string name = "filename";
+    std::ifstream in(name.c_str());
     std::string line;
-    while(std::getline(file,line))
-        std::cout << "line : " << line << std::endl;
+    std::string boundry = "--delimiter12345--";
+    std::ofstream out;
+
+    while(std::getline(in,line, '\n'))
+    {
+        std::cout << "line : [" << line << ']' << std::endl;
+    }
     post();
     return (0);
 }
