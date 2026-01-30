@@ -1,4 +1,4 @@
-#include "config/ConfigParser.hpp"
+#include "config/Parser.hpp"
 #include <iostream>
 
 int main(int ac, char **av)

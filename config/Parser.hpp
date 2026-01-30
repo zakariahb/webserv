@@ -10,7 +10,7 @@
 #include <sstream>
 #include <cctype>
 
-#include "ServerConfig.hpp"
+#include "Server.hpp"
 #include "Token.hpp"
 
 enum ParseState
@@ -22,15 +22,15 @@ enum ParseState
 
 class ConfigParser
 {
-    private:
-        std::vector<ServerConfig> servers;
+private:
+    std::vector<ServerConfig> servers;
 
-    public:
-        ConfigParser();
-        ~ConfigParser();
+public:
+    ConfigParser();
+    ~ConfigParser();
 
-        void parseFile(const std::string &filename);
-        const std::vector<ServerConfig> &getServers() const;
+    void parseFile(const std::string &filename);
+    const std::vector<ServerConfig> &getServers() const;
 };
 
 #endif
