@@ -1,18 +1,15 @@
 #include "iostream"
 #include "vector"
+#include "sstream"
+#include "fstream"
+
 void parce_url_uncoded(std::vector<std::string> &body)
 {
 
 }
 void parce_multipart(std::vector<std::string> &body, std::string &boundry)
 {
-    (void)body;
-    std::string line;
-    std::stringstream ss;
     
-    ss = line;
-    // while(std::getline(ss, line, boundry))
-    //     std::cout << "line : " << line << std::endl;
 }  
 void parce_text(std::vector<std::string> &body)
 {
@@ -46,6 +43,12 @@ void post()
 
 int main()
 {
+
+    std::string name = "filenmae";
+    std::ifstream file(name.c_str());
+    std::string line;
+    while(std::getline(file,line))
+        std::cout << "line : " << line << std::endl;
     post();
     return (0);
 }
