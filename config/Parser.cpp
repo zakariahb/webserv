@@ -16,13 +16,9 @@ static std::string trim(const std::string &s)
 static std::string cleanLine(const std::string &line)
 {
     size_t pos = line.find('#');
-    std::string noComment;
     if (pos == std::string::npos)
-        noComment = line;
-    else
-        noComment = line.substr(0, pos);
-
-    return trim(noComment);
+        return trim(line);
+    return trim(line.substr(0, pos));
 }
 
 static int toInt(const std::string &s, const std::string &err)
@@ -32,7 +28,6 @@ static int toInt(const std::string &s, const std::string &err)
     char extra;
     if (!(ss >> value) || (ss >> extra))
         throw std::runtime_error(err);
-
     return value;
 }
 
@@ -51,57 +46,55 @@ static std::string readConfigFile(const std::string &filename)
         if (!cleaned.empty())
             content << cleaned << '\n';
     }
-
     return content.str();
 }
 
-static bool isValidMethod(const std::string &method)
+static bool isValidMethod(const std::string &m)
 {
-    if (method == "GET")
+    if (m == "GET")
         return true;
-    else if (method == "POST")
+    if (m == "POST")
         return true;
-    else if (method == "DELETE")
+    if (m == "DELETE")
         return true;
-    else
-        return false;
+    return false;
 }
 
 static bool isValidCgiExt(const std::string &ext)
 {
     if (ext == ".php")
         return true;
-    else if (ext == ".py")
+    if (ext == ".py")
         return true;
-    else
-        return false;
+    return false;
 }
 
-static bool isOnOff(const std::string &value)
+static bool isOnOff(const std::string &v)
 {
-    if (value == "on")
+    if (v == "on")
         return true;
-    else if (value == "off")
+    if (v == "off")
         return true;
-    else
-        return false;
+    return false;
 }
 
 static bool isValidHttpErrorCode(int code)
 {
     if (code >= 400 && code <= 599)
         return true;
-    else
-        return false;
+    return false;
 }
 
-static bool isValidTimeOut(int time)
+static bool isValidTimeOut(int t)
 {
-    if (time >= 5 && time <= 60)
+    if (t >= 5 && t <= 60)
         return true;
-    else
-        return false;
+    return false;
 }
+
+static const int g_defaultErrorCodes[] = {
+    400, 403, 404, 405, 500, 505
+};
 
 std::vector<Token> tokenize(const std::string &input)
 {
@@ -136,9 +129,7 @@ std::vector<Token> tokenize(const std::string &input)
                 tokens.push_back(Token(TOKEN_SEMICOLON, ""));
         }
         else
-        {
             current += c;
-        }
     }
 
     if (!current.empty())
@@ -171,7 +162,8 @@ static std::vector<std::string> collectArgs(const std::vector<Token> &tokens, si
     return args;
 }
 
-void parseConfigTokens(const std::vector<Token> &tokens, std::vector<ServerConfig> &servers)
+void parseConfigTokens(const std::vector<Token> &tokens,
+                       std::vector<ServerConfig> &servers)
 {
     ParseState state = NONE;
     ServerConfig currentServer;
@@ -184,9 +176,11 @@ void parseConfigTokens(const std::vector<Token> &tokens, std::vector<ServerConfi
 
         if (state == NONE)
         {
-            if (token.getType_val() == TOKEN_WORD && token.getToken_val() == "server")
+            if (token.getType_val() == TOKEN_WORD &&
+                token.getToken_val() == "server")
             {
-                if (i + 1 >= tokens.size() || tokens[i + 1].getType_val() != TOKEN_LBRACE)
+                if (i + 1 >= tokens.size() ||
+                    tokens[i + 1].getType_val() != TOKEN_LBRACE)
                     throw std::runtime_error("Expected '{' after server");
 
                 currentServer = ServerConfig();
@@ -194,13 +188,12 @@ void parseConfigTokens(const std::vector<Token> &tokens, std::vector<ServerConfi
                 i += 2;
             }
             else
-            {
                 throw std::runtime_error("Only 'server' allowed at top level");
-            }
         }
         else if (state == SERVER)
         {
-            if (token.getType_val() == TOKEN_WORD && token.getToken_val() == "location")
+            if (token.getType_val() == TOKEN_WORD &&
+                token.getToken_val() == "location")
             {
                 if (i + 2 >= tokens.size() ||
                     tokens[i + 1].getType_val() != TOKEN_WORD ||
@@ -210,6 +203,13 @@ void parseConfigTokens(const std::vector<Token> &tokens, std::vector<ServerConfi
                 std::string path = tokens[i + 1].getToken_val();
                 if (path.empty() || path[0] != '/')
                     throw std::runtime_error("Location path must start with '/'");
+
+                std::vector<Location> existing = currentServer.getLocations();
+                for (size_t k = 0; k < existing.size(); k++)
+                {
+                    if (existing[k].getPath() == path)
+                        throw std::runtime_error("Duplicate location path: " + path);
+                }
 
                 currentLocation = Location();
                 currentLocation.setPath(path);
@@ -224,6 +224,8 @@ void parseConfigTokens(const std::vector<Token> &tokens, std::vector<ServerConfi
 
                 if (directive == "root")
                 {
+                    if (args.size() != 1)
+                        throw std::runtime_error("root takes exactly one argument");
                     currentServer.setRoot(args[0]);
                 }
                 else if (directive == "index")
@@ -233,12 +235,15 @@ void parseConfigTokens(const std::vector<Token> &tokens, std::vector<ServerConfi
                 }
                 else if (directive == "client_max_body_size")
                 {
-                    currentServer.setClientMaxBodySize(toInt(args[0], "Invalid body size"));
+                    if (args.size() != 1)
+                        throw std::runtime_error("client_max_body_size takes one argument");
+                    currentServer.setClientMaxBodySize(
+                        toInt(args[0], "Invalid body size"));
                 }
                 else if (directive == "listen")
                 {
-                    if (args.empty())
-                        throw std::runtime_error("Listen directive requires argument");
+                    if (args.size() != 1)
+                        throw std::runtime_error("listen takes one argument");
 
                     std::string ip = "0.0.0.0";
                     int port;
@@ -250,23 +255,26 @@ void parseConfigTokens(const std::vector<Token> &tokens, std::vector<ServerConfi
                         port = toInt(args[0].substr(pos + 1), "Invalid port");
                     }
                     else
-                    {
                         port = toInt(args[0], "Invalid port");
-                    }
 
                     currentServer.addListen(ip, port);
                 }
                 else if (directive == "error_page")
                 {
+                    if (args.size() != 2)
+                        throw std::runtime_error("error_page takes two arguments");
+
                     int code = toInt(args[0], "Invalid error code");
                     if (!isValidHttpErrorCode(code))
-                        throw std::runtime_error("Invalid HTTP error code: " + args[0]);
+                        throw std::runtime_error("Invalid HTTP error code");
+
                     currentServer.addErrorPage(code, args[1]);
                 }
                 else if (directive == "autoindex")
                 {
-                    if (!isOnOff(args[0]))
-                        throw std::runtime_error("Invalid autoindex value: " + args[0]);
+                    if (args.size() != 1 || !isOnOff(args[0]))
+                        throw std::runtime_error("autoindex expects on/off");
+
                     if (args[0] == "on")
                         currentServer.setAutoindex(true);
                     else
@@ -274,15 +282,17 @@ void parseConfigTokens(const std::vector<Token> &tokens, std::vector<ServerConfi
                 }
                 else if (directive == "timeout")
                 {
-                    int timeout = toInt(args[0], "Invalid timeout");
-                    if (!isValidTimeOut(timeout))
-                        throw std::runtime_error("Timeout must be 5-60 seconds");
-                    currentServer.setTimeout(timeout);
+                    if (args.size() != 1)
+                        throw std::runtime_error("timeout takes one argument");
+
+                    int t = toInt(args[0], "Invalid timeout");
+                    if (!isValidTimeOut(t))
+                        throw std::runtime_error("Timeout must be 5-60");
+
+                    currentServer.setTimeout(t);
                 }
                 else
-                {
                     throw std::runtime_error("Unknown server directive: " + directive);
-                }
             }
             else if (token.getType_val() == TOKEN_RBRACE)
             {
@@ -290,19 +300,29 @@ void parseConfigTokens(const std::vector<Token> &tokens, std::vector<ServerConfi
                     throw std::runtime_error("Server must have at least one listen directive");
 
                 if (currentServer.getRoot().empty())
-                    throw std::runtime_error("Server must have root directive");
+                    throw std::runtime_error("Server must have a root directive");
 
                 if (currentServer.getIndex().empty())
                     currentServer.setIndex("index.html");
+
+                std::map<int, std::string> pages = currentServer.getErrorPages();
+                for (size_t k = 0; k < sizeof(g_defaultErrorCodes) / sizeof(int); k++)
+                {
+                    int code = g_defaultErrorCodes[k];
+                    if (pages.find(code) == pages.end())
+                    {
+                        std::stringstream ss;
+                        ss << "error/" << code << ".html";
+                        currentServer.addErrorPage(code, ss.str());
+                    }
+                }
 
                 servers.push_back(currentServer);
                 state = NONE;
                 i++;
             }
             else
-            {
                 throw std::runtime_error("Invalid token in server block");
-            }
         }
         else if (state == LOCATION)
         {
@@ -313,7 +333,11 @@ void parseConfigTokens(const std::vector<Token> &tokens, std::vector<ServerConfi
                 std::vector<std::string> args = collectArgs(tokens, i);
 
                 if (directive == "root")
+                {
+                    if (args.size() != 1)
+                        throw std::runtime_error("root takes one argument");
                     currentLocation.setRoot(args[0]);
+                }
                 else if (directive == "index")
                 {
                     for (size_t j = 0; j < args.size(); j++)
@@ -321,8 +345,8 @@ void parseConfigTokens(const std::vector<Token> &tokens, std::vector<ServerConfi
                 }
                 else if (directive == "autoindex")
                 {
-                    if (!isOnOff(args[0]))
-                        throw std::runtime_error("Invalid autoindex value: " + args[0]);
+                    if (args.size() != 1 || !isOnOff(args[0]))
+                        throw std::runtime_error("autoindex expects on/off");
 
                     if (args[0] == "on")
                         currentLocation.setAutoindex(true);
@@ -334,14 +358,14 @@ void parseConfigTokens(const std::vector<Token> &tokens, std::vector<ServerConfi
                     for (size_t j = 0; j < args.size(); j++)
                     {
                         if (!isValidMethod(args[j]))
-                            throw std::runtime_error("Invalid HTTP method: " + args[j]);
+                            throw std::runtime_error("Invalid HTTP method");
                         currentLocation.addAllowedMethod(args[j]);
                     }
                 }
                 else if (directive == "upload")
                 {
-                    if (!isOnOff(args[0]))
-                        throw std::runtime_error("Invalid upload value: " + args[0]);
+                    if (args.size() != 1 || !isOnOff(args[0]))
+                        throw std::runtime_error("upload expects on/off");
 
                     if (args[0] == "on")
                         currentLocation.setUploadEnabled(true);
@@ -349,18 +373,24 @@ void parseConfigTokens(const std::vector<Token> &tokens, std::vector<ServerConfi
                         currentLocation.setUploadEnabled(false);
                 }
                 else if (directive == "upload_path")
+                {
+                    if (args.size() != 1)
+                        throw std::runtime_error("upload_path takes one argument");
                     currentLocation.setUploadPath(args[0]);
+                }
                 else if (directive == "cgi")
                 {
-                    if (args.size() != 2)
-                        throw std::runtime_error("CGI directive requires exactly 2 arguments");
-                    if (!isValidCgiExt(args[0]))
-                        throw std::runtime_error("Invalid CGI extension: " + args[0]);
-
+                    if (args.size() != 2 || !isValidCgiExt(args[0]))
+                        throw std::runtime_error("Invalid cgi directive");
                     currentLocation.addCgiExtension(args[0], args[1]);
                 }
                 else if (directive == "return")
-                    currentLocation.setRedirect(toInt(args[0], "Invalid return code"), args[1]);
+                {
+                    if (args.size() != 2)
+                        throw std::runtime_error("return takes two arguments");
+                    currentLocation.setRedirect(
+                        toInt(args[0], "Invalid return code"), args[1]);
+                }
                 else
                     throw std::runtime_error("Unknown location directive: " + directive);
             }
@@ -371,9 +401,7 @@ void parseConfigTokens(const std::vector<Token> &tokens, std::vector<ServerConfi
                 i++;
             }
             else
-            {
                 throw std::runtime_error("Invalid token in location block");
-            }
         }
     }
 

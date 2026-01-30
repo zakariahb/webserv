@@ -10,6 +10,9 @@
 #include <sstream>
 #include <cctype>
 
+#include <sys/stat.h>
+#include <unistd.h>
+
 #include "Server.hpp"
 #include "Token.hpp"
 
