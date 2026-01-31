@@ -2,43 +2,55 @@
 #include "vector"
 #include "sstream"
 #include "fstream"
+#include "map"
 
-void parce_url_uncoded(std::vector<std::string> &body)
+
+
+void fill_map(std::map<std::string , std::string> &map, std::string &line, bool &eol)
+{
+    if (line.empty())
+    {
+        eol = true;
+        return ;
+    }
+    
+}
+void parce_url_uncoded(std::ifstream &body)
 {
 
 }
-void parce_multipart(std::vector<std::string> &body, std::string &boundry)
+void parce_multipart(std::ifstream &body, std::string &boundry)
 {
-    
+    bool eol = false;
+    std::map<std::string , std::string>;
+    std::string end(boundry + "--");
+    std::cout << "end : " << end << std::endl;
+    std::string line;
+    while(std::getline(body,line, '\n'))
+    {
+       if (line != boundry)
+            fill_map(map);
+    }
 }  
-void parce_text(std::vector<std::string> &body)
+void parce_text(std::ifstream &body)
 {
 
 }    
 
 
-std::vector<std::string> group_body(std::vector<char> &body)
-{
-    std::string s;
-    s.insert(s.end(), body.begin(), body.end());
-    std::vector<std::string> vec;
-    vec.push_back(s);
-    return vec;
-}
 
-void post()
-{
-    std::vector<char> body = {'z','a','k','a','r','i','a'};
-    std::vector<std::string> vec = group_body(body);
-    std::string boundry;
 
-    std::string  content;
+void post(std::ifstream &in)
+{
+    std::string boundry = "--delimiter12345--";
+
+    std::string  content = "multipart/form-data";
     if (content == "application/x-www-form-urlencoded")
-        parce_url_uncoded(vec);
+        parce_url_uncoded(in);
     else if (content == "multipart/form-data")
-        parce_multipart(vec, boundry);  
+        parce_multipart(in, boundry);  
     else if (content == "text/plain")
-        parce_text(vec);    
+        parce_text(in);    
 }
 
 bool is_valid(std::string &line)
@@ -51,14 +63,7 @@ int main()
 
     std::string name = "filename";
     std::ifstream in(name.c_str());
-    std::string line;
-    std::string boundry = "--delimiter12345--";
-    std::ofstream out;
-
-    while(std::getline(in,line, '\n'))
-    {
-        std::cout << "line : [" << line << ']' << std::endl;
-    }
-    post();
+   
+    post(in);
     return (0);
 }
