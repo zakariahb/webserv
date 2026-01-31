@@ -22,14 +22,13 @@ void parce_url_uncoded(std::ifstream &body)
 void parce_multipart(std::ifstream &body, std::string &boundry)
 {
     bool eol = false;
-    std::map<std::string , std::string>;
+    std::map<std::string , std::string> map;
     std::string end(boundry + "--");
-    std::cout << "end : " << end << std::endl;
     std::string line;
     while(std::getline(body,line, '\n'))
     {
        if (line != boundry)
-            fill_map(map);
+            fill_map(map, line, eol);
     }
 }  
 void parce_text(std::ifstream &body)
