@@ -30,6 +30,9 @@ re: fclean all
 srv:
 	make -C nginx_test
 
+srv-exec:
+	docker exec -it nginx_webserv sh
+
 srv-down:
 	make down -C nginx_test
 
