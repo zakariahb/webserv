@@ -171,9 +171,13 @@ void parce_multipart(std::ifstream &body, std::string &boundry)
             {
                 std::ofstream file((*it).second);
                 file << value;
+                file.close();
             }
             else if(it == map.end())
             {
+                it = map.find("name");
+                std::string second = value ;
+                std::string first = (*it).second;
                 client.map.insert(std::make_pair(first, second));
             }
 
@@ -181,7 +185,7 @@ void parce_multipart(std::ifstream &body, std::string &boundry)
 
             // here where i have to executr every part alone
             // and after that generat the response 
-            std::map<std::string, std::string>::iterator it = map.begin();
+            it = map.begin();
             for (; it != map.end(); it++)
             {
             
