@@ -12,8 +12,8 @@ private:
     std::map<std::string, int> _boundPorts;
 
     bool validatePaths(const ServerConfig &config);
-    std::string resolveUri(Client *client, const std::string &uri);
-
+    bool pathExists(const std::string &path);
+    
     void setupServer(ServerConfig &config);
     int  createSocket();
     void setNonBlocking(int fd);
