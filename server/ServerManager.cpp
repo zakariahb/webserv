@@ -275,6 +275,18 @@ bool ServerManager::validateConfig(const ServerConfig &config)
             }
         }
     }
+    std::map<int, std::string> error_pages = config.getErrorPages();
+    for (std::map<int, std::string>::iterator it = error_pages.begin(); it != error_pages.end(); ++it)
+    {
+        std::string path = it->second;
+        if (!path.empty() && path[0] == '/')
+            path = path.substr(1);
+        if (stat(path.c_str(), &sb) != 0 || S_ISDIR(sb.st_mode))
+        {
+            std::cerr << RED << "[CONFIG] Invalid error page for code " << it->first << ": " << it->second << RESET << std::endl;
+            valid = false;
+        }
+    }
     return valid;
 }
 
