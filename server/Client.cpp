@@ -99,14 +99,6 @@ void Client::processRequest()
     _status = REQUEST_PROCESSING;
 
     // --- FOR ayouuuuub: START WORKING HERE ---
-    // 1. Parse the request from _readBuffer (std::vector<char>)
-    // 2. You can convert it to a string for header parsing:
-    //    std::string requestStr(_readBuffer.begin(), _readBuffer.end());
-    // 3. Identify Method, URI, and Headers.
-    // 4. Check 'Content-Length' for the body.
-    // 5. Once you have a full valid request, generate the HTTP response.
-    // 6. Use 'addToWriteBuffer(yourResponseString)' to queue the data.
-    // 7. Set '_isResponseReady = true' and '_status = REQUEST_DONE' when finished.
 
     std::string response = "HTTP/1.1 200 OK\r\nContent-Length: 13\r\n\r\nHello World!\n";
     addToWriteBuffer(response);
