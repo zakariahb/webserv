@@ -32,7 +32,7 @@ void ServerManager::run() {
 }
 
 bool ServerManager::validatePaths(const ServerConfig &config) {
-    std::vector<std::string> p; struct stat st;
+    std::vector<std::string> p;
     p.push_back(config.getRoot());
     std::vector<Location> locs = config.getLocations();
     for (size_t i = 0; i < locs.size(); ++i) {
@@ -46,13 +46,15 @@ bool ServerManager::validatePaths(const ServerConfig &config) {
 
     for (size_t i = 0; i < p.size(); ++i) {
         if (p[i].empty()) continue;
-        if (stat(p[i].c_str(), &st) != 0) {
-            std::string s = p[i];
-            if (p[i][0] == '/') s = p[i].substr(1);
-            if (s == p[i] || stat(s.c_str(), &st) != 0) {
-                std::cerr << RED << "[CONFIG] Missing: " << p[i] << RESET << std::endl;
-                return false;
-            }
+        bool found = (access(p[i].c_str(), F_OK) == 0);
+        if (!found && p[i][0] == '/') {
+            std::string rel = p[i];
+            while (!rel.empty() && rel[0] == '/') rel = rel.substr(1);
+            if (!rel.empty() && access(rel.c_str(), F_OK) == 0) found = true;
+        }
+        if (!found) {
+            std::cerr << RED << "[CONFIG] Missing: " << p[i] << RESET << std::endl;
+            return false;
         }
     }
     return true;
@@ -64,33 +66,39 @@ std::string ServerManager::resolveUri(Client *client, const std::string &uri) {
     const Location *best = NULL;
     struct stat st;
 
-    for (size_t i = 0; i < locs.size(); ++i)
-        if (uri.find(locs[i].getPath()) == 0)
-            if (!best || locs[i].getPath().length() > best->getPath().length()) best = &locs[i];
+    for (size_t i = 0; i < locs.size(); ++i) {
+        if (uri.find(locs[i].getPath()) == 0) {
+            if (!best || locs[i].getPath().length() > best->getPath().length())
+                best = &locs[i];
+        }
+    }
 
     std::string root;
     if (best) root = best->getRoot();
     else root = cfg.getRoot();
 
-    if (!root.empty() && stat(root.c_str(), &st) != 0 && root[0] == '/')
-    {
-        std::string clean = root.substr(1);
-        if (stat(clean.c_str(), &st) == 0)
-            root = clean;
+    bool found = (access(root.c_str(), F_OK) == 0);
+    if (!found && !root.empty() && root[0] == '/') {
+        std::string rel = root;
+        while (!rel.empty() && rel[0] == '/') rel = rel.substr(1);
+        if (!rel.empty() && access(rel.c_str(), F_OK) == 0) root = rel;
     }
     
     size_t pref = 0;
     if (best && best->getPath() != "/") pref = best->getPath().length();
     std::string path = root + uri.substr(pref);
 
-    if (stat(path.c_str(), &st) == 0 && S_ISDIR(st.st_mode)) {
-        std::vector<std::string> idx;
-        if (best) idx = best->getIndex();
-        else idx = cfg.getIndex();
-
-        if (path[path.length() - 1] != '/') path += "/";
-        for (size_t i = 0; i < idx.size(); ++i)
-            if (stat((path + idx[i]).c_str(), &st) == 0) return path + idx[i];
+    if (stat(path.c_str(), &st) == 0) {
+        if (S_ISDIR(st.st_mode)) {
+            std::vector<std::string> idx;
+            if (best) idx = best->getIndex();
+            else idx = cfg.getIndex();
+            if (path[path.length() - 1] != '/') path += "/";
+            for (size_t i = 0; i < idx.size(); ++i) {
+                std::string tryPath = path + idx[i];
+                if (access(tryPath.c_str(), F_OK) == 0) return tryPath;
+            }
+        }
     }
     return path;
 }
@@ -168,7 +176,11 @@ void ServerManager::handleWrite(int fd) {
 }
 
 void ServerManager::closeConnection(int fd) {
-    if (_activeClients.count(fd)) { delete _activeClients[fd]; _activeClients.erase(fd); }
+    if (_activeClients.count(fd)) {
+        std::cout << BLUE << "[INFO] Client " << fd << " disconnected." << RESET << std::endl;
+        delete _activeClients[fd];
+        _activeClients.erase(fd);
+    }
     close(fd); removeFromPoll(fd);
 }
 
