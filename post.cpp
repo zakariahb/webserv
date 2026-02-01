@@ -170,7 +170,12 @@ void parce_multipart(std::ifstream &body, std::string &boundry)
             if (it != map.end())
             {
                 std::ofstream file((*it).second);
+                if (file.fail())
                 file << value;
+                std::string k;
+
+                std::getline(file, k , '\n'); 
+                std::cout << "k : " << k << std::endl;
                 file.close();
             }
             else if(it == map.end())

@@ -19,7 +19,7 @@ int main()
     // // cgi_file();
     // std::string val = "delimiter12345";
 
-    char * p = {'Z','A','K','A','R','I','A'};
+    char * c++ p = {'Z','A','K','A','R','I','A'};
 
     std::string s("zakaria");
     std::vector<char> v(s.begin(), s.end()); 
