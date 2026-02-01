@@ -80,26 +80,34 @@ void parce_multipart(std::ifstream &body, std::string &boundry)
             }
             else if(it == map.end())
             {
+                std::cout << "zakaria\n";
                 it = map.find("name");
                 if (it == map.end())
                     break;
                 std::string second = value ;
                 std::string first = (*it).second;
                 client.map.insert(std::make_pair(first, second));
+                it = client.map.begin();
+                for (; it != client.map.end(); it++)
+                {
+                
+                    std::cout << "map.first : [" <<  (*it).first  << ']' << std::endl;
+                    std::cout << "map.second : [" <<  (*it).second  << ']' << std::endl;
+                }
             }
 
 
 
             // here where i have to executr every part alone
             // and after that generat the response 
-            it = map.begin();
-            for (; it != map.end(); it++)
-            {
+            // it = map.begin();
+            // for (; it != map.end(); it++)
+            // {
             
-                std::cout << "map.first : [" <<  (*it).first  << ']' << std::endl;
-                std::cout << "map.second : [" <<  (*it).second  << ']' << std::endl;
-            }
-            std::cout << "value : [" << value << ']' << std::endl;
+            //     std::cout << "map.first : [" <<  (*it).first  << ']' << std::endl;
+            //     std::cout << "map.second : [" <<  (*it).second  << ']' << std::endl;
+            // }
+            // std::cout << "value : [" << value << ']' << std::endl;
             value.clear();
             map.clear();
         }
