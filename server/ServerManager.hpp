@@ -3,8 +3,7 @@
 
 #include "../webserv.hpp"
 
-class ServerManager
-{
+class ServerManager {
 private:
     std::vector<ServerConfig> _serverConfigs;
     std::vector<struct pollfd> _pollSet;
@@ -12,17 +11,18 @@ private:
     std::map<int, Client*> _activeClients;
     std::map<std::string, int> _boundPorts;
 
-    bool validateConfig(const ServerConfig &config);
+    bool validatePaths(const ServerConfig &config);
+    std::string resolveUri(Client *client, const std::string &uri);
+
     void setupServer(ServerConfig &config);
-    int createSocket();
+    int  createSocket();
     void setNonBlocking(int fd);
     bool bindSocket(int fd, const std::string &ip, int port);
     bool listenSocket(int fd);
     void acceptConnection(int listener_fd);
-    void handleRead(int client_fd);
-    void handleWrite(int client_fd);
+    void handleRead(int fd);
+    void handleWrite(int fd);
     void closeConnection(int fd);
-    std::string resolvePath(Client *client, const std::string &uri);
     void addToPoll(int fd, short events);
     void removeFromPoll(int fd);
 
