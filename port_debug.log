@@ -1,0 +1,9 @@
+=== Port Debug Report (Sun Feb  1 08:14:11 PM +01 2026) ===
+
+--- LSOF (Processes using ports 8081, 8082) ---
+
+--- NETSTAT (Listen sockets) ---
+
+--- NETSTAT (TIME_WAIT count) ---
+Total TIME_WAIT connections: 1
+
