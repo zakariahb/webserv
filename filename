@@ -1,10 +1,21 @@
-
 --delimiter12345
-Content-Disposition: form-data; name="field1"
+Content-Disposition: form-data; name="field13423432zakaria"
 
+value1
+value1
+value1
+value1
 value1
 --delimiter12345
 Content-Disposition: form-data; name="field2"; filename="example.txt"
 
+value2
+value2
+value2
+value2
+value2
+value2
+value2
+value2
 value2
 --delimiter12345--
