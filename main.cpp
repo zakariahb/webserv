@@ -1,21 +1,23 @@
-#include "config/Parser.hpp"
-#include <iostream>
+#include "webserv.hpp"
 
-int main(int ac, char **av)
+int main(int argc, char **argv)
 {
+    signal(SIGPIPE, SIG_IGN);
     try
     {
         ConfigParser parser;
-        if (ac != 2)
+        if (argc == 1)
             parser.parseFile("default.conf");
         else
-            parser.parseFile(av[1]);   
-        const std::vector<ServerConfig> &servers = parser.getServers();
-        for (size_t i = 0; i < servers.size(); i++)
-            servers[i].print();
+            parser.parseFile(argv[1]);
+        std::vector<ServerConfig> configs = parser.getServers();
+        ServerManager manager(configs);
+        manager.run();
     }
-    catch (std::exception &e)
+    catch (const std::exception &e)
     {
-        std::cerr << "Error: " << e.what() << std::endl;
+        std::cerr << "Fatal Error: " << e.what() << std::endl;
+        return 1;
     }
+    return 0;
 }

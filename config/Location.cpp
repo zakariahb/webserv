@@ -1,5 +1,4 @@
-#include "Location.hpp"
-#include "Server.hpp"
+#include "../webserv.hpp"
 
 Location::Location()
     : autoindex(false), upload_enabled(false), redirect(std::make_pair(0,"")),
@@ -58,12 +57,9 @@ void Location::print() const
     std::cout << "  --- Location ---\n";
     std::cout << "  Path: " << path << "\n";
     std::cout << "  Root: " << root << "\n";
-
     for(size_t i=0;i<index.size();i++)
         std::cout << "  Index: " << index[i] << "\n";
-
     std::cout << "  Autoindex: " << (autoindex ? "on" : "off") << "\n";
-
     if(!allowed_methods.empty())
     {
         std::cout << "  Allowed methods: ";
@@ -71,19 +67,15 @@ void Location::print() const
             std::cout << allowed_methods[i] << " ";
         std::cout << "\n";
     }
-
     if(redirect.first!=0)
         std::cout << "  Redirect: " << redirect.first << " -> " << redirect.second << "\n";
-
     if(!cgi_extensions.empty())
     {
         std::cout << "  CGI:\n";
         for(std::map<std::string,std::string>::const_iterator it=cgi_extensions.begin(); it!=cgi_extensions.end(); ++it)
             std::cout << "    " << it->first << " -> " << it->second << "\n";
     }
-
     if(upload_enabled)
         std::cout << "  Upload: enabled, path = " << upload_path << "\n";
-
     std::cout << "  ---------------\n";
 }

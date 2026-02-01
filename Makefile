@@ -3,9 +3,9 @@ NAME = main
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98
 
-SRCS = main.cpp config/Parser.cpp config/Location.cpp config/Server.cpp
+SRCS = main.cpp config/ConfigParser.cpp config/Location.cpp config/ServerConfig.cpp server/ServerManager.cpp server/Client.cpp
 OBJS = $(SRCS:.cpp=.o)
-DEPS = config/Parser.hpp config/Location.hpp config/Server.hpp config/Token.hpp
+DEPS = webserv.hpp config/ConfigParser.hpp config/Location.hpp config/ServerConfig.hpp config/Token.hpp server/ServerManager.hpp server/Client.hpp
 
 all: $(NAME)
 

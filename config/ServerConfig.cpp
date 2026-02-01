@@ -1,4 +1,4 @@
-#include "Server.hpp"
+#include "../webserv.hpp"
 
 ServerConfig::ServerConfig()
     : autoindex(false), timeout(5), client_max_body_size(1024),
@@ -43,23 +43,18 @@ void ServerConfig::print() const
     std::cout << "Autoindex: " << (autoindex ? "on" : "off") << "\n";
     std::cout << "Timeout: " << timeout << "\n";
     std::cout << "ClientMaxBodySize: " << client_max_body_size << "\n";
-
     std::cout << "Indexes:";
     for (size_t i = 0; i < index.size(); ++i)
         std::cout << " " << index[i];
     std::cout << "\n";
-
     std::cout << "Error pages:\n";
     for (std::map<int,std::string>::const_iterator it = error_pages.begin(); it != error_pages.end(); ++it)
         std::cout << " " << it->first << " -> " << it->second << "\n";
-
     std::cout << "Listens:\n";
     for (size_t i = 0; i < listens.size(); ++i)
         std::cout << " " << listens[i].first << ":" << listens[i].second << "\n";
-
     std::cout << "Locations:\n";
     for (size_t i = 0; i < locations.size(); ++i)
         locations[i].print();
-
     std::cout << "======================\n";
 }
