@@ -20,6 +20,7 @@ class Request {
     std::vector<char> body;
     size_t contentLength;
     int errorCode;
+    int iscompleted;
     void  parseRequest(std::string &line);
 
 
@@ -28,6 +29,7 @@ class Request {
     Request(const Request &other);
     Request &operator=(Request const &other);
     ~Request();
+    void parseBuffer(const std::vector<char> &rawData);
     void parseData(const std::vector<char> &rawData);
     static std::pair<std::string, std::string> splitLine(const std::string &line);
     static std::string trim(const std::string &line);

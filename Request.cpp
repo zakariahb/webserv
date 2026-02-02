@@ -128,4 +128,8 @@ Request::Request(const Request &other) {
     (void)other;
 }
 
-Request::~Request(){ }
+Request& Request::operator=(const Request &other) {
+    (void)other;
+}
+
+Request::~Request() { }
