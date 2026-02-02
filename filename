@@ -1,0 +1,8 @@
+Content-Disposition: form-data; name="message"
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+this is a multiline
+plain text message
+used for testing multipart
+form-data parsing.

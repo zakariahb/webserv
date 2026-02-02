@@ -14,16 +14,17 @@ class Client
 void fill_map(std::map<std::string, std::string> &map,
     std::string &line, bool &eol, std::string &value)
 {
-
     if (line.empty())
     {
+        if (eol)
+            value += '\n';
         eol = true;
         return;
     }
     if (eol)
     {
-        // eol = false;
         value += line;
+        value += '\n';
         return ;
     }
     std::stringstream ss(line);
@@ -34,22 +35,21 @@ void fill_map(std::map<std::string, std::string> &map,
     map.insert(std::make_pair(first, second));
     while (getline(ss, str, ';'))
     {
-        // std::cout << "res : " << str.find_last_of('"') -  str.find('=') << std::endl;
         first = str.substr(1, str.find('=') - 1);
         second = str.substr(str.find('=') + 2 ,  (str.find_last_of('"') -  str.find('=')) - 2);
-        // std::cout << "second :" << second << std::endl;
         map.insert(std::make_pair(first, second));
     }
-    // map.insert(std::make_pair(first, second));
-    // std::map<std::string , std::string>::iterator it = map.begin();
-    // std::cout << "map.first : [" <<  (*it).first  << ']' << std::endl;
-    // std::cout << "map.second : [" <<  (*it).second  << ']' << std::endl;
-    // std::cout << "\n\n\n";
-
-
 }
 void parce_url_uncoded(std::ifstream &body)
 {
+    Client client;
+    std::string    line;
+    while (std::getline(body, line , '&'))
+    {
+        std::string first = line.substr(0, line.find('='));
+        std::string second = line.substr(line.find('=') + 1, line.length() - line.find('=') - 1);
+        client.map.insert(std::make_pair(first, second));
+    }
 }
 
 void ft_excute()
@@ -80,7 +80,6 @@ void parce_multipart(std::ifstream &body, std::string &boundry)
             }
             else if(it == map.end())
             {
-                std::cout << "zakaria\n";
                 it = map.find("name");
                 if (it == map.end())
                     break;
@@ -90,24 +89,10 @@ void parce_multipart(std::ifstream &body, std::string &boundry)
                 it = client.map.begin();
                 for (; it != client.map.end(); it++)
                 {
-                
                     std::cout << "map.first : [" <<  (*it).first  << ']' << std::endl;
                     std::cout << "map.second : [" <<  (*it).second  << ']' << std::endl;
                 }
             }
-
-
-
-            // here where i have to executr every part alone
-            // and after that generat the response 
-            // it = map.begin();
-            // for (; it != map.end(); it++)
-            // {
-            
-            //     std::cout << "map.first : [" <<  (*it).first  << ']' << std::endl;
-            //     std::cout << "map.second : [" <<  (*it).second  << ']' << std::endl;
-            // }
-            // std::cout << "value : [" << value << ']' << std::endl;
             value.clear();
             map.clear();
         }
@@ -118,13 +103,29 @@ void parce_multipart(std::ifstream &body, std::string &boundry)
 }
 void parce_text(std::ifstream &body)
 {
+    Client client;
+
+    std::string line;
+    bool eol;
+    std::string value;
+    std::map<std::string ,std::string> map;
+    while (std::getline(body, line, '\n'))
+    {
+        fill_map(map, line, eol, value);
+    }
+    std::map<std::string, std::string>::iterator it = map.find("name");
+    if (it != map.end())
+    {
+        client.map.insert(std::make_pair((*it).second, value));
+        return ;
+    }
 }
 
 void post(std::ifstream &in)
 {
     std::string boundry = "--delimiter12345";
 
-    std::string content = "multipart/form-data";
+    std::string content = "text/plain";
     if (content == "application/x-www-form-urlencoded")
         parce_url_uncoded(in);
     else if (content == "multipart/form-data")
