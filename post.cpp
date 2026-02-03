@@ -8,6 +8,7 @@ class Client
 {
     public:
     std::map<std::string, std::string> map;
+    std::vector<std::ofstream> files;
 };
 
 
@@ -77,6 +78,7 @@ void parce_multipart(std::ifstream &body, std::string &boundry)
                 std::ofstream file((*it).second);
                 file << value;
                 file.close();
+                client.files.push_back(file);
             }
             else if(it == map.end())
             {
@@ -101,24 +103,29 @@ void parce_multipart(std::ifstream &body, std::string &boundry)
     }
    
 }
+
+std::string generatename()
+{
+    time_t timestamp = time(NULL);
+    struct tm datetime = *localtime(&timestamp);
+    std::string name (std::to_string(datetime.tm_hour) 
+    + ':' + std::to_string(datetime.tm_min) 
+    + ':' + std::to_string(datetime.tm_sec));
+    return name;
+}
 void parce_text(std::ifstream &body)
 {
     Client client;
 
     std::string line;
-    bool eol;
     std::string value;
-    std::map<std::string ,std::string> map;
     while (std::getline(body, line, '\n'))
-    {
-        fill_map(map, line, eol, value);
-    }
-    std::map<std::string, std::string>::iterator it = map.find("name");
-    if (it != map.end())
-    {
-        client.map.insert(std::make_pair((*it).second, value));
-        return ;
-    }
+        value += line += '\n';
+    std::string name = generatename();
+    std::ofstream file(name.c_str());
+    file << value;
+    file.close();
+    client.files.push_back(file);
 }
 
 void post(std::ifstream &in)
