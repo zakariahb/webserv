@@ -357,8 +357,10 @@ void parseConfigTokens(const std::vector<Token> &tokens,
                 throw std::runtime_error("Invalid token in location block");
         }
     }
+
     if (state != NONE)
         throw std::runtime_error("Unclosed block");
+    currentServer.print();
 }
 
 ConfigParser::ConfigParser() {}

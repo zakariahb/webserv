@@ -726,9 +726,9 @@
 			"typeName": "shape"
 		},
 		{
-			"x": -3216.4864207817127,
-			"y": -9548.217648193233,
-			"z": 0.08857805000000003,
+			"x": 9036.341988883447,
+			"y": -31427.103749932485,
+			"z": 0.05,
 			"meta": {},
 			"id": "camera:page:page",
 			"typeName": "camera"
@@ -1304,7 +1304,7 @@
 			"editingShapeId": null,
 			"croppingShapeId": null,
 			"selectedShapeIds": [
-				"shape:zWjhdFMfopsKyBJ1bB1r2"
+				"shape:Y6rzBdohZpZlGY6NsCndK"
 			],
 			"hoveredShapeId": null,
 			"erasingShapeIds": [],
@@ -5388,7 +5388,7 @@
 			"brush": null,
 			"scribbles": [],
 			"cursor": {
-				"type": "cross",
+				"type": "default",
 				"rotation": 0
 			},
 			"isFocusMode": false,
@@ -5398,8 +5398,8 @@
 			"screenBounds": {
 				"x": 0,
 				"y": 0,
-				"w": 1433.333251953125,
-				"h": 1025.6944580078125
+				"w": 1047.22216796875,
+				"h": 1352.7777099609375
 			},
 			"insets": [
 				false,
@@ -5416,7 +5416,7 @@
 			"isFocused": true,
 			"devicePixelRatio": 1.440000057220459,
 			"isCoarsePointer": false,
-			"isHoveringCanvas": true,
+			"isHoveringCanvas": null,
 			"openMenus": [],
 			"isChangingStyle": false,
 			"isReadonly": false,
@@ -5425,6 +5425,114 @@
 			"id": "instance:instance",
 			"currentPageId": "page:page",
 			"typeName": "instance"
+		},
+		{
+			"x": -5964.367053557723,
+			"y": 93835.37451371423,
+			"rotation": 0,
+			"isLocked": false,
+			"opacity": 1,
+			"meta": {},
+			"id": "shape:Y6rzBdohZpZlGY6NsCndK",
+			"type": "text",
+			"props": {
+				"color": "black",
+				"size": "m",
+				"w": 733.3676147460938,
+				"font": "draw",
+				"textAlign": "start",
+				"autoSize": true,
+				"scale": 1,
+				"richText": {
+					"type": "doc",
+					"attrs": {
+						"dir": "auto"
+					},
+					"content": [
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "errors -> 404 -> map hardcode for html "
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "permission check for all files permissions read "
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "think about timeout"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "return check number should be between 301 && 308"
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							}
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							}
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							},
+							"content": [
+								{
+									"type": "text",
+									"text": "if theris error parse in server skip it and check the other  "
+								}
+							]
+						},
+						{
+							"type": "paragraph",
+							"attrs": {
+								"dir": "auto"
+							}
+						}
+					]
+				}
+			},
+			"parentId": "page:page",
+			"index": "b09ZV8EcV",
+			"typeName": "shape"
 		},
 		{
 			"x": -2200.391367509981,
