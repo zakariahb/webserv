@@ -1,29 +1,46 @@
 #include "../webserv.hpp"
 
-bool ServerManager::pathExists(const std::string &path)
+static std::string normalizePath(const std::string &path)
 {
-    if (path.empty()) return true;
-
-    if (access(path.c_str(), F_OK) == 0)
-        return true;
-
-    std::string rel = path;
-    while (!rel.empty() && rel[0] == '/')
-        rel = rel.substr(1);
-
-    if (rel.empty())
-        return false;
-
-    rel = "./" + rel;
-    return access(rel.c_str(), F_OK) == 0;
+    size_t i = 0;
+    while (i < path.size() && path[i] == '/')
+        i++;
+    return path.substr(i);
 }
 
+static bool exists(const std::string &path)
+{
+    struct stat st;
+    return (stat(path.c_str(), &st) == 0);
+}
+
+static bool isDirectory(const std::string &path)
+{
+    struct stat st;
+    if (stat(path.c_str(), &st) != 0)
+        return false;
+    return S_ISDIR(st.st_mode);
+}
+
+static bool isFile(const std::string &path)
+{
+    struct stat st;
+    if (stat(path.c_str(), &st) != 0)
+        return false;
+    return S_ISREG(st.st_mode);
+}
+
+static bool isExecutable(const std::string &path)
+{
+    return (access(path.c_str(), X_OK) == 0);
+}
 
 bool ServerManager::validatePaths(const ServerConfig &config)
 {
-    if (!pathExists(config.getRoot()))
+    std::string root = normalizePath(config.getRoot());
+    if (!exists(root) || !isDirectory(root))
     {
-        std::cerr << RED << "[CONFIG] Missing root: "
+        std::cerr << RED << "[CONFIG] Invalid root: "
                   << config.getRoot() << RESET << std::endl;
         return false;
     }
@@ -32,9 +49,10 @@ bool ServerManager::validatePaths(const ServerConfig &config)
     for (std::map<int, std::string>::iterator it = errors.begin();
          it != errors.end(); ++it)
     {
-        if (!pathExists(it->second))
+        std::string err = normalizePath(it->second);
+        if (!exists(err) || !isFile(err))
         {
-            std::cerr << RED << "[CONFIG] Missing error page: "
+            std::cerr << RED << "[CONFIG] Invalid error page: "
                       << it->second << RESET << std::endl;
             return false;
         }
@@ -43,19 +61,23 @@ bool ServerManager::validatePaths(const ServerConfig &config)
     const std::vector<Location> &locs = config.getLocations();
     for (size_t i = 0; i < locs.size(); ++i)
     {
-        if (!pathExists(locs[i].getRoot()))
+        std::string locRoot = normalizePath(locs[i].getRoot());
+        if (!exists(locRoot) || !isDirectory(locRoot))
         {
-            std::cerr << RED << "[CONFIG] Missing location root: "
+            std::cerr << RED << "[CONFIG] Invalid location root: "
                       << locs[i].getRoot() << RESET << std::endl;
             return false;
         }
 
-        if (locs[i].isUploadEnabled() &&
-            !pathExists(locs[i].getUploadPath()))
+        if (locs[i].isUploadEnabled())
         {
-            std::cerr << RED << "[CONFIG] Missing upload path: "
-                      << locs[i].getUploadPath() << RESET << std::endl;
-            return false;
+            std::string upload = normalizePath(locs[i].getUploadPath());
+            if (!exists(upload) || !isDirectory(upload))
+            {
+                std::cerr << RED << "[CONFIG] Invalid upload path: "
+                          << locs[i].getUploadPath() << RESET << std::endl;
+                return false;
+            }
         }
 
         std::map<std::string, std::string> cgi =
@@ -63,9 +85,10 @@ bool ServerManager::validatePaths(const ServerConfig &config)
         for (std::map<std::string, std::string>::iterator it = cgi.begin();
              it != cgi.end(); ++it)
         {
-            if (!pathExists(it->second))
+            std::string bin = normalizePath(it->second);
+            if (!exists(bin) || !isFile(bin) || !isExecutable(bin))
             {
-                std::cerr << RED << "[CONFIG] Missing CGI binary: "
+                std::cerr << RED << "[CONFIG] Invalid CGI binary: "
                           << it->second << RESET << std::endl;
                 return false;
             }
