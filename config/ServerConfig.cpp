@@ -38,9 +38,7 @@ void ServerConfig::applyInheritance()
 
 void ServerConfig::print() const
 {
-    std::cout << MAGENTA << "╔══════════════════════════════════════════╗" << RESET << "\n";
-    std::cout << MAGENTA << "║         SERVER CONFIGURATION            ║" << RESET << "\n";
-    std::cout << MAGENTA << "╚══════════════════════════════════════════╝" << RESET << "\n";
+    std::cout << MAGENTA << " SERVER CONFIGURATION  " << RESET << "\n";
     
     std::cout << GREEN << "Listens:" << RESET << "\n";
     for (size_t i = 0; i < listens.size(); ++i) 
