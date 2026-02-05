@@ -54,28 +54,46 @@ void Location::inheritFromServer(const ServerConfig &server)
 
 void Location::print() const
 {
-    std::cout << "  --- Location ---\n";
-    std::cout << "  Path: " << path << "\n";
-    std::cout << "  Root: " << root << "\n";
-    for(size_t i=0;i<index.size();i++)
-        std::cout << "  Index: " << index[i] << "\n";
-    std::cout << "  Autoindex: " << (autoindex ? "on" : "off") << "\n";
-    if(!allowed_methods.empty())
-    {
-        std::cout << "  Allowed methods: ";
-        for(size_t i=0;i<allowed_methods.size();i++)
-            std::cout << allowed_methods[i] << " ";
+    std::cout << CYAN << "  ┌─ Location: " << path << RESET << "\n";
+    std::cout << "  │ " << GREEN << "Root:" << RESET << " " << YELLOW << root << RESET << "\n";
+    
+    std::cout << "  │ " << GREEN << "Allowed Methods:" << RESET;
+    if (allowed_methods.empty()) std::cout << " (none)";
+    else for (size_t i = 0; i < allowed_methods.size(); ++i) 
+        std::cout << " " << CYAN << allowed_methods[i] << RESET;
+    std::cout << "\n";
+    
+    std::cout << "  │ " << GREEN << "Index Files:" << RESET;
+    if (index.empty()) std::cout << " (none)";
+    else for (size_t i = 0; i < index.size(); ++i) 
+        std::cout << " " << CYAN << index[i] << RESET;
+    std::cout << "\n";
+    
+    std::cout << "  │ " << GREEN << "Autoindex:" << RESET << " " << (autoindex ? CYAN "on" : "off") << RESET << "\n";
+    
+    if (redirect.first != 0) {
+        std::cout << "  │ " << GREEN << "Redirect:" << RESET << " " << YELLOW << redirect.first 
+                  << RESET << " → " << CYAN << redirect.second << RESET << "\n";
+    } else {
+        std::cout << "  │ " << GREEN << "Redirect:" << RESET << " (none)\n";
+    }
+    
+    std::cout << "  │ " << GREEN << "Upload:" << RESET << " " << (upload_enabled ? CYAN "enabled" : "disabled") << RESET;
+    if (upload_enabled) {
+        std::cout << " " << GREEN << "Path:" << RESET << " " << YELLOW << upload_path << RESET;
+    }
+    std::cout << "\n";
+    
+    std::cout << "  │ " << GREEN << "CGI Extensions:" << RESET;
+    if (cgi_extensions.empty()) std::cout << " (none)";
+    else {
         std::cout << "\n";
+        for (std::map<std::string,std::string>::const_iterator it=cgi_extensions.begin(); it!=cgi_extensions.end(); ++it) {
+            std::cout << "  │   • " << CYAN << it->first << RESET << " → " << YELLOW << it->second << RESET << "\n";
+        }
+        std::cout << "  │";
     }
-    if(redirect.first!=0)
-        std::cout << "  Redirect: " << redirect.first << " -> " << redirect.second << "\n";
-    if(!cgi_extensions.empty())
-    {
-        std::cout << "  CGI:\n";
-        for(std::map<std::string,std::string>::const_iterator it=cgi_extensions.begin(); it!=cgi_extensions.end(); ++it)
-            std::cout << "    " << it->first << " -> " << it->second << "\n";
-    }
-    if(upload_enabled)
-        std::cout << "  Upload: enabled, path = " << upload_path << "\n";
-    std::cout << "  ---------------\n";
+    std::cout << "\n";
+    std::cout << "  └─────────────────────────────────────────\n";
 }
+

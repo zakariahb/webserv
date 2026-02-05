@@ -1,9 +1,12 @@
-=== Port Debug Report (Sun Feb  1 08:14:11 PM +01 2026) ===
+=== Port Debug Report (Thu Feb  5 03:19:41 +01 2026) ===
 
 --- LSOF (Processes using ports 8081, 8082) ---
+COMMAND   PID      USER   FD   TYPE            DEVICE SIZE/OFF NODE NAME
+webserv 97533 aminemsaq    3u  IPv4 0xb5c8521958a9e0b      0t0  TCP localhost:sunproxyadmin (LISTEN)
 
 --- NETSTAT (Listen sockets) ---
+tcp4       0      0  127.0.0.1.8081         *.*                    LISTEN     
 
 --- NETSTAT (TIME_WAIT count) ---
-Total TIME_WAIT connections: 1
+Total TIME_WAIT connections:        3
 

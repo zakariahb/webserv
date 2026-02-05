@@ -12,7 +12,10 @@ private:
     std::map<std::string, int> _boundPorts;
 
     bool validatePaths(const ServerConfig &config);
-    bool pathExists(const std::string &path);
+    bool checkDirectory(const std::string &path, const std::string &description);
+    bool checkFile(const std::string &path, const std::string &description, int mode);
+    bool isDir(const std::string &path);
+    bool isReadable(const std::string &path);
     
     void setupServer(ServerConfig &config);
     int  createSocket();

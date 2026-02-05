@@ -38,25 +38,37 @@ void ServerConfig::applyInheritance()
 
 void ServerConfig::print() const
 {
-    std::cout << "SERVER CONFIG\n";
-    std::cout << "Root: " << root << "\n";
-    std::cout << "Autoindex: " << (autoindex ? "on" : "off") << "\n";
-    std::cout << "Timeout: " << timeout << "\n";
-    std::cout << "ClientMaxBodySize: " << client_max_body_size << "\n";
-    std::cout << "Indexes:";
-    for (size_t i = 0; i < index.size(); ++i)
-        std::cout << " " << index[i];
+    std::cout << MAGENTA << "╔══════════════════════════════════════════╗" << RESET << "\n";
+    std::cout << MAGENTA << "║         SERVER CONFIGURATION            ║" << RESET << "\n";
+    std::cout << MAGENTA << "╚══════════════════════════════════════════╝" << RESET << "\n";
+    
+    std::cout << GREEN << "Listens:" << RESET << "\n";
+    for (size_t i = 0; i < listens.size(); ++i) 
+        std::cout << "  • " << CYAN << listens[i].first << ":" << listens[i].second << RESET << "\n";
+    
+    std::cout << GREEN << "Root Directory:" << RESET << " " << YELLOW << root << RESET << "\n";
+    std::cout << GREEN << "Index Files:" << RESET;
+    if (index.empty()) std::cout << " (none)";
+    else for (size_t i = 0; i < index.size(); ++i) std::cout << " " << CYAN << index[i] << RESET;
     std::cout << "\n";
-    std::cout << "Error pages:\n";
-    for (std::map<int,std::string>::const_iterator it = error_pages.begin(); it != error_pages.end(); ++it)
-        std::cout << " " << it->first << " -> " << it->second << "\n";
-    std::cout << "Listens:\n";
-    for (size_t i = 0; i < listens.size(); ++i)
-        std::cout << " " << listens[i].first << ":" << listens[i].second << "\n";
-    std::cout << "Locations:\n";
-    for (size_t i = 0; i < locations.size(); ++i)
-        locations[i].print();
-    std::cout << "======================\n";
+    
+    std::cout << GREEN << "Autoindex:" << RESET << " " << (autoindex ? CYAN "on" : "off") << RESET << "\n";
+    
+    std::cout << GREEN << "Timeout:" << RESET << " " << CYAN << timeout << "s" << RESET << "\n";
+    
+    std::cout << GREEN << "Max Body Size:" << RESET << " " << CYAN << client_max_body_size << " bytes" << RESET << "\n";
+    
+    std::cout << GREEN << "Error Pages:" << RESET << "\n";
+    for (std::map<int,std::string>::const_iterator it = error_pages.begin(); it != error_pages.end(); ++it) {
+        std::cout << "  • " << YELLOW << it->first << RESET << " → ";
+        if (it->second.size() > 50) std::cout << BLUE << "[HARDCODED HTML]" << RESET << "\n";
+        else std::cout << CYAN << it->second << RESET << "\n";
+    }
+    
+    std::cout << GREEN << "Locations (" << locations.size() << "):" << RESET << "\n";
+    for (size_t i = 0; i < locations.size(); ++i) locations[i].print();
+    
+    std::cout << MAGENTA << "════════════════════════════════════════════\n" << RESET;
 }
 
 

@@ -726,9 +726,9 @@
 			"typeName": "shape"
 		},
 		{
-			"x": 9036.341988883447,
-			"y": -31427.103749932485,
-			"z": 0.05,
+			"x": 6309.297820288872,
+			"y": -93492.75734495887,
+			"z": 0.40315719307005304,
 			"meta": {},
 			"id": "camera:page:page",
 			"typeName": "camera"
@@ -1301,12 +1301,12 @@
 			"typeName": "shape"
 		},
 		{
-			"editingShapeId": null,
+			"editingShapeId": "shape:Y6rzBdohZpZlGY6NsCndK",
 			"croppingShapeId": null,
 			"selectedShapeIds": [
 				"shape:Y6rzBdohZpZlGY6NsCndK"
 			],
-			"hoveredShapeId": null,
+			"hoveredShapeId": "shape:Y6rzBdohZpZlGY6NsCndK",
 			"erasingShapeIds": [],
 			"hintingShapeIds": [],
 			"focusedGroupId": null,
@@ -5398,8 +5398,8 @@
 			"screenBounds": {
 				"x": 0,
 				"y": 0,
-				"w": 1047.22216796875,
-				"h": 1352.7777099609375
+				"w": 798,
+				"h": 428
 			},
 			"insets": [
 				false,
@@ -5414,9 +5414,9 @@
 			"isChatting": false,
 			"highlightedUserIds": [],
 			"isFocused": true,
-			"devicePixelRatio": 1.440000057220459,
+			"devicePixelRatio": 2,
 			"isCoarsePointer": false,
-			"isHoveringCanvas": null,
+			"isHoveringCanvas": true,
 			"openMenus": [],
 			"isChangingStyle": false,
 			"isReadonly": false,
@@ -5438,7 +5438,7 @@
 			"props": {
 				"color": "black",
 				"size": "m",
-				"w": 733.3676147460938,
+				"w": 725.421875,
 				"font": "draw",
 				"textAlign": "start",
 				"autoSize": true,
@@ -5517,15 +5517,9 @@
 							"content": [
 								{
 									"type": "text",
-									"text": "if theris error parse in server skip it and check the other  "
+									"text": "if theris error parse in server skip it and check the other "
 								}
 							]
-						},
-						{
-							"type": "paragraph",
-							"attrs": {
-								"dir": "auto"
-							}
 						}
 					]
 				}

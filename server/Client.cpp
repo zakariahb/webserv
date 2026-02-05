@@ -98,14 +98,11 @@ void Client::processRequest()
 
     _status = REQUEST_PROCESSING;
 
-    // --- FOR ayouuuuub: START WORKING HERE ---
-
     std::string response = "HTTP/1.1 200 OK\r\nContent-Length: 13\r\n\r\nHello World!\n";
     addToWriteBuffer(response);
 
     _isResponseReady = true;
     _status = REQUEST_DONE;
-    // --- END OF WORK AREA ---
 
     _readBuffer.clear();
 }

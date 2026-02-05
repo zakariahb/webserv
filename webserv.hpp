@@ -38,6 +38,7 @@ enum RequestStatus
 #include <errno.h>
 #include <sys/stat.h>
 #include <signal.h>
+#include <netdb.h>
 
 #define RESET   "\033[0m"
 #define RED     "\033[31m"
@@ -45,6 +46,7 @@ enum RequestStatus
 #define YELLOW  "\033[33m"
 #define BLUE    "\033[34m"
 #define CYAN    "\033[36m"
+#define MAGENTA "\033[35m"
 #define BOLD    "\033[1m"
 
 class ServerConfig;
