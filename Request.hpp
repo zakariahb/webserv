@@ -1,6 +1,7 @@
 
 #pragma once
 
+#include <fstream>
 #include <iostream>
 #include <sstream>
 #include <map>
@@ -25,7 +26,7 @@ class Request {
 
 
   public:
-    Request();
+    Request(std::ifstream &file);
     Request(const Request &other);
     Request &operator=(Request const &other);
     ~Request();

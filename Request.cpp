@@ -21,16 +21,33 @@ std::pair<std::string, std::string> Request::splitLine(const std::string &line) 
     return std::make_pair("","");
 }
 
-Request::Request()
+Request::Request(std::ifstream &file)
     : method(Method::NONE_), uri(""), httpVersion(""), path(""), 
     query(""), body(), contentLength(0), errorCode(0), completed(false) {
     
     
-    parseData(rawData);
+    enum State {
+        PARSING_HEADERS,
+        PARSING_BODY,
+        PARSE_DONE,
+        PARSE_FAILED
+    } state;
 
+    while (true) {
+        int buff_size = (std::rand() % 42) + 1; 
+        std::vector<char> buffer (buff_size);
+        file.read(buffer.data(), buff_size);
+        std::streamsize bytes = file.gcount();
+        if (bytes < 0)
+        {
+            break ;
+        }
+        // if still need the header, I will do it in string so it is easy to manipulate (find and get till new line etc...) (suitable for GET requests as they are not big 8kb)
+        std::string rawData(buffer.begin(), buffer.end());
+        parseBuffer(buffer);
+        //if not I will use the vector char itself to fill the variable/file depending on the content-length.
 
-    
-
+    }
 }
 
 bool Request::isCompleted() const {
@@ -52,7 +69,7 @@ bool Request::isCompleted() const {
     return completed;
 }
 
-bool Request::buffer(std::vector<char> &rawData) {
+bool Request::parseBuffer(std::vector<char> &rawData) {
     
 }
 
