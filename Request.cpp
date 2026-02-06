@@ -21,28 +21,39 @@ std::pair<std::string, std::string> Request::splitLine(const std::string &line) 
     return std::make_pair("","");
 }
 
-Request::Request(std::vector<char> &rawData)
+Request::Request()
     : method(Method::NONE_), uri(""), httpVersion(""), path(""), 
-    query(""), body(), contentLength(0), errorCode(0) {
+    query(""), body(), contentLength(0), errorCode(0), completed(false) {
     
     
     parseData(rawData);
 
 
-    std::cout << "METHOD [" << (method == Method::GET_ ? "GET" : (method == Method::POST_ ? "POST" : (method == Method::DELETE_ ? "DELETE" : "NONE")));
-    std::cout << "] URI [" << uri;
-    std::cout << "] Query [" << query;
-    std::cout << "] HTTP_VERSION [" << httpVersion << "]";
-    std::cout << "] ERROR [" << errorCode << "]";
-    std::cout << std::endl << std::endl;
-    std::cout << "Header Fields: " << std::endl;
-    for (std::map<std::string, std::string>::iterator it = headers.begin(); it != headers.end(); ++it) {
-        std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;  
-    }
-    std::cout << "Body ---Start--- \n";
-    std::cout.write(&body[0], body.size());  // Use write for binary safety
-    std::cout << "\nBody ---End--- \n" << std::endl;
+    
 
+}
+
+bool Request::isCompleted() const {
+    if (completed) {
+        std::cout << "METHOD [" << (method == Method::GET_ ? "GET" : (method == Method::POST_ ? "POST" : (method == Method::DELETE_ ? "DELETE" : "NONE")));
+        std::cout << "] URI [" << uri;
+        std::cout << "] Query [" << query;
+        std::cout << "] HTTP_VERSION [" << httpVersion << "]";
+        std::cout << "] ERROR [" << errorCode << "]";
+        std::cout << std::endl << std::endl;
+        std::cout << "Header Fields: " << std::endl;
+        for (std::map<std::string, std::string>::iterator it = headers.begin(); it != headers.end(); ++it) {
+            std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;  
+        }
+        std::cout << "Body ---Start--- \n";
+        std::cout.write(&body[0], body.size());  // Use write for binary safety
+        std::cout << "\nBody ---End--- \n" << std::endl;
+    }
+    return completed;
+}
+
+bool Request::buffer(std::vector<char> &rawData) {
+    
 }
 
 void Request::parseData(const std::vector<char> &rawData) {

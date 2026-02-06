@@ -20,15 +20,16 @@ class Request {
     std::vector<char> body;
     size_t contentLength;
     int errorCode;
-    int iscompleted;
+    bool completed;
     void  parseRequest(std::string &line);
 
 
   public:
-    Request(std::vector<char> &rawData);
+    Request();
     Request(const Request &other);
     Request &operator=(Request const &other);
     ~Request();
+    bool isCompleted() const;
     void parseBuffer(const std::vector<char> &rawData);
     void parseData(const std::vector<char> &rawData);
     static std::pair<std::string, std::string> splitLine(const std::string &line);

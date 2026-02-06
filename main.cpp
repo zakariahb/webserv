@@ -1,38 +1,35 @@
-#include "Request.hpp"
-#include "Response.hpp"
+// #include "Request.hpp"
+// #include "Response.hpp"
 #include <iostream>
 #include <fstream>
 #include <vector>
 #include <iterator>
 #include <algorithm> 
-
-std::vector<char> readFile(const std::string& filename)
-{
-    std::ifstream file(filename.c_str(), std::ios::binary);
-    if (!file.is_open()) {
-        std::cerr << "Error opening file: " << filename << std::endl;
-        return std::vector<char>();
-    }
-    
-    // Get file size for reserve (optimization)
-    file.seekg(0, std::ios::end);
-    std::streamsize size = file.tellg();
-    file.seekg(0, std::ios::beg);
-    
-    std::vector<char> content;
-    content.reserve(size); // Pre-allocate to avoid reallocations
-    
-    content.assign(std::istreambuf_iterator<char>(file), 
-                   std::istreambuf_iterator<char>());
-    
-    return content;
-}
+#include <ctime>
 
 int main()
 {
-    std::vector<char> rawData = readFile("query.txt");
-    Request request(rawData);
-    // Response response(request);
-    // response.serve();
+    // Request request;
+
+    std::srand(std::time(NULL));
+
+    std::ifstream file("query.txt",std::ios::in | std::ios::binary);
+    if (!file)
+        return 1;
+    
+    while (true) {
+        int buff_size = (std::rand() % 42) + 1; 
+        std::vector<char> buffer (buff_size);
+        file.read(buffer.data(), buff_size);
+        std::streamsize bytes = file.gcount();
+        if (bytes == 0)
+        {
+            std::cout << "-" << std::endl;
+            break ;
+        }
+        std::cout << "/READING WITH BUFFER: "<< buff_size << " BYTES: " << bytes << "/"<< std::endl;
+
+        std::cout << buffer.data(); 
+    }
     return 0;
 }
