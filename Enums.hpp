@@ -9,13 +9,11 @@ struct Method {
     };
 };
 
-struct ParseStatus {
-    enum type {
-        HEADER_INCOMPLETED,
-        HEADER_COMPLETED,
-        HEADER_FAILED,
-        BODY_INCOMPLETED,
-        BODY_COMPLETED,
-        BODY_FAILED,
+struct State {
+    enum step {
+        HEADERS,
+        BODY,
+        DONE,
+        FAILED
     };
 };

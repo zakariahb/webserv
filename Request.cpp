@@ -21,37 +21,14 @@ std::pair<std::string, std::string> Request::splitLine(const std::string &line) 
     return std::make_pair("","");
 }
 
-Request::Request(std::ifstream &file)
-    : method(Method::NONE_), uri(""), httpVersion(""), path(""), 
-    query(""), body(), contentLength(0), errorCode(0), completed(false) {
-    
-    
-    enum State {
-        PARSING_HEADERS,
-        PARSING_BODY,
-        PARSE_DONE,
-        PARSE_FAILED
-    } state;
+Request::Request()
+    : parsingState(State::HEADERS), method(Method::NONE_), uri(""), httpVersion(""), path(""), 
+    query(""), body(), buffer(), contentLength(0), errorCode(0), completed(false) {
 
-    while (true) {
-        int buff_size = (std::rand() % 42) + 1; 
-        std::vector<char> buffer (buff_size);
-        file.read(buffer.data(), buff_size);
-        std::streamsize bytes = file.gcount();
-        if (bytes < 0)
-        {
-            break ;
-        }
-        // if still need the header, I will do it in string so it is easy to manipulate (find and get till new line etc...) (suitable for GET requests as they are not big 8kb)
-        std::string rawData(buffer.begin(), buffer.end());
-        parseBuffer(buffer);
-        //if not I will use the vector char itself to fill the variable/file depending on the content-length.
-
-    }
 }
 
-bool Request::isCompleted() const {
-    if (completed) {
+bool Request::isComplete() const {
+    if (parsingState == State::DONE) {
         std::cout << "METHOD [" << (method == Method::GET_ ? "GET" : (method == Method::POST_ ? "POST" : (method == Method::DELETE_ ? "DELETE" : "NONE")));
         std::cout << "] URI [" << uri;
         std::cout << "] Query [" << query;
@@ -66,11 +43,21 @@ bool Request::isCompleted() const {
         std::cout.write(&body[0], body.size());  // Use write for binary safety
         std::cout << "\nBody ---End--- \n" << std::endl;
     }
-    return completed;
+    return parsingState == State::DONE;
 }
 
-bool Request::parseBuffer(std::vector<char> &rawData) {
-    
+bool Request::hasFailed() const {
+    return parsingState == State::FAILED;
+}
+
+void Request::feedData(const std::vector<char> &chunk) {
+    buffer.insert(buffer.end(), chunk.begin(), chunk.end());
+    // now we have the string
+    // if parsing headers, will parse header things
+
+    // if payload , parse them as body ...
+    // if GET, ignore the body
+    // if big, save it to temp file
 }
 
 void Request::parseData(const std::vector<char> &rawData) {
@@ -141,14 +128,14 @@ void Request::parseRequest(std::string &line) {
         query = uri.substr(qpos + 1);
         uri = uri.substr(0, qpos);
     }
-    if (!(iss >> httpVersion))
+    if (!(iss >> httpVersion)) {
+        this->parsingState = State::FAILED;
         return ;
+    }
     if (httpVersion == "HTTP/1.0")
         return ;
-    else if (httpVersion.size() >= 5)
-        errorCode = 505;
-    else
-        errorCode = 400;
+    errorCode = (httpVersion.size() >= 5) ? 505 : 400;
+    this->parsingState = State::FAILED;
 }
 
 

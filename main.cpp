@@ -15,7 +15,16 @@ int main()
     std::ifstream file("query.txt",std::ios::in | std::ios::binary);
     if (!file)
         return 1;
-    Request request(file);
+    Request req;
+    while (!req.isComplete() && !req.hasFailed()) {
+        int buff_size = (std::rand() % 42) + 1; 
+        std::vector<char> chunk (buff_size);
+        file.read(chunk.data(), buff_size);
+        std::streamsize bytes = file.gcount();
+        if (bytes == 0)
+            break ;
+        req.feedData(chunk);
+    }
    
     return 0;
 }
