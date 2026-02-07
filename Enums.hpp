@@ -11,6 +11,7 @@ struct Method {
 
 struct State {
     enum step {
+        REQLINE,
         HEADERS,
         BODY,
         DONE,

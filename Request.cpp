@@ -22,8 +22,8 @@ std::pair<std::string, std::string> Request::splitLine(const std::string &line) 
 }
 
 Request::Request()
-    : parsingState(State::HEADERS), method(Method::NONE_), uri(""), httpVersion(""), path(""), 
-    query(""), body(), buffer(), contentLength(0), errorCode(0), completed(false) {
+    : parsingState(State::REQLINE), method(Method::NONE_), uri(""), httpVersion(""), path(""), 
+    query(""), body(), buffer(), contentLength(0), errorCode(0), headerEndPos(0) {
 
 }
 
@@ -50,14 +50,40 @@ bool Request::hasFailed() const {
     return parsingState == State::FAILED;
 }
 
+size_t Request::findCRLF(size_t start) {
+    for (size_t i = start; i < headerEndPos - 1; i++) {
+        if (buffer[i] == '\r' && buffer[i+1] == '\n') {
+            return i;
+        }
+    }
+    return std::string::npos;
+}
+
 void Request::feedData(const std::vector<char> &chunk) {
     buffer.insert(buffer.end(), chunk.begin(), chunk.end());
-    // now we have the string
-    // if parsing headers, will parse header things
+    if (parsingState == State::REQLINE) {
+        size_t pos = findCRLF(0);
+        if (pos != std::string::npos)
+        // parseRequest();
+    }
+    if (parsingState == State::HEADERS) {
+        std::string str(buffer.begin(), buffer.end());
+        size_t pos = str.find("\r\n\r\n");
+        if (pos != std::string::npos) {
 
-    // if payload , parse them as body ...
-    // if GET, ignore the body
-    // if big, save it to temp file
+        }
+        // now we have the string
+        // if parsing headers, will parse header things
+
+    }
+
+    if (parsingState == State::BODY) {
+        // if payload , parse them as body ...
+        // if GET, ignore the body
+        // if big, save it to temp file
+
+    }
+
 }
 
 void Request::parseData(const std::vector<char> &rawData) {

@@ -23,8 +23,9 @@ class Request {
     std::vector<char> buffer;
     size_t contentLength;
     int errorCode;
-    bool completed;
+    size_t headerEndPos;
     void  parseRequest(std::string &line);
+    size_t findCRLF(size_t start);
 
   public:
     Request();
