@@ -23,7 +23,7 @@ std::pair<std::string, std::string> Request::splitLine(const std::string &line) 
 
 Request::Request()
     : parsingState(State::REQLINE), method(Method::NONE_), uri(""), httpVersion(""), path(""), 
-    query(""), body(), buffer(), contentLength(0), errorCode(0), headerEndPos(0) {
+    query(""), body(), buffer(), contentLength(0), errorCode(0) {
 
 }
 
@@ -52,9 +52,8 @@ bool Request::hasFailed() const {
 
 size_t Request::findCRLF(size_t start) {
     for (size_t i = start; i < headerEndPos - 1; i++) {
-        if (buffer[i] == '\r' && buffer[i+1] == '\n') {
+        if (buffer[i] == '\r' && buffer[i+1] == '\n')
             return i;
-        }
     }
     return std::string::npos;
 }
@@ -70,19 +69,25 @@ void Request::feedData(const std::vector<char> &chunk) {
             return ;
         }
         std::string req(buffer.begin(), buffer.begin() + pos);
-        parseRequest(req);
+        parseRequestLine(req);
         if (parsingState == State::FAILED)
             return ;
-        buffer.erase(buffer.begin() + pos + 2);
+        
+        buffer.erase(buffer.begin(), buffer.begin() + pos + 2);
     }
+
     if (parsingState == State::HEADERS) {
         std::string str(buffer.begin(), buffer.end());
-        size_t pos = str.find("\r\n\r\n");
-        if (pos != std::string::npos) {
-
+        
+        size_t headersEnd = str.find("\r\n\r\n");
+        if (headersEnd != std::string::npos) {
+            if (buffer.size() > 8192)
+                parsingState = State::FAILED;
+            return ;
         }
-        // now we have the string
-        // if parsing headers, will parse header things
+        parseHeaders(str.substr(0, headersEnd));
+
+        
 
     }
 
@@ -92,6 +97,8 @@ void Request::feedData(const std::vector<char> &chunk) {
         // if big, save it to temp file
 
     }
+
+    if (parsingState == State::DONE || parsingState == State::)
 
 }
 
@@ -108,7 +115,7 @@ void Request::parseData(const std::vector<char> &rawData) {
         line.assign(rawData.begin(), rawData.begin() + lineEnd);
         if (!line.empty() && line[line.size() - 1] == '\r')
             line.erase(line.size() - 1);
-        parseRequest(line);
+        parseRequestLine(line);
     }
     
     pos = lineEnd + 1;
@@ -139,7 +146,11 @@ void Request::parseData(const std::vector<char> &rawData) {
     }
 }
 
-void Request::parseRequest(std::string &line) {
+void Request::parseHeaders(std::string &line) {
+
+}
+
+void Request::parseRequestLine(std::string &line) {
 
     std::istringstream iss(line);
     std::string w;
@@ -175,7 +186,6 @@ void Request::parseRequest(std::string &line) {
     errorCode = (httpVersion.size() >= 5) ? 505 : 400;
     this->parsingState = State::FAILED;
 }
-
 
 Request::Request(const Request &other) {
     (void)other;

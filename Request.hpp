@@ -24,8 +24,9 @@ class Request {
     size_t contentLength;
     int errorCode;
     size_t headerEndPos;
-    void  parseRequest(std::string &line);
     size_t findCRLF(size_t start);
+    void  parseRequestLine(std::string &line);
+    void  parseHeaders(std::string &line);
 
   public:
     Request();
@@ -35,7 +36,6 @@ class Request {
     bool isComplete() const;
     bool hasFailed() const { return parsingState == State::FAILED; }
     void feedData(const std::vector<char> &chunk);
-    void parseData(const std::vector<char> &rawData);
     static std::pair<std::string, std::string> splitLine(const std::string &line);
     static std::string trim(const std::string &line);
 };
