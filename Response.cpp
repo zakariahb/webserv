@@ -1,7 +1,8 @@
 #include "Response.hpp"
 
 Response::Response(Request &req): status_code(200),content(""), req(req) {
-
+    if (this->req.isComplete())
+        std::cout << std::endl;
     std::time_t now = std::time(0);
     std::string dt = std::ctime(&now);
 
