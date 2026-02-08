@@ -28,16 +28,24 @@ Request::Request()
 }
 
 bool Request::isComplete() const {
+
     if (parsingState == State::DONE) {
+        std::vector<std::string> v;
+        v.push_back("REQLINE");
+        v.push_back("HEADERS");
+        v.push_back("BODY");
+        v.push_back("DONE");
+        v.push_back("FAILED");
         std::cout << "METHOD [" << (method == Method::GET_ ? "GET" : (method == Method::POST_ ? "POST" : (method == Method::DELETE_ ? "DELETE" : "NONE")));
         std::cout << "] URI [" << uri;
         std::cout << "] Query [" << query;
-        std::cout << "] HTTP_VERSION [" << httpVersion << "]";
-        std::cout << "] ERROR [" << errorCode << "]";
+        std::cout << "] HTTP_VERSION [" << httpVersion;
+        std::cout << "] ERROR [" << errorCode;
+        std::cout << "] PARSING STATE [" << (v[parsingState]) << "]";
         std::cout << std::endl << std::endl;
         std::cout << "Header Fields: " << std::endl;
-        for (std::map<std::string, std::string>::iterator it = headers.begin(); it != headers.end(); ++it) {
-            std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;  
+        for (std::map<std::string, std::string>::const_iterator it = headers.begin(); it != headers.end(); ++it) {
+            std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;
         }
         std::cout << "Body ---Start--- \n";
         std::cout.write(&body[0], body.size());  // Use write for binary safety
@@ -50,8 +58,8 @@ bool Request::hasFailed() const {
     return parsingState == State::FAILED;
 }
 
-size_t Request::findCRLF(size_t start) {
-    for (size_t i = start; i < headerEndPos - 1; i++) {
+size_t Request::findCRLF(size_t start, std::vector<char> &data) {
+    for (size_t i = start; i < data.size(); i++) {
         if (buffer[i] == '\r' && buffer[i+1] == '\n')
             return i;
     }
@@ -61,7 +69,7 @@ size_t Request::findCRLF(size_t start) {
 void Request::feedData(const std::vector<char> &chunk) {
     buffer.insert(buffer.end(), chunk.begin(), chunk.end());
     if (parsingState == State::REQLINE) {
-        size_t pos = findCRLF(0);
+        size_t pos = findCRLF(0, buffer);
         if (pos == std::string::npos)
         {
             if (buffer.size() > 8192)
@@ -72,82 +80,74 @@ void Request::feedData(const std::vector<char> &chunk) {
         parseRequestLine(req);
         if (parsingState == State::FAILED)
             return ;
-        
         buffer.erase(buffer.begin(), buffer.begin() + pos + 2);
     }
 
     if (parsingState == State::HEADERS) {
         std::string str(buffer.begin(), buffer.end());
-        
         size_t headersEnd = str.find("\r\n\r\n");
-        if (headersEnd != std::string::npos) {
+        if (headersEnd == std::string::npos) {
             if (buffer.size() > 8192)
                 parsingState = State::FAILED;
             return ;
         }
         parseHeaders(str.substr(0, headersEnd));
-
-        
-
+        buffer.erase(buffer.begin(), buffer.begin() + headersEnd + 4);
+        parsingState = (method == Method::POST_ && parsingState != State::FAILED) ? State::BODY : State::DONE;
     }
 
     if (parsingState == State::BODY) {
         // if payload , parse them as body ...
         // if GET, ignore the body
         // if big, save it to temp file
-
+         size_t bodyReceived = buffer.size();
+    
+        if (bodyReceived >= contentLength) {
+            // if (bodyInFile) {
+            //     saveBodyToFile();
+            // } else {
+            //     body.assign(buffer.begin(), buffer.begin() + contentLength);
+            // }
+            // buffer.erase(buffer.begin(), buffer.begin() + contentLength);
+            // parsingState = State::DONE;
+        }
+        parsingState = State::DONE;
     }
-
-    if (parsingState == State::DONE || parsingState == State::)
 
 }
 
-void Request::parseData(const std::vector<char> &rawData) {
-    size_t pos = 0;
-    std::string line;
-    
-    // Find first line ending
+void Request::parseHeaders(const std::string &str) {
+    size_t pos = 0; 
     size_t lineEnd = 0;
-    while (lineEnd < rawData.size() && rawData[lineEnd] != '\n')
-        lineEnd++;
-    
-    if (lineEnd > 0) {
-        line.assign(rawData.begin(), rawData.begin() + lineEnd);
-        if (!line.empty() && line[line.size() - 1] == '\r')
-            line.erase(line.size() - 1);
-        parseRequestLine(line);
-    }
-    
-    pos = lineEnd + 1;
-    
-    // Parse headers
-    while (pos < rawData.size()) {
-        lineEnd = pos;
-        while (lineEnd < rawData.size() && rawData[lineEnd] != '\n')
-            lineEnd++;
-        
-        line.assign(rawData.begin() + pos, rawData.begin() + lineEnd);
-        if (!line.empty() && line[line.size() - 1] == '\r')
-            line.erase(line.size() - 1);
-        
+    std::string line;
+    while (pos < str.size()) {
+        lineEnd = str.find("\r\n", pos);
+        if (lineEnd == std::string::npos)
+            break ;
+        line = str.substr(pos, lineEnd - pos);
         if (line.empty())
-            break;  // End of headers
-        
-        if (line.find(":") != std::string::npos)
-            headers.insert(Request::splitLine(line));
-        
-        pos = lineEnd + 1;
+            break ;
+        if (line.find(":") == std::string::npos) {
+            parsingState = State::FAILED;
+            break ;
+        }
+        headers.insert(Request::splitLine(line));
+        pos = lineEnd + 2;
     }
-    
-    // Body starts after empty line
-    if (pos < rawData.size()) {
-        body.assign(rawData.begin() + pos, rawData.end());
-        contentLength = body.size();
+    // CHECK_CONFIG check Content-Length and MAX_BODY_SIZE
+    // re check later
+    if (method == Method::POST_) {
+        if (headers.find("Content-Length") != headers.end()) {
+            contentLength = static_cast<size_t>(std::strtoull(headers["Content-Length"].c_str(), NULL, 10));
+            if (contentLength == 0 && headers["Content-Length"] != "0") {
+                parsingState = State::FAILED;
+                errorCode = 400;
+            }
+        } else {
+            parsingState = State::FAILED;
+            errorCode = 411;
+        }
     }
-}
-
-void Request::parseHeaders(std::string &line) {
-
 }
 
 void Request::parseRequestLine(std::string &line) {
@@ -163,6 +163,8 @@ void Request::parseRequestLine(std::string &line) {
             method = Method::POST_;
         else if (w == "DELETE")
             method = Method::DELETE_;
+
+        // CHECK_CONFIG if the method is allowed in the current path
     }
 
     if (method == Method::NONE_ || !(iss >> uri) || uri.empty() || uri[0] != '/') {
@@ -193,6 +195,7 @@ Request::Request(const Request &other) {
 
 Request& Request::operator=(const Request &other) {
     (void)other;
+    return *this;
 }
 
 Request::~Request() { }

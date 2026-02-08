@@ -7,6 +7,8 @@
 #include <map>
 #include <vector>
 #include <ctime>
+#include <cstdlib>
+#include <string>
 #include "Enums.hpp"
 
 
@@ -24,9 +26,9 @@ class Request {
     size_t contentLength;
     int errorCode;
     size_t headerEndPos;
-    size_t findCRLF(size_t start);
+    size_t findCRLF(size_t start, std::vector<char> &data);
     void  parseRequestLine(std::string &line);
-    void  parseHeaders(std::string &line);
+    void  parseHeaders(const std::string &line);
 
   public:
     Request();
@@ -34,7 +36,7 @@ class Request {
     Request &operator=(Request const &other);
     ~Request();
     bool isComplete() const;
-    bool hasFailed() const { return parsingState == State::FAILED; }
+    bool hasFailed() const;
     void feedData(const std::vector<char> &chunk);
     static std::pair<std::string, std::string> splitLine(const std::string &line);
     static std::string trim(const std::string &line);
