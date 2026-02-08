@@ -63,8 +63,17 @@ void Request::feedData(const std::vector<char> &chunk) {
     buffer.insert(buffer.end(), chunk.begin(), chunk.end());
     if (parsingState == State::REQLINE) {
         size_t pos = findCRLF(0);
-        if (pos != std::string::npos)
-        // parseRequest();
+        if (pos == std::string::npos)
+        {
+            if (buffer.size() > 8192)
+                parsingState = State::FAILED;
+            return ;
+        }
+        std::string req(buffer.begin(), buffer.begin() + pos);
+        parseRequest(req);
+        if (parsingState == State::FAILED)
+            return ;
+        buffer.erase(buffer.begin() + pos + 2);
     }
     if (parsingState == State::HEADERS) {
         std::string str(buffer.begin(), buffer.end());
@@ -145,8 +154,9 @@ void Request::parseRequest(std::string &line) {
             method = Method::DELETE_;
     }
 
-    if (method == Method::NONE_ || !(iss >> uri) || uri[0] != '/') {
+    if (method == Method::NONE_ || !(iss >> uri) || uri.empty() || uri[0] != '/') {
         errorCode = 400;
+        parsingState = State::FAILED;
         return ;
     }
     size_t qpos = uri.find("?");
@@ -158,8 +168,10 @@ void Request::parseRequest(std::string &line) {
         this->parsingState = State::FAILED;
         return ;
     }
-    if (httpVersion == "HTTP/1.0")
+    if (httpVersion == "HTTP/1.0") {
+        this->parsingState = State::HEADERS;
         return ;
+    }
     errorCode = (httpVersion.size() >= 5) ? 505 : 400;
     this->parsingState = State::FAILED;
 }
