@@ -23,7 +23,7 @@ std::pair<std::string, std::string> Request::splitLine(const std::string &line) 
 
 Request::Request()
     : parsingState(State::REQLINE), method(Method::NONE_), uri(""), httpVersion(""), path(""), 
-    query(""), body(), buffer(), contentLength(0), errorCode(0) {
+    query(""), body(""), buffer(), contentLength(0), errorCode(0) {
 
 }
 
@@ -100,21 +100,21 @@ void Request::feedData(const std::vector<char> &chunk) {
         // if payload , parse them as body ...
         // if GET, ignore the body
         // if big, save it to temp file
-         size_t bodyReceived = buffer.size();
-    
-        if (bodyReceived >= contentLength) {
-            // if (bodyInFile) {
-            //     saveBodyToFile();
-            // } else {
-            //     body.assign(buffer.begin(), buffer.begin() + contentLength);
-            // }
-            // buffer.erase(buffer.begin(), buffer.begin() + contentLength);
-            // parsingState = State::DONE;
+        //  size_t bodyReceived = buffer.size();
+        if (contentLength > 1048576) {
+            parseFileBody();
+        } else {
+            parseStrBody();
         }
+    
+        
         parsingState = State::DONE;
     }
 
 }
+
+void Request::parseStrBody() {}
+void Request::parseFileBody() {}
 
 void Request::parseHeaders(const std::string &str) {
     size_t pos = 0; 

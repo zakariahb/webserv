@@ -21,7 +21,7 @@ class Request {
     std::string path;
     std::string query;
     std::map<std::string, std::string> headers;
-    std::vector<char> body;
+    std::string body;
     std::vector<char> buffer;
     size_t contentLength;
     int errorCode;
@@ -29,6 +29,8 @@ class Request {
     size_t findCRLF(size_t start, std::vector<char> &data);
     void  parseRequestLine(std::string &line);
     void  parseHeaders(const std::string &line);
+    void  parseStrBody();
+    void  parseFileBody();
 
   public:
     Request();
