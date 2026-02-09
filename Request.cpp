@@ -91,7 +91,7 @@ void Request::feedData(const std::vector<char> &chunk) {
                 parsingState = State::FAILED;
             return ;
         }
-        parseHeaders(str.substr(0, headersEnd - 4));
+        parseHeaders(str.substr(0, headersEnd) + "\r\n");
         buffer.erase(buffer.begin(), buffer.begin() + headersEnd + 4);
         parsingState = (method == Method::POST_ && parsingState != State::FAILED) ? State::BODY : State::DONE;
     }
@@ -120,10 +120,10 @@ void Request::parseHeaders(const std::string &str) {
     size_t pos = 0; 
     size_t lineEnd = 0;
     std::string line;
-    // std::cout << "start parseHeaders "  << str << std::endl;
     while (pos < str.size()) {
         lineEnd = str.find("\r\n", pos);
 
+        std::cout << "====> CURRENT LINE PARSEHEADERS STR \033[1;31m{" << str << "}\033[0m"  << lineEnd << std::endl << std::endl;
         std::cout << "====> current line parseHeaders pos " << pos << " lineEnd "  << lineEnd << std::endl;
         if (lineEnd != std::string::npos) {
             line = str.substr(pos, lineEnd - pos);
@@ -136,10 +136,10 @@ void Request::parseHeaders(const std::string &str) {
             }
             
             headers.insert(Request::splitLine(line));
-            break ;
         }
+        else    
+            break ;
         pos = lineEnd + 2;
-        break ;
     }
     // CHECK_CONFIG check Content-Length and MAX_BODY_SIZE
     // re check later

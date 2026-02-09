@@ -16,7 +16,7 @@ int main()
     if (!file)
         return 1;
     Request req;
-    std::cout << << std::endl;
+    std::cout << ""<< "Start Parsing" << "" << std::endl;
     while (!req.isComplete() && !req.hasFailed()) {
         int buff_size = (std::rand() % 42) + 1; 
         std::vector<char> chunk (buff_size);
@@ -26,9 +26,12 @@ int main()
             break ;
         req.feedData(chunk);
     }
+    std::cout << ""<< "Parsing End" << "" << std::endl;
+    // std::cout << "\033[33;33m"<< "Start Response" << "" << std::endl;
     
-    Response res(req);
-    res.serve();
-   
+    // Response res(req);
+    // // res.serve();
+
+    // std::cout << ""<< "End Response" << "\033[0m" << std::endl;
     return 0;
 }
