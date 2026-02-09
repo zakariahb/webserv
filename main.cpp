@@ -16,6 +16,7 @@ int main()
     if (!file)
         return 1;
     Request req;
+    std::cout << << std::endl;
     while (!req.isComplete() && !req.hasFailed()) {
         int buff_size = (std::rand() % 42) + 1; 
         std::vector<char> chunk (buff_size);
@@ -25,6 +26,9 @@ int main()
             break ;
         req.feedData(chunk);
     }
+    
+    Response res(req);
+    res.serve();
    
     return 0;
 }

@@ -91,7 +91,7 @@ void Request::feedData(const std::vector<char> &chunk) {
                 parsingState = State::FAILED;
             return ;
         }
-        parseHeaders(str.substr(0, headersEnd));
+        parseHeaders(str.substr(0, headersEnd - 4));
         buffer.erase(buffer.begin(), buffer.begin() + headersEnd + 4);
         parsingState = (method == Method::POST_ && parsingState != State::FAILED) ? State::BODY : State::DONE;
     }
@@ -120,19 +120,26 @@ void Request::parseHeaders(const std::string &str) {
     size_t pos = 0; 
     size_t lineEnd = 0;
     std::string line;
+    // std::cout << "start parseHeaders "  << str << std::endl;
     while (pos < str.size()) {
         lineEnd = str.find("\r\n", pos);
-        if (lineEnd == std::string::npos)
-            break ;
-        line = str.substr(pos, lineEnd - pos);
-        if (line.empty())
-            break ;
-        if (line.find(":") == std::string::npos) {
-            parsingState = State::FAILED;
+
+        std::cout << "====> current line parseHeaders pos " << pos << " lineEnd "  << lineEnd << std::endl;
+        if (lineEnd != std::string::npos) {
+            line = str.substr(pos, lineEnd - pos);
+            if (line.empty())
+                break ;
+            std::cout << "====> found : in the line "  << line.find(":") << std::endl;
+            if (line.find(":", 0) == std::string::npos) {
+                parsingState = State::FAILED;
+                break ;
+            }
+            
+            headers.insert(Request::splitLine(line));
             break ;
         }
-        headers.insert(Request::splitLine(line));
         pos = lineEnd + 2;
+        break ;
     }
     // CHECK_CONFIG check Content-Length and MAX_BODY_SIZE
     // re check later
