@@ -38,6 +38,7 @@ class Request {
     ~Request();
     bool isComplete() const;
     bool hasFailed() const;
+    Method::type getMethod() const;
     void feedData(const std::vector<char> &chunk);
     static std::pair<std::string, std::string> splitLine(const std::string &line);
     static std::string trim(const std::string &line);

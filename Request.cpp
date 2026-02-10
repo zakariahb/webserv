@@ -30,26 +30,11 @@ Request::Request()
 bool Request::isComplete() const {
 
     if (parsingState == State::DONE) {
-        std::vector<std::string> v;
-        v.push_back("REQLINE");
-        v.push_back("HEADERS");
-        v.push_back("BODY");
-        v.push_back("DONE");
-        v.push_back("FAILED");
-        std::cout << "METHOD [" << (method == Method::GET_ ? "GET" : (method == Method::POST_ ? "POST" : (method == Method::DELETE_ ? "DELETE" : "NONE")));
-        std::cout << "] URI [" << uri;
-        std::cout << "] Query [" << query;
-        std::cout << "] HTTP_VERSION [" << httpVersion;
-        std::cout << "] ERROR [" << errorCode;
-        std::cout << "] PARSING STATE [" << (v[parsingState]) << "]";
-        std::cout << std::endl << std::endl;
         std::cout << "Header Fields: " << std::endl;
         for (std::map<std::string, std::string>::const_iterator it = headers.begin(); it != headers.end(); ++it) {
             std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;
         }
-        std::cout << "Body ---Start--- \n";
-        std::cout.write(&body[0], body.size());  // Use write for binary safety
-        std::cout << "\nBody ---End--- \n" << std::endl;
+        
     }
     return parsingState == State::DONE;
 }
@@ -81,6 +66,21 @@ void Request::feedData(const std::vector<char> &chunk) {
         if (parsingState == State::FAILED)
             return ;
         buffer.erase(buffer.begin(), buffer.begin() + pos + 2);
+        // DEBUG
+        std::vector<std::string> v;
+        v.push_back("REQLINE");
+        v.push_back("HEADERS");
+        v.push_back("BODY");
+        v.push_back("DONE");
+        v.push_back("FAILED");
+        std::cout << "METHOD [" << (method == Method::GET_ ? "GET" : (method == Method::POST_ ? "POST" : (method == Method::DELETE_ ? "DELETE" : "NONE")));
+        std::cout << "] URI [" << uri;
+        std::cout << "] Query [" << query;
+        std::cout << "] HTTP_VERSION [" << httpVersion;
+        std::cout << "] ERROR [" << errorCode;
+        std::cout << "] PARSING STATE [" << (v[parsingState]) << "]";
+        std::cout << std::endl << std::endl;
+
     }
 
     if (parsingState == State::HEADERS) {
@@ -94,9 +94,11 @@ void Request::feedData(const std::vector<char> &chunk) {
         parseHeaders(str.substr(0, headersEnd) + "\r\n");
         buffer.erase(buffer.begin(), buffer.begin() + headersEnd + 4);
         parsingState = (method == Method::POST_ && parsingState != State::FAILED) ? State::BODY : State::DONE;
+
     }
 
     if (parsingState == State::BODY) {
+        std::cout << "################[" << buffer.data() << "]##################";
         // if payload , parse them as body ...
         // if GET, ignore the body
         // if big, save it to temp file
@@ -206,3 +208,7 @@ Request& Request::operator=(const Request &other) {
 }
 
 Request::~Request() { }
+
+Method::type Request::getMethod() const {
+    return this->method;
+}

@@ -11,5 +11,8 @@ class Response {
   public:
     Response(Request &req);
     void serve();
+    void serveGet();
+    void servePost();
+    void serveDelete();
     ~Response();
 };

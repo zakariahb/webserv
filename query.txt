@@ -1,9 +1,9 @@
-GET /methods.php?a=5 HTTP/1.0
+POST /methods.php?a=5 HTTP/1.0
 User-Agent: NCSA_Mosaic/2.0 (Windows 3.1)
 Content-Type: text/html
-Content-Length: 123456
+Content-Length: 5000
 
-sdgfdgdg
-sdgfdgdgds
-teertoogds
-gdsdsgjuj
+Hello
+This is a body
+new line of body
+ok end

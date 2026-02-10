@@ -15,6 +15,17 @@ Response::Response(Request &req): status_code(200),content(""), req(req) {
 
 }
 void Response::serve() {
-    std::cout << content.str() << std::endl;
+    if (req.getMethod() == Method::POST_)
+        servePost();
+    else if (req.getMethod() == Method::DELETE_)
+        serveDelete();
+    else if (req.getMethod() == Method::GET_)
+        serveGet();
 }
+
+void Response::serveGet() {}
+void Response::servePost() {}
+void Response::serveDelete() {}
+
+
 Response::~Response() {}
