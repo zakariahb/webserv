@@ -212,3 +212,7 @@ Request::~Request() { }
 Method::type Request::getMethod() const {
     return this->method;
 }
+
+std::string Request::getPath() const {
+    return this->path;
+}

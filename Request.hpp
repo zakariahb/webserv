@@ -9,6 +9,7 @@
 #include <ctime>
 #include <cstdlib>
 #include <string>
+#include <unistd.h>
 #include "Enums.hpp"
 
 
@@ -39,6 +40,7 @@ class Request {
     bool isComplete() const;
     bool hasFailed() const;
     Method::type getMethod() const;
+    std::string getPath() const;
     void feedData(const std::vector<char> &chunk);
     static std::pair<std::string, std::string> splitLine(const std::string &line);
     static std::string trim(const std::string &line);

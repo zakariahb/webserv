@@ -29,8 +29,8 @@ int main()
     std::cout << ""<< "Parsing End" << "" << std::endl;
     // std::cout << "\033[33;33m"<< "Start Response" << "" << std::endl;
     
-    // Response res(req);
-    // // res.serve();
+    Response res(req);
+    res.serve();
 
     // std::cout << ""<< "End Response" << "\033[0m" << std::endl;
     return 0;

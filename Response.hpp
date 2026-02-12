@@ -14,5 +14,6 @@ class Response {
     void serveGet();
     void servePost();
     void serveDelete();
+    void serveError(int sc);
     ~Response();
 };
