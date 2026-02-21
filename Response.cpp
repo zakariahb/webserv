@@ -90,9 +90,7 @@ void Response::serveHeader() {
     std::tm* tm_struct = std::gmtime(&t);
 
     char buffer[128];
-    std::strftime(buffer, sizeof(buffer),
-                  "%a, %d %b %Y %H:%M:%S GMT",
-                  tm_struct);
+    std::strftime(buffer, sizeof(buffer), "%a, %d %b %Y %H:%M:%S GMT", tm_struct);
     std::string dt(buffer);
 
     content << "HTTP/1.0 " << status_code << " " << status[status_code] << "\r\n";
