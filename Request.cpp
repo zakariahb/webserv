@@ -28,14 +28,6 @@ Request::Request()
 }
 
 bool Request::isComplete() const {
-
-    if (parsingState == State::DONE) {
-        std::cout << "Header Fields: " << std::endl;
-        for (std::map<std::string, std::string>::const_iterator it = headers.begin(); it != headers.end(); ++it) {
-            std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;
-        }
-        
-    }
     return parsingState == State::DONE;
 }
 
@@ -66,21 +58,6 @@ void Request::feedData(const std::vector<char> &chunk) {
         if (parsingState == State::FAILED)
             return ;
         buffer.erase(buffer.begin(), buffer.begin() + pos + 2);
-        // DEBUG
-        std::vector<std::string> v;
-        v.push_back("REQLINE");
-        v.push_back("HEADERS");
-        v.push_back("BODY");
-        v.push_back("DONE");
-        v.push_back("FAILED");
-        std::cout << "METHOD [" << (method == Method::GET_ ? "GET" : (method == Method::POST_ ? "POST" : (method == Method::DELETE_ ? "DELETE" : "NONE")));
-        std::cout << "] URI [" << uri;
-        std::cout << "] Query [" << query;
-        std::cout << "] HTTP_VERSION [" << httpVersion;
-        std::cout << "] ERROR [" << errorCode;
-        std::cout << "] PARSING STATE [" << (v[parsingState]) << "]";
-        std::cout << std::endl << std::endl;
-
     }
 
     if (parsingState == State::HEADERS) {
@@ -125,13 +102,13 @@ void Request::parseHeaders(const std::string &str) {
     while (pos < str.size()) {
         lineEnd = str.find("\r\n", pos);
 
-        std::cout << "====> CURRENT LINE PARSEHEADERS STR \033[1;31m{" << str << "}\033[0m"  << lineEnd << std::endl << std::endl;
-        std::cout << "====> current line parseHeaders pos " << pos << " lineEnd "  << lineEnd << std::endl;
+        // std::cout << "====> CURRENT LINE PARSEHEADERS STR \033[1;31m{" << str << "}\033[0m"  << lineEnd << std::endl << std::endl;
+        // std::cout << "====> current line parseHeaders pos " << pos << " lineEnd "  << lineEnd << std::endl;
         if (lineEnd != std::string::npos) {
             line = str.substr(pos, lineEnd - pos);
             if (line.empty())
                 break ;
-            std::cout << "====> found : in the line "  << line.find(":") << std::endl;
+            // std::cout << "====> found : in the line "  << line.find(":") << std::endl;
             if (line.find(":", 0) == std::string::npos) {
                 parsingState = State::FAILED;
                 break ;
@@ -184,8 +161,8 @@ void Request::parseRequestLine(std::string &line) {
     size_t qpos = uri.find("?");
     if (qpos != std::string::npos) {
         query = uri.substr(qpos + 1);
-        uri = uri.substr(0, qpos);
     }
+    path = uri.substr(0, qpos);
     if (!(iss >> httpVersion)) {
         this->parsingState = State::FAILED;
         return ;

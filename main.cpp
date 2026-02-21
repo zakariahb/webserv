@@ -27,6 +27,7 @@ int main()
         req.feedData(chunk);
     }
     std::cout << ""<< "Parsing End" << "" << std::endl;
+    req.showData();
     // std::cout << "\033[33;33m"<< "Start Response" << "" << std::endl;
     
     Response res(req);

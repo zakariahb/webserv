@@ -42,6 +42,28 @@ class Request {
     Method::type getMethod() const;
     std::string getPath() const;
     void feedData(const std::vector<char> &chunk);
+    void showData() {
+        std::vector<std::string> v;
+        v.push_back("REQLINE");
+        v.push_back("HEADERS");
+        v.push_back("BODY");
+        v.push_back("DONE");
+        v.push_back("FAILED");
+        std::cout << "METHOD [" << (method == Method::GET_ ? "GET" : (method == Method::POST_ ? "POST" : (method == Method::DELETE_ ? "DELETE" : "NONE")));
+        std::cout << "] URI [" << uri;
+        std::cout << "] PATH [" << path;
+        std::cout << "] Query [" << query;
+        std::cout << "] HTTP_VERSION [" << httpVersion;
+        std::cout << "] ERROR [" << errorCode;
+        std::cout << "] PARSING STATE [" << (v[parsingState]) << "]";
+        std::cout << std::endl << std::endl;
+
+        std::cout << "Header Fields: " << std::endl;
+        for (std::map<std::string, std::string>::const_iterator it = headers.begin(); it != headers.end(); ++it) {
+            std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;
+        }
+
+    }
     static std::pair<std::string, std::string> splitLine(const std::string &line);
     static std::string trim(const std::string &line);
 };
