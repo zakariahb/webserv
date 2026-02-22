@@ -1,4 +1,4 @@
-GET /test.html?a=b HTTP/1.0
+GET / HTTP/1.0
 User-Agent: NCSA_Mosaic/2.0 (Windows 3.1)
 Content-Type: text/html
 Content-Length: 5000
