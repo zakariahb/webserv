@@ -1,5 +1,5 @@
 #include "Response.hpp"
-
+#include <sys/stat.h>
 
 Response::Response(Request &req): status_code(200), contentType("text/html"), contentLength(0), content(""), req(req) {
     if (this->req.isComplete())
@@ -10,17 +10,32 @@ Response::Response(Request &req): status_code(200), contentType("text/html"), co
 }
 
 void Response::serve() {
+    struct stat sb;
+
     std::string path = "www/static";
     std::string filePath = path + req.getPath();
+
     // CHECK_CONFIG check if path is without file / then add index if exist, if not show folder
-    if (access(filePath.c_str(), F_OK) == -1) {
-        // std::cout << "FILE PATH is F_OK : " << filePath << std::endl;
+    bool hasIndexConfig = true;
+    bool isDir = false;
+    if (stat(filePath.c_str(), &sb) == -1) {
         status_code = 404;
     }
-    else if (access(filePath.c_str(), R_OK) == -1) {
-        // std::cout << "FILE PATH is R_OK : " << filePath << std::endl;
-        status_code = 403;
+    if (S_ISDIR(sb.st_mode)) {
+        if (!hasIndexConfig) {
+            isDir = true;
+        }
+        else
+            filePath += "/index.html";
     }
+    // if (access(filePath.c_str(), F_OK) == -1) {
+    //     // std::cout << "FILE PATH is F_OK : " << filePath << std::endl;
+    //     status_code = 404;
+    // }
+    // else if (access(filePath.c_str(), R_OK) == -1) {
+    //     // std::cout << "FILE PATH is R_OK : " << filePath << std::endl;
+    //     status_code = 403;
+    // }
     // calculate Length here whether the length of the file/response
     setContentLength(filePath);
     if (req.getMethod() == Method::POST_)
@@ -28,7 +43,7 @@ void Response::serve() {
     else if (req.getMethod() == Method::DELETE_)
         serveDelete(filePath);
     else if (req.getMethod() == Method::GET_)
-        serveGet(filePath);
+        serveGet(filePath, isDir);
     std::cout << content.str();
 }
 
