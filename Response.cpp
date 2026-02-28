@@ -1,5 +1,4 @@
 #include "Response.hpp"
-#include <sys/stat.h>
 
 Response::Response(Request &req): status_code(200), contentType("text/html"), contentLength(0), content(""), req(req) {
     if (this->req.isComplete())
@@ -16,26 +15,20 @@ void Response::serve() {
     std::string filePath = path + req.getPath();
 
     // CHECK_CONFIG check if path is without file / then add index if exist, if not show folder
-    bool hasIndexConfig = true;
+    bool hasIndexConfig = false;
     bool isDir = false;
-    if (stat(filePath.c_str(), &sb) == -1) {
-        status_code = 404;
-    }
-    if (S_ISDIR(sb.st_mode)) {
+    if (stat(filePath.c_str(), &sb) == -1)
+            status_code = errno == EACCES ? 403 : 404;
+    else if (S_ISDIR(sb.st_mode)) {
         if (!hasIndexConfig) {
             isDir = true;
         }
         else
+        {
+            // CHECK_CONFIG check all auto indexes
             filePath += "/index.html";
+        }
     }
-    // if (access(filePath.c_str(), F_OK) == -1) {
-    //     // std::cout << "FILE PATH is F_OK : " << filePath << std::endl;
-    //     status_code = 404;
-    // }
-    // else if (access(filePath.c_str(), R_OK) == -1) {
-    //     // std::cout << "FILE PATH is R_OK : " << filePath << std::endl;
-    //     status_code = 403;
-    // }
     // calculate Length here whether the length of the file/response
     setContentLength(filePath);
     if (req.getMethod() == Method::POST_)
@@ -59,17 +52,40 @@ void Response::setContentLength(std::string &path) {
     }
 }
 
-void Response::serveGet(std::string &filePath) {
-    serveHeader();
-    serveFile(filePath);
+void Response::serveGet(std::string &filePath, bool isDir) {
+    if (isDir)
+        serveFolder(filePath);
+    else
+        serveStaticFile(filePath);
 }
 
-void Response::serveFile(std::string &filePath) {
+void Response::serveStaticFile(std::string &filePath) {
     std::ifstream file(filePath.c_str());
     if (file) {
         content << file.rdbuf();
         file.close();
     }
+}
+void Response::serveFolder(std::string &filePath) {
+    std::string list;
+
+    list += "<html>\r\n";
+    list += "<head><title>Index of " + req.getPath() + "</title></head>\r\n";
+    list += "<body>";
+    list += "<h1>Index of " + req.getPath() + "</h1><hr><pre>";
+    DIR* dir = opendir(filePath.c_str());
+    struct dirent* entry;
+    while ((entry = readdir(dir)) != NULL) {
+        list += "<a href=\"/" + std::string(entry->d_name) +"\">" + std::string(entry->d_name) +"</a>\r\n";
+    }
+    closedir(dir);
+    list += "</pre><hr></body>\r\n";
+    list += "</html>";
+
+    contentLength = list.size();
+    serveHeader();
+    content << list;
+
 }
 
 void Response::servePost(std::string &filePath) {

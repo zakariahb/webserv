@@ -1,6 +1,23 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   Response.hpp                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aessaadi <aessaadi@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/02/28 15:53:20 by aessaadi          #+#    #+#             */
+/*   Updated: 2026/02/28 15:53:55 by aessaadi         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
-#pragma once
+
+#ifndef RESPONSE_HPP
+#define RESPONSE_HPP
+
 #include "Request.hpp"
+#include <sys/stat.h>
+#include <dirent.h>
+
 class Request;
 class Response {
   private:
@@ -8,17 +25,20 @@ class Response {
     std::string contentType;
     size_t contentLength;
     std::stringstream content;
-    std::map<int, std::string> status;
+    // std::map<int, std::string> status;
     Request &req;
   public:
     Response(Request &req);
     void serve();
-    void serveGet(std::string &filePath);
+    void serveGet(std::string &filePath, bool isDir);
     void servePost(std::string &filePath);
     void serveDelete(std::string &filePath);
     void serveHeader();
     void serveError();
-    void serveFile(std::string &filePath);
+    void serveStaticFile(std::string &filePath);
+    void serveFolder(std::string &filePath);
     void setContentLength(std::string &path);
     ~Response();
 };
+
+#endif
