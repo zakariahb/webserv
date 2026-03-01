@@ -83,6 +83,7 @@ void Response::serveFolder(std::string &filePath) {
     list += "</html>";
 
     contentLength = list.size();
+    contentType = "text/html";
     serveHeader();
     content << list;
 

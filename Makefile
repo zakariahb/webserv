@@ -3,9 +3,9 @@ NAME = webserv
 CXX = c++
 CXXFLAGS = -Wall -Wextra -Werror -std=c++98 #-fsanitize=address -g
 
-SRCS = main.cpp Request.cpp Response.cpp
+SRCS = parsing_main.cpp parse/Request.cpp parse/Response.cpp
 OBJS = $(SRCS:.cpp=.o)
-DEPS = Request.hpp Response.hpp
+DEPS = parse/Request.hpp parse/Response.hpp parse/Enums.hpp
 
 all: $(NAME)
 
