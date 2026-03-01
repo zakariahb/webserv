@@ -1,7 +1,7 @@
 #include "../webserv.hpp"
 
 Client::Client(int fd, const std::vector<ServerConfig> &configs) 
-    : _clientFd(fd), _configs(configs), _status(REQUEST_INCOMPLETE), _isResponseReady(false), res(req)
+    : _clientFd(fd), _configs(configs), _status(REQUEST_INCOMPLETE), _isResponseReady(false), req(), res(req)
 {
 }
 
@@ -38,8 +38,8 @@ int Client::recvData()
     {
         // _readBuffer.insert(_readBuffer.end(), buffer, buffer + bytesRead);
         req.feedData(buffer, bytesRead);
-        if (req.isComplete() || req.hasFailed())
-            return 0;
+        // if (req.isComplete() || req.hasFailed())
+        //     return 0;
         _status = REQUEST_READY; 
         std::cout << "reading data ... " << _readBuffer.data() << std::endl;
         return bytesRead;

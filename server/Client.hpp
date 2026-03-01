@@ -12,10 +12,10 @@ private:
     std::vector<char> _writeBuffer;
     RequestStatus _status;
     bool _isResponseReady;
-
-public:
     Request req;
     Response res;
+
+public:
     Client(int fd, const std::vector<ServerConfig> &configs);
     ~Client();
 

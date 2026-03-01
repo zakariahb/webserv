@@ -55,14 +55,20 @@ class ConfigParser;
 class Client;
 class ServerManager;
 
+
+#include "parse/Request.hpp"
+#include "parse/Response.hpp"
+#include "parse/Enums.hpp"
+
+
+class Request;
+class Response;
+
 #include "config/Token.hpp"
 #include "config/ServerConfig.hpp"
 #include "config/Location.hpp"
 #include "config/ConfigParser.hpp"
 #include "server/Client.hpp"
 #include "server/ServerManager.hpp"
-#include "parse/Request.hpp"
-#include "parse/Response.hpp"
-#include "parse/Enums.hpp"
 
 #endif
