@@ -31,17 +31,17 @@ class Request {
     void  parseHeaders(const std::string &line);
     void  parseStrBody();
     void  parseFileBody();
+    bool isComplete() const;
+    bool hasFailed() const;
 
   public:
     Request();
     Request(const Request &other);
     Request &operator=(Request const &other);
     ~Request();
-    bool isComplete() const;
-    bool hasFailed() const;
     Method::type getMethod() const;
     std::string getPath() const;
-    void feedData(const std::vector<char> &chunk);
+    void feedData(const char* data, size_t len);
     void showData() {
         std::vector<std::string> v;
         v.push_back("REQLINE");

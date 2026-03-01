@@ -43,8 +43,8 @@ size_t Request::findCRLF(size_t start, std::vector<char> &data) {
     return std::string::npos;
 }
 
-void Request::feedData(const std::vector<char> &chunk) {
-    buffer.insert(buffer.end(), chunk.begin(), chunk.end());
+void Request::feedData(const char* data, size_t len) {
+    buffer.insert(buffer.end(), data, data + len);
     if (parsingState == State::REQLINE) {
         size_t pos = findCRLF(0, buffer);
         if (pos == std::string::npos)
