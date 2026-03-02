@@ -46,6 +46,7 @@ size_t Request::findCRLF(size_t start, std::vector<char> &data) {
 void Request::feedData(const char* data, size_t len) {
     buffer.insert(buffer.end(), data, data + len);
     if (parsingState == State::REQLINE) {
+
         size_t pos = findCRLF(0, buffer);
         if (pos == std::string::npos)
         {
@@ -74,6 +75,8 @@ void Request::feedData(const char* data, size_t len) {
 
     }
 
+    showData();
+
     if (parsingState == State::BODY) {
         std::cout << "################[" << buffer.data() << "]##################";
         // if payload , parse them as body ...
@@ -89,6 +92,8 @@ void Request::feedData(const char* data, size_t len) {
         
         parsingState = State::DONE;
     }
+
+    
 
 }
 

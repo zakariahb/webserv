@@ -49,6 +49,7 @@ class Request {
         v.push_back("BODY");
         v.push_back("DONE");
         v.push_back("FAILED");
+
         std::cout << "METHOD [" << (method == Method::GET_ ? "GET" : (method == Method::POST_ ? "POST" : (method == Method::DELETE_ ? "DELETE" : "NONE")));
         std::cout << "] URI [" << uri;
         std::cout << "] PATH [" << path;
@@ -62,7 +63,6 @@ class Request {
         for (std::map<std::string, std::string>::const_iterator it = headers.begin(); it != headers.end(); ++it) {
             std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;
         }
-
     }
     static std::pair<std::string, std::string> splitLine(const std::string &line);
     static std::string trim(const std::string &line);

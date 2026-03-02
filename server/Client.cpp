@@ -41,7 +41,9 @@ int Client::recvData()
         // if (req.isComplete() || req.hasFailed())
         //     return 0;
         _status = REQUEST_READY; 
-        std::cout << "reading data ... " << _readBuffer.data() << std::endl;
+        std::cout << "reading data ... " << std::endl;
+        if (req.isComplete() || req.hasFailed())
+            return 0;
         return bytesRead;
     }
     else if (bytesRead == 0)
