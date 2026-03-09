@@ -38,12 +38,18 @@ int Client::recvData()
     {
         // _readBuffer.insert(_readBuffer.end(), buffer, buffer + bytesRead);
         req.feedData(buffer, bytesRead);
-        // if (req.isComplete() || req.hasFailed())
-        //     return 0;
-        _status = REQUEST_READY; 
-        std::cout << "reading data ... " << std::endl;
         if (req.isComplete() || req.hasFailed())
             return 0;
+        _status = REQUEST_READY; 
+        // std::cout << "reading data ... " << std::endl;
+        if (req.isComplete() || req.hasFailed()) {
+            res.serve();
+            // std::cout << res.getContent() << std::endl;
+            addToWriteBuffer(res.getContent());
+            // buffer
+            _isResponseReady = true;
+            return 0;
+        }
         return bytesRead;
     }
     else if (bytesRead == 0)

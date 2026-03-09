@@ -1,6 +1,6 @@
 #include "Response.hpp"
 
-Response::Response(Request &req): status_code(200), contentType("text/html"), contentLength(0), content(""), req(req) {
+Response::Response(Request &req): status_code(200), contentType("text/html"), contentLength(0), content(), req(req) {
     if (this->req.isComplete())
         std::cout << std::endl;
 
@@ -37,7 +37,7 @@ void Response::serve() {
         serveDelete(filePath);
     else if (req.getMethod() == Method::GET_)
         serveGet(filePath, isDir);
-    std::cout << content.str();
+    // std::cout << content.str();
 }
 
 void Response::setContentLength(std::string &path) {
@@ -130,7 +130,7 @@ void Response::serveHeader() {
     content << "Date: " << dt << "\r\n";
     content << "Content-Type: " << contentType << "\r\n";
     content << "Content-Length: " << contentLength << "\r\n";
-    content << "Connection: close\r\n\r\n";
+    content << "Connection: close\r\n";
 
 }
 
@@ -138,4 +138,7 @@ void Response::serveError() {
         
 }
 
+std::string Response::getContent() const {
+    return content.str();
+}
 Response::~Response() {}

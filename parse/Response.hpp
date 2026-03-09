@@ -6,7 +6,7 @@
 /*   By: aessaadi <aessaadi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 15:53:20 by aessaadi          #+#    #+#             */
-/*   Updated: 2026/02/28 15:53:55 by aessaadi         ###   ########.fr       */
+/*   Updated: 2026/03/03 10:04:50 by aessaadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ class Response {
     void serveStaticFile(std::string &filePath);
     void serveFolder(std::string &filePath);
     void setContentLength(std::string &path);
+    std::string getContent() const;
     ~Response();
 };
 
