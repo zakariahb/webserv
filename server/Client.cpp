@@ -34,32 +34,18 @@ int Client::recvData()
     char buffer[4096];
     int bytesRead = recv(_clientFd, buffer, sizeof(buffer), 0);
     
-    if (bytesRead > 0)
-    {
-        // _readBuffer.insert(_readBuffer.end(), buffer, buffer + bytesRead);
+    if (bytesRead > 0) {
         req.feedData(buffer, bytesRead);
+        
         if (req.isComplete() || req.hasFailed()) {
-            _status = REQUEST_READY; 
-            res.serve();
-            std::cout << "completed/failed should start response" << std::endl;
-            // std::cout << res.getContent() << std::endl;
-            // addToWriteBuffer(res.getContent());
-            // buffer
-            _isResponseReady = true;
-            std::cout << _writeBuffer.data() << std::endl;
-            return -1;
+            res.serve();  // Builds response into _writeBuffer
+            return 0;     // Signal done reading
         }
-        std::cout << "still reading ... " << std::endl;
-        return bytesRead;
+        return bytesRead;  // Continue reading
     }
-    else if (bytesRead == 0)
-        return 0;
-    else
-    {
-        if (errno == EAGAIN || errno == EWOULDBLOCK)
-            return -2;
-        return -1;
-    }
+    
+    if (bytesRead == 0) return -1;  // Client closed
+    return (errno == EAGAIN || errno == EWOULDBLOCK) ? bytesRead : -1;
 }
 
 int Client::sendData()

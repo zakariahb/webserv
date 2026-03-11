@@ -258,19 +258,31 @@ void ServerManager::acceptConnection(int l_fd) {
 
 void ServerManager::handleRead(int fd) {
     Client *c = _activeClients[fd];
-    if (c->recvData() <= 0)
+    int result = c->recvData();
+    
+    if (result == 0) {  // Request complete, switch to writing
+        for (size_t i = 0; i < _pollSet.size(); ++i) {
+            if (_pollSet[i].fd == fd) {
+                _pollSet[i].events = POLLOUT;
+                break;
+            }
+        }
+    }
+    else if (result < 0 && errno != EAGAIN && errno != EWOULDBLOCK) {
         closeConnection(fd);
+    }
 }
 
 void ServerManager::handleWrite(int fd) {
     Client *c = _activeClients[fd];
-    if (c->sendData() < 0)
+    
+    if (c->sendData() < 0) {
         closeConnection(fd);
-
+        return;
+    }
+    
     if (c->getWriteBuffer().empty()) {
-        for (size_t i = 0; i < _pollSet.size(); ++i)
-            if (_pollSet[i].fd == fd)
-                _pollSet[i].events &= ~POLLOUT;
+        closeConnection(fd);  // HTTP/1.0: close after sending
     }
 }
 

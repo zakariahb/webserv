@@ -6,7 +6,7 @@
 /*   By: aessaadi <aessaadi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 15:53:20 by aessaadi          #+#    #+#             */
-/*   Updated: 2026/03/11 15:48:11 by aessaadi         ###   ########.fr       */
+/*   Updated: 2026/03/11 22:40:26 by aessaadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@ class Response {
     int status_code;
     std::string contentType;
     size_t contentLength;
-    std::stringstream content;
     // std::map<int, std::string> status;
     Request &req;
     std::vector<char> &writeBuffer;

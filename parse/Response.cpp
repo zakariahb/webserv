@@ -1,19 +1,16 @@
 #include "Response.hpp"
 
-Response::Response(Request &req, std::vector<char> &writeBuffer): status_code(200), contentType("text/html"), contentLength(0), content(), req(req), writeBuffer(writeBuffer)  {
+Response::Response(Request &req, std::vector<char> &writeBuffer): status_code(200), contentType("text/html"), contentLength(0), req(req), writeBuffer(writeBuffer)  {
     if (this->req.isComplete())
         std::cout << std::endl;
-
-    
-
 }
 
 void Response::serve() {
 
-    std::string str = "HTTP/1.0 200 OK\r\nContent-Length: 13\r\n\r\nHello World!\n";
-    for (size_t i = 0; i < str.size(); i++)
-        writeBuffer.push_back(str[i]);
-    return ;
+    // std::string str = "HTTP/1.0 200 OK\r\nContent-Length: 13\r\n\r\nHello World!\n";
+    // for (size_t i = 0; i < str.size(); i++)
+    //     writeBuffer.push_back(str[i]);
+    // return ;
     struct stat sb;
 
     std::string path = "www/static";
@@ -65,11 +62,19 @@ void Response::serveGet(std::string &filePath, bool isDir) {
 }
 
 void Response::serveStaticFile(std::string &filePath) {
-    std::ifstream file(filePath.c_str());
+    std::ifstream file(filePath.c_str(), std::ios::binary);
     if (file) {
-        content << file.rdbuf();
+        file.seekg(0, std::ios::end);
+        contentLength = file.tellg();   // file size
+        file.seekg(0, std::ios::beg);   // go back to start
+        contentType = "text/html";
+        serveHeader();
+        writeBuffer.insert(writeBuffer.end(), std::istreambuf_iterator<char>(file),
+                                            std::istreambuf_iterator<char>());
         file.close();
     }
+
+    // change later
 }
 void Response::serveFolder(std::string &filePath) {
     std::string list;
@@ -90,7 +95,9 @@ void Response::serveFolder(std::string &filePath) {
     contentLength = list.size();
     contentType = "text/html";
     serveHeader();
-    content << list;
+
+    // change later
+    writeBuffer.insert(writeBuffer.end(), list.begin(), list.end());
 
 }
 
@@ -129,13 +136,15 @@ void Response::serveHeader() {
     char buffer[128];
     std::strftime(buffer, sizeof(buffer), "%a, %d %b %Y %H:%M:%S GMT", tm_struct);
     std::string dt(buffer);
-
+    std::stringstream content;
     content << "HTTP/1.0 " << status_code << " " << status[status_code] << "\r\n";
     content << "Server: WebServ/42\r\n";
     content << "Date: " << dt << "\r\n";
     content << "Content-Type: " << contentType << "\r\n";
     content << "Content-Length: " << contentLength << "\r\n";
-    content << "Connection: close\r\n";
+    content << "Connection: close\r\n\r\n";
+    std::string str = content.str();
+    writeBuffer.insert(writeBuffer.end(), str.begin(), str.end());
 
 }
 
@@ -143,7 +152,5 @@ void Response::serveError() {
         
 }
 
-std::string Response::getContent() const {
-    return content.str();
-}
+
 Response::~Response() {}
