@@ -6,7 +6,7 @@
 /*   By: aessaadi <aessaadi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 15:53:20 by aessaadi          #+#    #+#             */
-/*   Updated: 2026/03/03 10:04:50 by aessaadi         ###   ########.fr       */
+/*   Updated: 2026/03/11 15:48:11 by aessaadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,9 @@ class Response {
     std::stringstream content;
     // std::map<int, std::string> status;
     Request &req;
+    std::vector<char> &writeBuffer;
   public:
-    Response(Request &req);
+    Response(Request &req, std::vector<char> &writeBuffer);
     void serve();
     void serveGet(std::string &filePath, bool isDir);
     void servePost(std::string &filePath);

@@ -1,7 +1,7 @@
 #include "../webserv.hpp"
 
 Client::Client(int fd, const std::vector<ServerConfig> &configs) 
-    : _clientFd(fd), _configs(configs), _status(REQUEST_INCOMPLETE), _isResponseReady(false), req(), res(req)
+    : _clientFd(fd), _configs(configs), _status(REQUEST_INCOMPLETE), _isResponseReady(false), req(), res(req, _writeBuffer)
 {
 }
 
@@ -38,18 +38,18 @@ int Client::recvData()
     {
         // _readBuffer.insert(_readBuffer.end(), buffer, buffer + bytesRead);
         req.feedData(buffer, bytesRead);
-        if (req.isComplete() || req.hasFailed())
-            return 0;
-        _status = REQUEST_READY; 
-        // std::cout << "reading data ... " << std::endl;
         if (req.isComplete() || req.hasFailed()) {
+            _status = REQUEST_READY; 
             res.serve();
+            std::cout << "completed/failed should start response" << std::endl;
             // std::cout << res.getContent() << std::endl;
-            addToWriteBuffer(res.getContent());
+            // addToWriteBuffer(res.getContent());
             // buffer
             _isResponseReady = true;
-            return 0;
+            std::cout << _writeBuffer.data() << std::endl;
+            return -1;
         }
+        std::cout << "still reading ... " << std::endl;
         return bytesRead;
     }
     else if (bytesRead == 0)

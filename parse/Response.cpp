@@ -1,6 +1,6 @@
 #include "Response.hpp"
 
-Response::Response(Request &req): status_code(200), contentType("text/html"), contentLength(0), content(), req(req) {
+Response::Response(Request &req, std::vector<char> &writeBuffer): status_code(200), contentType("text/html"), contentLength(0), content(), req(req), writeBuffer(writeBuffer)  {
     if (this->req.isComplete())
         std::cout << std::endl;
 
@@ -9,6 +9,11 @@ Response::Response(Request &req): status_code(200), contentType("text/html"), co
 }
 
 void Response::serve() {
+
+    std::string str = "HTTP/1.0 200 OK\r\nContent-Length: 13\r\n\r\nHello World!\n";
+    for (size_t i = 0; i < str.size(); i++)
+        writeBuffer.push_back(str[i]);
+    return ;
     struct stat sb;
 
     std::string path = "www/static";
