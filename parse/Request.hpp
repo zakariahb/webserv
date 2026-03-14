@@ -1,5 +1,5 @@
-
-#pragma once
+#ifndef REQUEST_HPP
+#define REQUEST_HPP
 
 #include <fstream>
 #include <iostream>
@@ -11,10 +11,11 @@
 #include <string>
 #include <unistd.h>
 #include "Enums.hpp"
-
+#include "../webserv.hpp"
 
 class Request {
   private:
+    std::vector<ServerConfig> configs;
     State::step parsingState;
     Method::type method;
     std::string uri;
@@ -33,7 +34,7 @@ class Request {
     void  parseFileBody();
 
   public:
-    Request();
+    Request(const std::vector<ServerConfig> &configs);
     Request(const Request &other);
     Request &operator=(Request const &other);
     ~Request();
@@ -67,3 +68,5 @@ class Request {
     static std::pair<std::string, std::string> splitLine(const std::string &line);
     static std::string trim(const std::string &line);
 };
+
+#endif
