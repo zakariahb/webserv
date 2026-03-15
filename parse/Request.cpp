@@ -21,10 +21,9 @@ std::pair<std::string, std::string> Request::splitLine(const std::string &line) 
     return std::make_pair("","");
 }
 
-Request::Request(const std::vector<ServerConfig> &configs)
-    : configs(configs), parsingState(State::REQLINE), method(Method::NONE_), uri(""), httpVersion(""), path(""), 
+Request::Request(const std::vector<ServerConfig> &config)
+    : config(config), parsingState(State::REQLINE), method(Method::NONE_), uri(""), httpVersion(""), path(""), 
     query(""), body(""), buffer(), contentLength(0), errorCode(0) {
-
 }
 
 bool Request::isComplete() const {
@@ -197,4 +196,9 @@ Method::type Request::getMethod() const {
 
 std::string Request::getPath() const {
     return this->path;
+}
+
+const ServerConfig &Client::getConfig() const
+{
+    return getConfig();
 }

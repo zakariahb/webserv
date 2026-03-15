@@ -1,6 +1,7 @@
 #include "Response.hpp"
 
-Response::Response(Request &req, std::vector<char> &writeBuffer): status_code(200), contentType("text/html"), contentLength(0), req(req), writeBuffer(writeBuffer)  {
+Response::Response(Request &req, std::vector<char> &writeBuffer, 
+    const std::vector<ServerConfig> &config): config(config), status_code(200), contentType("text/html"), contentLength(0), req(req), writeBuffer(writeBuffer)  {
     if (this->req.isComplete())
         std::cout << std::endl;
 }
@@ -11,6 +12,7 @@ void Response::serve() {
     // for (size_t i = 0; i < str.size(); i++)
     //     writeBuffer.push_back(str[i]);
     // return ;
+
     struct stat sb;
 
     std::string path = "www/static";

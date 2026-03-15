@@ -15,7 +15,7 @@
 
 class Request {
   private:
-    std::vector<ServerConfig> configs;
+    std::vector<ServerConfig> config;
     State::step parsingState;
     Method::type method;
     std::string uri;
@@ -34,7 +34,7 @@ class Request {
     void  parseFileBody();
 
   public:
-    Request(const std::vector<ServerConfig> &configs);
+    Request(const std::vector<ServerConfig> &config);
     Request(const Request &other);
     Request &operator=(Request const &other);
     ~Request();
@@ -65,6 +65,7 @@ class Request {
             std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;
         }
     }
+    const ServerConfig &getConfig() const;
     static std::pair<std::string, std::string> splitLine(const std::string &line);
     static std::string trim(const std::string &line);
 };
