@@ -258,7 +258,6 @@ void ServerManager::acceptConnection(int l_fd) {
 
 void ServerManager::handleRead(int fd) {
     Client *c = _activeClients[fd];
-    std::cout << YELLOW << "config loaded is " << std::endl;
     int result = c->recvData();
     
     if (result == 0) {  // Request complete, switch to writing

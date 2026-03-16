@@ -74,19 +74,20 @@ struct State {
 #define MAGENTA "\033[35m"
 #define BOLD    "\033[1m"
 
-class ServerConfig;
+class ServerManager;
+
 class Location;
 class ConfigParser;
 
 class Client;
-class ServerManager;
 
-class Response;
+class ServerConfig;
 class Request;
+class Response;
+
 
 #include "parse/Request.hpp"
 #include "parse/Response.hpp"
-
 
 #include "config/Token.hpp"
 #include "config/ServerConfig.hpp"
@@ -94,5 +95,6 @@ class Request;
 #include "config/ConfigParser.hpp"
 #include "server/Client.hpp"
 #include "server/ServerManager.hpp"
+
 
 #endif

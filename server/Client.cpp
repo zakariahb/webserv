@@ -38,6 +38,7 @@ int Client::recvData()
         req.feedData(buffer, bytesRead);
         
         if (req.isComplete() || req.hasFailed()) {
+            req.showData();
             res.serve();  // Builds response into _writeBuffer
             return 0;     // Signal done reading
         }
