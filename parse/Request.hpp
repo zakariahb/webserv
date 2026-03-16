@@ -1,16 +1,6 @@
 #ifndef REQUEST_HPP
 #define REQUEST_HPP
 
-#include <fstream>
-#include <iostream>
-#include <sstream>
-#include <map>
-#include <vector>
-#include <ctime>
-#include <cstdlib>
-#include <string>
-#include <unistd.h>
-#include "Enums.hpp"
 #include "../webserv.hpp"
 
 class Request {

@@ -1,4 +1,4 @@
-#include "Response.hpp"
+#include "../webserv.hpp"
 
 Response::Response(Request &req, std::vector<char> &writeBuffer, 
     const std::vector<ServerConfig> &config): config(config), status_code(200), contentType("text/html"), contentLength(0), req(req), writeBuffer(writeBuffer)  {
@@ -156,3 +156,7 @@ void Response::serveError() {
 
 
 Response::~Response() {}
+
+const ServerConfig &Response::getConfig() const {
+    return config[0];
+}

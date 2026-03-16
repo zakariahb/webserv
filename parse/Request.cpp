@@ -1,4 +1,4 @@
-#include "Request.hpp"
+#include "../webserv.hpp"
 
 std::string Request::trim(const std::string &line)
 {
@@ -198,7 +198,6 @@ std::string Request::getPath() const {
     return this->path;
 }
 
-const ServerConfig &Client::getConfig() const
-{
-    return getConfig();
+const ServerConfig &Request::getConfig() const {
+    return config[0];
 }

@@ -16,6 +16,29 @@ enum RequestStatus
     REQUEST_DONE
 };
 
+// Methods in Request class
+struct Method {
+    enum type {
+        NONE_,
+        GET_,
+        POST_,
+        DELETE_
+    };
+};
+
+// State in Request class
+struct State {
+    enum step {
+        REQLINE,
+        HEADERS,
+        BODY,
+        DONE,
+        FAILED
+    };
+};
+
+
+
 #include <iostream>
 #include <string>
 #include <vector>
@@ -39,6 +62,8 @@ enum RequestStatus
 #include <sys/stat.h>
 #include <signal.h>
 #include <netdb.h>
+#include <dirent.h>
+
 
 #define RESET   "\033[0m"
 #define RED     "\033[31m"
@@ -52,17 +77,16 @@ enum RequestStatus
 class ServerConfig;
 class Location;
 class ConfigParser;
+
 class Client;
 class ServerManager;
 
+class Response;
+class Request;
 
 #include "parse/Request.hpp"
 #include "parse/Response.hpp"
-#include "parse/Enums.hpp"
 
-
-class Request;
-class Response;
 
 #include "config/Token.hpp"
 #include "config/ServerConfig.hpp"

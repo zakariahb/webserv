@@ -14,12 +14,8 @@
 #ifndef RESPONSE_HPP
 #define RESPONSE_HPP
 
-#include "Request.hpp"
-#include <sys/stat.h>
-#include <dirent.h>
 #include "../webserv.hpp"
 
-class Request;
 class Response {
   private:
     std::vector<ServerConfig> config;
