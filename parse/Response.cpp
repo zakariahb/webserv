@@ -8,6 +8,13 @@ Response::Response(Request &req, std::vector<char> &writeBuffer,
 
 void Response::serve() {
 
+    std::cout << "status code " << status_code << std::endl;
+    if (req.getErrorCode() != 0) {
+        status_code = req.getErrorCode();
+        serveHeader();
+        serveError();
+        return ;
+    }
     // std::string str = "HTTP/1.0 200 OK\r\nContent-Length: 13\r\n\r\nHello World!\n";
     // for (size_t i = 0; i < str.size(); i++)
     //     writeBuffer.push_back(str[i]);
@@ -19,19 +26,22 @@ void Response::serve() {
     std::string filePath = path + req.getPath();
 
     // CHECK_CONFIG check if path is without file / then add index if exist, if not show folder
-    bool hasIndexConfig = false;
     bool isDir = false;
     if (stat(filePath.c_str(), &sb) == -1)
             status_code = errno == EACCES ? 403 : 404;
     else if (S_ISDIR(sb.st_mode)) {
-        if (!hasIndexConfig) {
-            isDir = true;
+        if (getConfig().getAutoindex()) {
+            for (size_t i = 0; i < getConfig().getIndex().size(); i++)
+            {
+                std::cout << "trying " << (filePath + getConfig().getIndex()[i]) << std::endl;
+                if (stat((filePath + "/" + getConfig().getIndex()[i]).c_str(), &sb) == 0 && S_ISREG(sb.st_mode)) {
+                    filePath += "/" + getConfig().getIndex()[i];
+                    break ;
+                }
+            }
         }
         else
-        {
-            // CHECK_CONFIG check all auto indexes
-            filePath += "/index.html";
-        }
+            isDir = true;
     }
     // calculate Length here whether the length of the file/response
     setContentLength(filePath);
@@ -126,10 +136,12 @@ void Response::serveHeader() {
     status.insert(std::pair<int, std::string>(401, "Unauthorized"));
     status.insert(std::pair<int, std::string>(403, "Forbidden"));
     status.insert(std::pair<int, std::string>(404, "Not Found"));
+    status.insert(std::pair<int, std::string>(405, "Method Not Allowed"));
+    status.insert(std::pair<int, std::string>(411, "Length Required"));
 
     status.insert(std::pair<int, std::string>(500, "Internal Server Error"));
     status.insert(std::pair<int, std::string>(501, "Not Implemented"));
-    status.insert(std::pair<int, std::string>(502, "Bad Gateway"));
+    status.insert(std::pair<int, std::string>(502, "Bad Gateway")); // 
     status.insert(std::pair<int, std::string>(503, "Service Unavailable"));
 
     std::time_t t = std::time(NULL);

@@ -24,6 +24,12 @@ std::pair<std::string, std::string> Request::splitLine(const std::string &line) 
 Request::Request(const std::vector<ServerConfig> &config)
     : config(config), parsingState(State::REQLINE), method(Method::NONE_), uri(""), httpVersion(""), path(""), 
     query(""), body(""), buffer(), contentLength(0), errorCode(0) {
+        for (size_t i = 0; i < config.size(); ++i) {
+            std::cout << "================= SERVER CONFIG " << i << " =================" << std::endl;
+            std::cout << YELLOW << "Configs " << config.size() << RESET << std::endl;
+            std::cout << YELLOW << "Locations "  << config[0].getLocations().size() << RESET << std::endl;
+
+        }
 }
 
 bool Request::isComplete() const {
@@ -76,6 +82,12 @@ void Request::feedData(const char* data, size_t len) {
         
         if (parsingState == State::FAILED) return;
         parsingState = (method == Method::POST_) ? State::BODY : State::DONE;
+        if (parsingState == State::BODY || parsingState == State::DONE) {
+            if (method == Method::POST_ && contentLength == 0) {
+                parsingState = State::FAILED;
+                errorCode = 411;
+            }
+        }
     }
 
     // Step 3: Parse body
@@ -93,6 +105,66 @@ void Request::feedData(const char* data, size_t len) {
         parsingState = State::DONE;
     }
 
+}
+
+const Location* Request::findMatchingLocation() const {
+    const std::vector<Location>& locations = config[0].getLocations();
+    const Location* bestMatch = NULL;
+    size_t longestMatch = 0;
+    
+    for (size_t i = 0; i < locations.size(); ++i) {
+        std::string locPath = locations[i].getPath();
+        
+        // find() returns 0 if string starts with locPath
+        if (path.find(locPath) == 0) {
+            if (locPath.size() > longestMatch) {
+                bestMatch = &locations[i];
+                longestMatch = locPath.size();
+            }
+        }
+    }
+    
+    return bestMatch;
+}
+
+bool Request::isMethodAllowed(const Location* loc) const {
+    if (loc == NULL) return false;
+    std::string methods[4];
+    methods[0] = "NONE";
+    methods[1] = "GET";
+    methods[2] = "POST";
+    methods[3] = "DELETE";
+    const std::vector<std::string>& allowedMethods = loc->getAllowedMethods();
+    for (size_t i = 0; i < allowedMethods.size(); ++i) {
+        if (methods[method] == allowedMethods[i]) {
+            return true;
+        }
+    }
+    return false;
+}
+
+void Request::validateRequest() {
+    // CHECK_CONFIG if the path is valid and allowed in the current server/location
+    Location* loc = const_cast<Location*>(findMatchingLocation());
+    if (loc == NULL) {
+        errorCode = 404;
+        parsingState = State::FAILED;
+        return ;
+    }
+    // CHECK_CONFIG if the method is allowed in the current server/location
+    if (!isMethodAllowed(loc)) {
+        errorCode = 405;
+        parsingState = State::FAILED;
+        return ;
+    }
+    
+    // CHECK_CONFIG if the body size is within limits
+    // if (method == Method::POST_ && contentLength > loc->getMaxBodySize()) {
+    //     errorCode = 413;
+    //     parsingState = State::FAILED;
+    //     return ;
+    // }
+    // set error code if any of the above checks fail
 }
 
 void Request::parseStrBody() {}
@@ -222,7 +294,7 @@ void Request::showData() {
     for (std::map<std::string, std::string>::const_iterator it = headers.begin(); it != headers.end(); ++it) {
         std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;
     }
-    getConfig().print();
-    // std::cout << YELLOW << "Root: " << getConfig().getRoot();
-    // std::cout << " allowed methods: " << getConfig(). << RESET << std::endl;
+    // getConfig().print();
+    std::cout << YELLOW << "Root: " << getConfig().getRoot();
+    std::cout << " allowed methods: " << getConfig().getAutoindex() << RESET << std::endl;
 }
