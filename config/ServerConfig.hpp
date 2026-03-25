@@ -30,6 +30,7 @@ public:
     size_t getClientMaxBodySize() const;
     std::map<int,std::string> getErrorPages() const;
     std::vector<Location> getLocations() const;
+    const std::vector<Location>& getLocs() const;
     void addListen(const std::string &ip, int port);
     void setRoot(const std::string &r);
     void setIndex(const std::string &i);

@@ -5,7 +5,7 @@
 
 class Request {
   private:
-    std::vector<ServerConfig> config;
+    ServerConfig* config;
     State::step parsingState;
     Method::type method;
     std::string uri;
@@ -24,7 +24,7 @@ class Request {
     void  parseFileBody();
 
   public:
-    Request(const std::vector<ServerConfig> &config);
+    Request(ServerConfig &config);
     Request(const Request &other);
     Request &operator=(Request const &other);
     ~Request();

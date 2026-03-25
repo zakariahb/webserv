@@ -21,15 +21,10 @@ std::pair<std::string, std::string> Request::splitLine(const std::string &line) 
     return std::make_pair("","");
 }
 
-Request::Request(const std::vector<ServerConfig> &config)
-    : config(config), parsingState(State::REQLINE), method(Method::NONE_), uri(""), httpVersion(""), path(""), 
+Request::Request(ServerConfig &config)
+    : config(&config), parsingState(State::REQLINE), method(Method::NONE_), uri(""), httpVersion(""), path(""), 
     query(""), body(""), buffer(), contentLength(0), errorCode(0) {
-        for (size_t i = 0; i < config.size(); ++i) {
-            std::cout << "================= SERVER CONFIG " << i << " =================" << std::endl;
-            std::cout << YELLOW << "Configs " << config.size() << RESET << std::endl;
-            std::cout << YELLOW << "Locations "  << config[0].getLocations().size() << RESET << std::endl;
 
-        }
 }
 
 bool Request::isComplete() const {
@@ -108,7 +103,7 @@ void Request::feedData(const char* data, size_t len) {
 }
 
 const Location* Request::findMatchingLocation() const {
-    const std::vector<Location>& locations = config[0].getLocations();
+    const std::vector<Location>& locations = config->getLocs();
     const Location* bestMatch = NULL;
     size_t longestMatch = 0;
     
@@ -242,15 +237,16 @@ void Request::parseRequestLine(std::string &line) {
         this->parsingState = State::FAILED;
         return ;
     }
-    if (httpVersion == "HTTP/1.0") {
+    if (httpVersion == "HTTP/1.0" || httpVersion == "HTTP/1.1" ) {
         this->parsingState = State::HEADERS;
         return ;
     }
+    std::cout << GREEN << "[" << httpVersion << "]" << RESET << std::endl;
     errorCode = (httpVersion.size() >= 5) ? 505 : 400;
     this->parsingState = State::FAILED;
 }
 
-Request::Request(const Request &other) {
+Request::Request(const Request &other): config(other.config) {
     (void)other;
 }
 
@@ -270,7 +266,7 @@ std::string Request::getPath() const {
 }
 
 const ServerConfig &Request::getConfig() const {
-    return config[0];
+    return *config;
 }
 
 void Request::showData() {

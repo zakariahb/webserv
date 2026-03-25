@@ -15,7 +15,7 @@ int ServerConfig::getTimeout() const { return timeout; }
 size_t ServerConfig::getClientMaxBodySize() const { return client_max_body_size; }
 std::map<int,std::string> ServerConfig::getErrorPages() const { return error_pages; }
 std::vector<Location> ServerConfig::getLocations() const { return locations; }
-
+const std::vector<Location>& ServerConfig::getLocs() const { return locations; }
 void ServerConfig::addListen(const std::string &ip,int port)
 {
     std::pair<std::string,int> p(ip, port);
