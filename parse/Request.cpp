@@ -146,6 +146,7 @@ void Request::validateRequest() {
         parsingState = State::FAILED;
         return ;
     }
+    std::cout << loc->getRoot() << std::endl;
     // CHECK_CONFIG if the method is allowed in the current server/location
     if (!isMethodAllowed(loc)) {
         errorCode = 405;
