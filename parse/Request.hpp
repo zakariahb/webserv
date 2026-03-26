@@ -17,6 +17,7 @@ class Request {
     std::vector<char> buffer;
     size_t contentLength;
     int errorCode;
+    Location* location; // this is my first attempt of location but I think I should switch to ClientContext ?
     size_t findCRLF(size_t start, std::vector<char> &data);
     void  parseRequestLine(std::string &line);
     void  parseHeaders(const std::string &line);

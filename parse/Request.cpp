@@ -23,7 +23,7 @@ std::pair<std::string, std::string> Request::splitLine(const std::string &line) 
 
 Request::Request(ServerConfig &config)
     : config(&config), parsingState(State::REQLINE), method(Method::NONE_), uri(""), httpVersion(""), path(""), 
-    query(""), body(""), buffer(), contentLength(0), errorCode(0) {
+    query(""), body(""), buffer(), contentLength(0), errorCode(0), location(NULL) {
 
 }
 
@@ -140,15 +140,15 @@ bool Request::isMethodAllowed(const Location* loc) const {
 
 void Request::validateRequest() {
     // CHECK_CONFIG if the path is valid and allowed in the current server/location
-    Location* loc = const_cast<Location*>(findMatchingLocation());
-    if (loc == NULL) {
+   location = const_cast<Location*>(findMatchingLocation());
+    if (location == NULL) {
         errorCode = 404;
         parsingState = State::FAILED;
         return ;
     }
-    std::cout << loc->getRoot() << std::endl;
+    std::cout << "PATH: " << location->getRoot() << std::endl;
     // CHECK_CONFIG if the method is allowed in the current server/location
-    if (!isMethodAllowed(loc)) {
+    if (!isMethodAllowed(location)) {
         errorCode = 405;
         parsingState = State::FAILED;
         return ;
