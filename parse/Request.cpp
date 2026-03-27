@@ -31,6 +31,10 @@ bool Request::isComplete() const {
     return parsingState == State::DONE;
 }
 
+bool Request::headersCompleted() const {
+    return parsingState == State::HEADERS_COMPLETE;
+}
+
 bool Request::hasFailed() const {
     return parsingState == State::FAILED;
 }
@@ -76,8 +80,8 @@ void Request::feedData(const char* data, size_t len) {
         buffer.erase(buffer.begin(), buffer.begin() + end + 4);
         
         if (parsingState == State::FAILED) return;
-        parsingState = (method == Method::POST_) ? State::BODY : State::DONE;
-        if (parsingState == State::BODY || parsingState == State::DONE) {
+        parsingState = (method == Method::POST_) ? State::HEADERS_COMPLETE : State::DONE;
+        if (parsingState == State::HEADERS_COMPLETE || parsingState == State::DONE) {
             if (method == Method::POST_ && contentLength == 0) {
                 parsingState = State::FAILED;
                 errorCode = 411;
@@ -101,6 +105,16 @@ void Request::feedData(const char* data, size_t len) {
     }
 
 }
+
+
+void Request::continueToBody() {
+    if (method == Method::POST_) {
+        parsingState = State::BODY;
+    } else {
+        parsingState = State::DONE;
+    }
+}
+
 
 const Location* Request::findMatchingLocation() const {
     const std::vector<Location>& locations = config->getLocs();
@@ -138,30 +152,30 @@ bool Request::isMethodAllowed(const Location* loc) const {
     return false;
 }
 
-void Request::validateRequest() {
-    // CHECK_CONFIG if the path is valid and allowed in the current server/location
-   location = const_cast<Location*>(findMatchingLocation());
-    if (location == NULL) {
-        errorCode = 404;
-        parsingState = State::FAILED;
-        return ;
-    }
-    std::cout << "PATH: " << location->getRoot() << std::endl;
-    // CHECK_CONFIG if the method is allowed in the current server/location
-    if (!isMethodAllowed(location)) {
-        errorCode = 405;
-        parsingState = State::FAILED;
-        return ;
-    }
+// void Request::validateRequest() {
+//     // CHECK_CONFIG if the path is valid and allowed in the current server/location
+//    location = const_cast<Location*>(findMatchingLocation());
+//     if (location == NULL) {
+//         errorCode = 404;
+//         parsingState = State::FAILED;
+//         return ;
+//     }
+//     std::cout << "PATH: " << location->getRoot() << std::endl;
+//     // CHECK_CONFIG if the method is allowed in the current server/location
+//     if (!isMethodAllowed(location)) {
+//         errorCode = 405;
+//         parsingState = State::FAILED;
+//         return ;
+//     }
     
-    // CHECK_CONFIG if the body size is within limits
-    // if (method == Method::POST_ && contentLength > loc->getMaxBodySize()) {
-    //     errorCode = 413;
-    //     parsingState = State::FAILED;
-    //     return ;
-    // }
-    // set error code if any of the above checks fail
-}
+//     // CHECK_CONFIG if the body size is within limits
+//     // if (method == Method::POST_ && contentLength > loc->getMaxBodySize()) {
+//     //     errorCode = 413;
+//     //     parsingState = State::FAILED;
+//     //     return ;
+//     // }
+//     // set error code if any of the above checks fail
+// }
 
 void Request::parseStrBody() {}
 void Request::parseFileBody() {}

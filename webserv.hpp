@@ -31,6 +31,7 @@ struct State {
     enum step {
         REQLINE,
         HEADERS,
+        HEADERS_COMPLETE,
         BODY,
         DONE,
         FAILED
@@ -80,12 +81,14 @@ class Location;
 class ConfigParser;
 
 class Client;
-
 class ServerConfig;
+
+class ClientContext;
 class Request;
 class Response;
 
 
+#include "parse/ClientContext.hpp"
 #include "parse/Request.hpp"
 #include "parse/Response.hpp"
 

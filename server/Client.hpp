@@ -13,6 +13,7 @@ private:
     RequestStatus _status;
     bool _isResponseReady;
     Request req;
+    ClientContext ctx;
     Response res;
 
 public:

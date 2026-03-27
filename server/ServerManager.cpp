@@ -258,6 +258,7 @@ void ServerManager::acceptConnection(int l_fd) {
 
 void ServerManager::handleRead(int fd) {
     Client *c = _activeClients[fd];
+    std::cout << BLUE << "FD RD: " << fd << RESET << std::endl;
     int result = c->recvData();
     
     if (result == 0) {  // Request complete, switch to writing
@@ -275,6 +276,7 @@ void ServerManager::handleRead(int fd) {
 
 void ServerManager::handleWrite(int fd) {
     Client *c = _activeClients[fd];
+    std::cout << GREEN << "FD WR: " << fd << RESET << std::endl;
     
     if (c->sendData() < 0) {
         closeConnection(fd);

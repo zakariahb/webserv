@@ -1,7 +1,7 @@
 #include "../webserv.hpp"
 
 Client::Client(int fd, const std::vector<ServerConfig> &configs) 
-    : _clientFd(fd), _configs(configs), _status(REQUEST_INCOMPLETE), _isResponseReady(false), req(_configs[0]), res(req, _writeBuffer, _configs)
+    : _clientFd(fd), _configs(configs), _status(REQUEST_INCOMPLETE), _isResponseReady(false), req(_configs[0]), ctx(), res(req, ctx, _writeBuffer)
 {
 }
 
@@ -37,8 +37,18 @@ int Client::recvData()
     if (bytesRead > 0) {
         req.feedData(buffer, bytesRead);
         
+        if (req.headersCompleted()) {
+
+            ctx.resolve(req, _configs);
+
+             // if resolving Error set the appropriate Error
+        
+            req.continueToBody();
+        }
+
+        
+        
         if (req.isComplete() || req.hasFailed()) {
-            req.validateRequest();  // CHECK_CONFIG and set error code if needed
             res.serve();  // Builds response into _writeBuffer
             return 0;     // Signal done reading
         }

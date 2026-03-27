@@ -1,7 +1,7 @@
 #include "../webserv.hpp"
 
-Response::Response(Request &req, std::vector<char> &writeBuffer, 
-    const std::vector<ServerConfig> &config): config(config), status_code(200), contentType("text/html"), contentLength(0), req(req), writeBuffer(writeBuffer)  {
+Response::Response(Request &req, ClientContext &ctx, std::vector<char> &wbuff)
+    : status_code(200), contentType("text/html"), contentLength(0), req(req), ctx(ctx), wbuff(wbuff) {
     if (this->req.isComplete())
         std::cout << std::endl;
 }
@@ -17,7 +17,7 @@ void Response::serve() {
     }
     // std::string str = "HTTP/1.0 200 OK\r\nContent-Length: 13\r\n\r\nHello World!\n";
     // for (size_t i = 0; i < str.size(); i++)
-    //     writeBuffer.push_back(str[i]);
+    //     wbuff.push_back(str[i]);
     // return ;
 
     struct stat sb;
@@ -30,17 +30,17 @@ void Response::serve() {
     if (stat(filePath.c_str(), &sb) == -1)
             status_code = errno == EACCES ? 403 : 404;
     else if (S_ISDIR(sb.st_mode)) {
-        if (getConfig().getAutoindex()) {
-            for (size_t i = 0; i < getConfig().getIndex().size(); i++)
-            {
-                std::cout << "trying " << (filePath + getConfig().getIndex()[i]) << std::endl;
-                if (stat((filePath + "/" + getConfig().getIndex()[i]).c_str(), &sb) == 0 && S_ISREG(sb.st_mode)) {
-                    filePath += "/" + getConfig().getIndex()[i];
-                    break ;
-                }
-            }
-        }
-        else
+        // if (getConfig().getAutoindex()) {
+        //     for (size_t i = 0; i < getConfig().getIndex().size(); i++)
+        //     {
+        //         std::cout << "trying " << (filePath + getConfig().getIndex()[i]) << std::endl;
+        //         if (stat((filePath + "/" + getConfig().getIndex()[i]).c_str(), &sb) == 0 && S_ISREG(sb.st_mode)) {
+        //             filePath += "/" + getConfig().getIndex()[i];
+        //             break ;
+        //         }
+        //     }
+        // }
+        // else
             isDir = true;
     }
     // calculate Length here whether the length of the file/response
@@ -81,7 +81,7 @@ void Response::serveStaticFile(std::string &filePath) {
         file.seekg(0, std::ios::beg);   // go back to start
         contentType = "text/html";
         serveHeader();
-        writeBuffer.insert(writeBuffer.end(), std::istreambuf_iterator<char>(file),
+        wbuff.insert(wbuff.end(), std::istreambuf_iterator<char>(file),
                                             std::istreambuf_iterator<char>());
         file.close();
     }
@@ -109,7 +109,7 @@ void Response::serveFolder(std::string &filePath) {
     serveHeader();
 
     // change later
-    writeBuffer.insert(writeBuffer.end(), list.begin(), list.end());
+    wbuff.insert(wbuff.end(), list.begin(), list.end());
 
 }
 
@@ -158,7 +158,7 @@ void Response::serveHeader() {
     content << "Content-Length: " << contentLength << "\r\n";
     content << "Connection: close\r\n\r\n";
     std::string str = content.str();
-    writeBuffer.insert(writeBuffer.end(), str.begin(), str.end());
+    wbuff.insert(wbuff.end(), str.begin(), str.end());
 
 }
 
@@ -169,6 +169,3 @@ void Response::serveError() {
 
 Response::~Response() {}
 
-const ServerConfig &Response::getConfig() const {
-    return config[0];
-}
