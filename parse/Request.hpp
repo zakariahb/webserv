@@ -26,13 +26,12 @@ class Request {
 
   public:
     Request(ServerConfig &config);
-    Request(const Request &other);
-    Request &operator=(Request const &other);
     ~Request();
     bool isComplete() const;
     bool hasFailed() const;
     bool headersCompleted() const;
     int getErrorCode() const { return errorCode; }
+    void setError(int code);
     Method::type getMethod() const;
     std::string getPath() const;
     void feedData(const char* data, size_t len);

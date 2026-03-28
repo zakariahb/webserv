@@ -8,9 +8,10 @@ Response::Response(Request &req, ClientContext &ctx, std::vector<char> &wbuff)
 
 void Response::serve() {
 
-    std::cout << "status code " << status_code << std::endl;
+    // std::cout << "status code " << status_code << std::endl;
     if (req.getErrorCode() != 0) {
         status_code = req.getErrorCode();
+        std::cout << MAGENTA << "serving Response " << RESET << std::endl;
         serveHeader();
         serveError();
         return ;
@@ -143,6 +144,7 @@ void Response::serveHeader() {
     status.insert(std::pair<int, std::string>(501, "Not Implemented"));
     status.insert(std::pair<int, std::string>(502, "Bad Gateway")); // 
     status.insert(std::pair<int, std::string>(503, "Service Unavailable"));
+    status.insert(std::pair<int, std::string>(505, "HTTP Version Not Supported"));
 
     std::time_t t = std::time(NULL);
     std::tm* tm_struct = std::gmtime(&t);
@@ -163,7 +165,12 @@ void Response::serveHeader() {
 }
 
 void Response::serveError() {
-        
+    // std::cout << GREEN << ctx.getConfig()->getErrorPages()[status_code] << RESET << std::endl;
+    std::string resp = ctx.getConfig()->getErrorPages()[status_code];
+    resp += "\r\n";
+    wbuff.insert(wbuff.end(), 
+    resp.begin(),
+    resp.end());
 }
 
 

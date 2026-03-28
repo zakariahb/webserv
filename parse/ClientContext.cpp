@@ -1,6 +1,6 @@
 #include "../webserv.hpp"
 
-ClientContext::ClientContext(): config(NULL), location(NULL), resolvedPath(""), completed(false) {}
+ClientContext::ClientContext(): config(NULL), location(NULL), resolvedPath(""), isMethodAllowed(false), completed(false) {}
 
 ClientContext::ClientContext(const ClientContext &o) {
     (void)o;
@@ -18,29 +18,59 @@ void ClientContext::resolve(const Request &req, const std::vector<ServerConfig>&
     config = &configs[0];
     
     // Step 2: Find matching location
-    const std::vector<Location>& locations = config->getLocations();
-    const Location* best = NULL;
-    size_t longestMatch = 0;
-    
+    const std::vector<Location>& locations = config->getLocs();
     std::string path = req.getPath();
+    const Location* best = NULL;
+    size_t longest = 0;
     for (size_t i = 0; i < locations.size(); ++i) {
         std::string locPath = locations[i].getPath();
-        if (path.find(locPath) == 0 && locPath.size() > longestMatch) {
+        
+        if (path.find(locPath) == 0 && locPath.size() > longest) {
             best = &locations[i];
-            longestMatch = locPath.size();
+            longest = locPath.size();
         }
     }
-    
     location = best;
-    
+    if (!location)
+        return ;
     // Step 3: Resolve file path
     if (location) {
+        location->print();
         resolvedPath = location->getRoot() + path;
+
+        std::string methods[4];
+        methods[0] = "NONE";
+        methods[1] = "GET";
+        methods[2] = "POST";
+        methods[3] = "DELETE";
+        const std::vector<std::string>& allowedMethods = location->getAllowedMethods();
+        for (size_t i = 0; i < allowedMethods.size(); i++) {
+            if (methods[req.getMethod()] == allowedMethods[i]) {
+                isMethodAllowed = true;
+                break ;
+            }
+        }
+        if (!isMethodAllowed)
+            return ;
+        // config->getClientMaxBodySize();
+
     }
-    
+
+    if (req.getMethod() == Method::POST_) {
+        if (req.headers.find("Content-Length") != headers.end()) {
+            contentLength = static_cast<size_t>(std::strtoull(headers["Content-Length"].c_str(), NULL, 10));
+            if (contentLength == 0 && headers["Content-Length"] != "0")
+                setError(400);
+            
+        } else
+            setError(411);
+    }
+
     completed = true;
 }
 
 const ServerConfig* ClientContext::getConfig() const { return config; }
 const Location* ClientContext::getLocation() const { return location; }
 const std::string& ClientContext::getResolvedPath() const { return resolvedPath; }
+
+bool ClientContext::getIsMethodAllowed() const { return isMethodAllowed; }

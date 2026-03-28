@@ -33,13 +33,22 @@ int Client::recvData()
 {
     char buffer[4096];
     int bytesRead = recv(_clientFd, buffer, sizeof(buffer), 0);
-    
+    std::cout << "readbytes are " << bytesRead << std::endl;
     if (bytesRead > 0) {
         req.feedData(buffer, bytesRead);
         
         if (req.headersCompleted()) {
 
             ctx.resolve(req, _configs);
+            if (!ctx.getLocation()) {
+                req.setError(404);
+                std::cout << "not found error " << std::endl;
+            }
+            else if (!ctx.getIsMethodAllowed()) {
+                req.setError(405);
+                std::cout << "method not allowed error " << std::endl;
+            }
+            req.continueToBody();
             // check for 404, 405, 413, 411 and set the appropriate error code in req
             // 404 if no matching location
             // 405 if method not allowed in the matched location
@@ -49,15 +58,19 @@ int Client::recvData()
 
             // if resolving Error set the appropriate Error
         
-            req.continueToBody();
+            std::cout << "looping over headercomplete" << std::endl;
         }
-
-        
+        // if (res.validateResponse()) {
+        //     req.continueToBody();
+        // }
         
         if (req.isComplete() || req.hasFailed()) {
+            std::cout << "looping over isComplete || hasFailed" << std::endl;
             res.serve();  // Builds response into _writeBuffer
             return 0;     // Signal done reading
         }
+        std::cout << "looping over main loop" << std::endl;
+
         return bytesRead;  // Continue reading
     }
     

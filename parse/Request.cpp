@@ -70,7 +70,6 @@ void Request::feedData(const char* data, size_t len) {
     if (parsingState == State::HEADERS) {
         std::string str(buffer.begin(), buffer.end());
         size_t end = str.find("\r\n\r\n");
-        
         if (end == std::string::npos) {
             if (buffer.size() > 8192) parsingState = State::FAILED;
             return;
@@ -78,15 +77,11 @@ void Request::feedData(const char* data, size_t len) {
         
         parseHeaders(str.substr(0, end));
         buffer.erase(buffer.begin(), buffer.begin() + end + 4);
-        
-        if (parsingState == State::FAILED) return;
-        parsingState = (method == Method::POST_) ? State::HEADERS_COMPLETE : State::DONE;
-        if (parsingState == State::HEADERS_COMPLETE || parsingState == State::DONE) {
-            if (method == Method::POST_ && contentLength == 0) {
-                parsingState = State::FAILED;
-                errorCode = 411;
-            }
-        }
+
+        if (parsingState == State::FAILED)
+            return;
+        parsingState = State::HEADERS_COMPLETE;
+        return ;
     }
 
     // Step 3: Parse body
@@ -108,11 +103,7 @@ void Request::feedData(const char* data, size_t len) {
 
 
 void Request::continueToBody() {
-    if (method == Method::POST_) {
-        parsingState = State::BODY;
-    } else {
-        parsingState = State::DONE;
-    }
+    parsingState = method == Method::POST_ ? State::BODY : State::DONE;
 }
 
 
@@ -150,6 +141,11 @@ bool Request::isMethodAllowed(const Location* loc) const {
         }
     }
     return false;
+}
+
+void Request::setError(int code) {
+    errorCode = code;
+    parsingState = State::FAILED;
 }
 
 // void Request::validateRequest() {
@@ -205,20 +201,6 @@ void Request::parseHeaders(const std::string &str) {
             break ;
         pos = lineEnd + 2;
     }
-    // CHECK_CONFIG check Content-Length and MAX_BODY_SIZE
-    // re check later
-    if (method == Method::POST_) {
-        if (headers.find("Content-Length") != headers.end()) {
-            contentLength = static_cast<size_t>(std::strtoull(headers["Content-Length"].c_str(), NULL, 10));
-            if (contentLength == 0 && headers["Content-Length"] != "0") {
-                parsingState = State::FAILED;
-                errorCode = 400;
-            }
-        } else {
-            parsingState = State::FAILED;
-            errorCode = 411;
-        }
-    }
 }
 
 void Request::parseRequestLine(std::string &line) {
@@ -234,13 +216,22 @@ void Request::parseRequestLine(std::string &line) {
             method = Method::POST_;
         else if (w == "DELETE")
             method = Method::DELETE_;
-
-        // CHECK_CONFIG if the method is allowed in the current path
     }
 
-    if (method == Method::NONE_ || !(iss >> uri) || uri.empty() || uri[0] != '/') {
-        errorCode = 400;
-        parsingState = State::FAILED;
+    if (!(iss >> uri) || uri.empty() || uri[0] != '/') {
+        setError(400);
+        return ;
+    }
+    if (!(iss >> httpVersion) || httpVersion.size() != 8 || httpVersion.substr(0, 7) != "HTTP/1.") {
+        setError(400);
+        return ;
+    }
+    if (httpVersion[7] != '0' && httpVersion[7] != '1') {
+        setError(505);
+        return ;
+    }
+    if (method == Method::NONE_) {
+        setError(405);
         return ;
     }
     size_t qpos = uri.find("?");
@@ -248,27 +239,11 @@ void Request::parseRequestLine(std::string &line) {
         query = uri.substr(qpos + 1);
     }
     path = uri.substr(0, qpos);
-    if (!(iss >> httpVersion)) {
-        this->parsingState = State::FAILED;
-        return ;
-    }
-    if (httpVersion == "HTTP/1.0" || httpVersion == "HTTP/1.1" ) {
-        this->parsingState = State::HEADERS;
-        return ;
-    }
+    
+    
     std::cout << GREEN << "[" << httpVersion << "]" << RESET << std::endl;
-    errorCode = (httpVersion.size() >= 5) ? 505 : 400;
-    this->parsingState = State::FAILED;
 }
 
-Request::Request(const Request &other): config(other.config) {
-    (void)other;
-}
-
-Request& Request::operator=(const Request &other) {
-    (void)other;
-    return *this;
-}
 
 Request::~Request() { }
 

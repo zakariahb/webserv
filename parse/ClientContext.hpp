@@ -8,6 +8,7 @@ class ClientContext {
         const ServerConfig *config;
         const Location *location;
         std::string resolvedPath;
+        bool isMethodAllowed;
         bool completed;
     public:
         ClientContext();
@@ -18,6 +19,7 @@ class ClientContext {
         const ServerConfig* getConfig() const;
         const Location* getLocation() const;
         const std::string& getResolvedPath() const;
+        bool getIsMethodAllowed() const;
 
 };
 
