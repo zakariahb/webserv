@@ -23,7 +23,7 @@ std::pair<std::string, std::string> Request::splitLine(const std::string &line) 
 
 Request::Request(ServerConfig &config)
     : config(&config), parsingState(State::REQLINE), method(Method::NONE_), uri(""), httpVersion(""), path(""), 
-    query(""), body(""), buffer(), contentLength(0), errorCode(0), location(NULL) {
+    query(""), body(""), buffer(), contentLength(0), errorCode(0){
 
 }
 

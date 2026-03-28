@@ -40,8 +40,14 @@ int Client::recvData()
         if (req.headersCompleted()) {
 
             ctx.resolve(req, _configs);
+            // check for 404, 405, 413, 411 and set the appropriate error code in req
+            // 404 if no matching location
+            // 405 if method not allowed in the matched location
+            // 413 if content length exceeds max body size in the matched location
+            // 411 if content length is not provided in post request
+            // 401 if authentication is required and not provided or invalid (not implemented yet)
 
-             // if resolving Error set the appropriate Error
+            // if resolving Error set the appropriate Error
         
             req.continueToBody();
         }
