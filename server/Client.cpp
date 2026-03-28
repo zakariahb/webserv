@@ -43,10 +43,15 @@ int Client::recvData()
             if (!ctx.getLocation()) {
                 req.setError(404);
                 std::cout << "not found error " << std::endl;
-            }
-            else if (!ctx.getIsMethodAllowed()) {
+            } else if (!ctx.getIsMethodAllowed()) {
                 req.setError(405);
                 std::cout << "method not allowed error " << std::endl;
+            } else if (req.getMethod() == Method::POST_ && !ctx.getHasContentLength()) {
+                req.setError(411);
+                std::cout << "length required error " << std::endl;
+            } else if (req.getMethod() == Method::POST_ && ctx.getContentLength() > ctx.getConfig()->getClientMaxBodySize()) {
+                req.setError(413);
+                std::cout << "payload too large error " << std::endl;
             }
             req.continueToBody();
             // check for 404, 405, 413, 411 and set the appropriate error code in req

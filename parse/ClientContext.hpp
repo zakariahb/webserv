@@ -10,6 +10,8 @@ class ClientContext {
         std::string resolvedPath;
         bool isMethodAllowed;
         bool completed;
+        bool hasContentLength;
+        size_t contentLength;
     public:
         ClientContext();
         ClientContext(const ClientContext &o);
@@ -20,6 +22,8 @@ class ClientContext {
         const Location* getLocation() const;
         const std::string& getResolvedPath() const;
         bool getIsMethodAllowed() const;
+        size_t getContentLength() const;
+        bool getHasContentLength() const;
 
 };
 

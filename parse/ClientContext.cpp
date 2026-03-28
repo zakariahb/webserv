@@ -1,6 +1,6 @@
 #include "../webserv.hpp"
 
-ClientContext::ClientContext(): config(NULL), location(NULL), resolvedPath(""), isMethodAllowed(false), completed(false) {}
+ClientContext::ClientContext(): config(NULL), location(NULL), resolvedPath(""), isMethodAllowed(false), completed(false), hasContentLength(false), contentLength(0) {}
 
 ClientContext::ClientContext(const ClientContext &o) {
     (void)o;
@@ -58,12 +58,9 @@ void ClientContext::resolve(Request &req, const std::vector<ServerConfig>& confi
 
     if (req.getMethod() == Method::POST_) {
         if (req.getHeaders().find("Content-Length") != req.getHeaders().end()) {
-            req.setContentLength(static_cast<size_t>(std::strtoull(req.getHeaders().at("Content-Length").c_str(), NULL, 10)));
-            if (req.getContentLength() == 0 && req.getHeaders().at("Content-Length") != "0")
-                req.setError(400);
-            
-        } else
-            req.setError(411);
+            hasContentLength = true;
+            contentLength = static_cast<size_t>(std::strtoull(req.getHeaders().at("Content-Length").c_str(), NULL, 10));
+        }
     }
 
     completed = true;
@@ -74,3 +71,5 @@ const Location* ClientContext::getLocation() const { return location; }
 const std::string& ClientContext::getResolvedPath() const { return resolvedPath; }
 
 bool ClientContext::getIsMethodAllowed() const { return isMethodAllowed; }
+bool ClientContext::getHasContentLength() const { return hasContentLength; }
+size_t ClientContext::getContentLength() const { return contentLength; }
