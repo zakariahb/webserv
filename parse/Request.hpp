@@ -32,6 +32,8 @@ class Request {
     bool headersCompleted() const;
     int getErrorCode() const { return errorCode; }
     void setError(int code);
+    void setContentLength(size_t length);
+    size_t getContentLength() const;
     Method::type getMethod() const;
     std::string getPath() const;
     void feedData(const char* data, size_t len);
@@ -40,6 +42,7 @@ class Request {
     const Location* findMatchingLocation() const;
     bool isMethodAllowed(const Location* loc) const;
     const ServerConfig &getConfig() const;
+    const std::map<std::string, std::string> getHeaders() const;
     static std::pair<std::string, std::string> splitLine(const std::string &line);
     static std::string trim(const std::string &line);
 };

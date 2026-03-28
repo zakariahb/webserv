@@ -1,5 +1,17 @@
 #include "../webserv.hpp"
 
+const std::map<std::string, std::string> Request::getHeaders() const {
+    return headers;
+}
+
+void Request::setContentLength(size_t length) {
+    contentLength = length;
+}
+
+size_t Request::getContentLength() const {
+    return contentLength;
+}
+
 std::string Request::trim(const std::string &line)
 {
     size_t start = 0;

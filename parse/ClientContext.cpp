@@ -13,7 +13,7 @@ ClientContext& ClientContext::operator=(const ClientContext &o) {
 
 ClientContext::~ClientContext() {}
 
-void ClientContext::resolve(const Request &req, const std::vector<ServerConfig>& configs) {
+void ClientContext::resolve(Request &req, const std::vector<ServerConfig>& configs) {
      // Step 1: Match config (first one for HTTP/1.0)
     config = &configs[0];
     
@@ -57,13 +57,13 @@ void ClientContext::resolve(const Request &req, const std::vector<ServerConfig>&
     }
 
     if (req.getMethod() == Method::POST_) {
-        if (req.headers.find("Content-Length") != headers.end()) {
-            contentLength = static_cast<size_t>(std::strtoull(headers["Content-Length"].c_str(), NULL, 10));
-            if (contentLength == 0 && headers["Content-Length"] != "0")
-                setError(400);
+        if (req.getHeaders().find("Content-Length") != req.getHeaders().end()) {
+            req.setContentLength(static_cast<size_t>(std::strtoull(req.getHeaders().at("Content-Length").c_str(), NULL, 10)));
+            if (req.getContentLength() == 0 && req.getHeaders().at("Content-Length") != "0")
+                req.setError(400);
             
         } else
-            setError(411);
+            req.setError(411);
     }
 
     completed = true;
