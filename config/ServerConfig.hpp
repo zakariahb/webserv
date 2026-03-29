@@ -29,6 +29,7 @@ public:
     int getTimeout() const;
     size_t getClientMaxBodySize() const;
     std::map<int,std::string> getErrorPages() const;
+    const std::map<int,std::string>& getErrorPages_() const;
     std::vector<Location> getLocations() const;
     const std::vector<Location>& getLocs() const;
     void addListen(const std::string &ip, int port);

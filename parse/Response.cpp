@@ -1,7 +1,7 @@
 #include "../webserv.hpp"
 
 Response::Response(Request &req, ClientContext &ctx, std::vector<char> &wbuff)
-    : status_code(200), contentType("text/html"), contentLength(0), req(req), ctx(ctx), wbuff(wbuff) {
+    : status_code(200), contentType("text/html"), contentLength(0), req(req), ctx(ctx), wbuff(wbuff), getResponse(false) {
     if (this->req.isComplete())
         std::cout << std::endl;
 }
@@ -12,7 +12,9 @@ void Response::serve() {
     if (req.getErrorCode() != 0) {
         status_code = req.getErrorCode();
         std::cout << MAGENTA << "serving Response " << RESET << std::endl;
+        setContentLength();
         serveHeader();
+        std::cout << RED << "Error content length is " << contentLength << RESET << std::endl;
         serveError();
         return ;
     }
@@ -23,25 +25,24 @@ void Response::serve() {
 
     struct stat sb;
 
-    std::string path = "www/static";
-    std::string filePath = path + req.getPath();
+    std::string filePath = ctx.getResolvedPath();
 
     // CHECK_CONFIG check if path is without file / then add index if exist, if not show folder
     bool isDir = false;
     if (stat(filePath.c_str(), &sb) == -1)
             status_code = errno == EACCES ? 403 : 404;
     else if (S_ISDIR(sb.st_mode)) {
-        // if (getConfig().getAutoindex()) {
-        //     for (size_t i = 0; i < getConfig().getIndex().size(); i++)
-        //     {
-        //         std::cout << "trying " << (filePath + getConfig().getIndex()[i]) << std::endl;
-        //         if (stat((filePath + "/" + getConfig().getIndex()[i]).c_str(), &sb) == 0 && S_ISREG(sb.st_mode)) {
-        //             filePath += "/" + getConfig().getIndex()[i];
-        //             break ;
-        //         }
-        //     }
-        // }
-        // else
+        if (ctx.getConfig()->getAutoindex()) {
+            for (size_t i = 0; i < ctx.getConfig()->getIndex().size(); i++)
+            {
+                std::cout << "trying " << (filePath + ctx.getConfig()->getIndex()[i]) << std::endl;
+                if (stat((filePath + "/" + ctx.getConfig()->getIndex()[i]).c_str(), &sb) == 0 && S_ISREG(sb.st_mode)) {
+                    filePath += "/" + ctx.getConfig()->getIndex()[i];
+                    break ;
+                }
+            }
+        }
+        else
             isDir = true;
     }
     // calculate Length here whether the length of the file/response
@@ -64,6 +65,14 @@ void Response::setContentLength(std::string &path) {
     else {
         contentLength = file.tellg();
         file.close();
+    }
+}
+
+void Response::setContentLength() {
+    std::map<int, std::string> errorPages = ctx.getConfig()->getErrorPages_();
+    std::map<int, std::string>::const_iterator it = errorPages.find(status_code);
+    if (it != errorPages.end()) {
+        contentLength = it->second.size();
     }
 }
 
@@ -165,12 +174,13 @@ void Response::serveHeader() {
 }
 
 void Response::serveError() {
-    // std::cout << GREEN << ctx.getConfig()->getErrorPages()[status_code] << RESET << std::endl;
-    std::string resp = ctx.getConfig()->getErrorPages()[status_code];
-    resp += "\r\n";
-    wbuff.insert(wbuff.end(), 
-    resp.begin(),
-    resp.end());
+    std::map<int, std::string> errorPages = ctx.getConfig()->getErrorPages_();
+    std::map<int, std::string>::const_iterator it = errorPages.find(status_code);
+    if (it != errorPages.end()) {
+        // const std::string& resp = it->second;
+        wbuff.insert(wbuff.end(), it->second.begin(), it->second.end());
+    }
+    wbuff.insert(wbuff.end(), "\r\n", "\r\n" + 2);
 }
 
 

@@ -1,7 +1,7 @@
 #include "../webserv.hpp"
 
 Client::Client(int fd, const std::vector<ServerConfig> &configs) 
-    : _clientFd(fd), _configs(configs), _status(REQUEST_INCOMPLETE), _isResponseReady(false), req(_configs[0]), ctx(), res(req, ctx, _writeBuffer)
+    : _clientFd(fd), _configs(configs), _status(REQUEST_INCOMPLETE), _isResponseReady(false), req(), ctx(), res(req, ctx, _writeBuffer)
 {
 }
 
@@ -35,10 +35,11 @@ int Client::recvData()
     int bytesRead = recv(_clientFd, buffer, sizeof(buffer), 0);
     std::cout << "readbytes are " << bytesRead << std::endl;
     if (bytesRead > 0) {
-        req.feedData(buffer, bytesRead);
-        
-        if (req.headersCompleted()) {
+        if (!req.isComplete() && !req.hasFailed())
+            req.feedData(buffer, bytesRead);
 
+        if (req.headersCompleted()) {
+            std::cout << YELLOW << "header is completed" << std::endl;
             ctx.resolve(req, _configs);
             if (!ctx.getLocation()) {
                 req.setError(404);
@@ -48,12 +49,12 @@ int Client::recvData()
                 std::cout << "method not allowed error " << std::endl;
             } else if (req.getMethod() == Method::POST_ && !ctx.getHasContentLength()) {
                 req.setError(411);
-                std::cout << "length required error " << std::endl;
+                std::cout << "length required error " << ctx.getHasContentLength() << std::endl;
             } else if (req.getMethod() == Method::POST_ && ctx.getContentLength() > ctx.getConfig()->getClientMaxBodySize()) {
                 req.setError(413);
                 std::cout << "payload too large error " << std::endl;
             }
-            req.continueToBody();
+            
             // check for 404, 405, 413, 411 and set the appropriate error code in req
             // 404 if no matching location
             // 405 if method not allowed in the matched location
@@ -62,19 +63,18 @@ int Client::recvData()
             // 401 if authentication is required and not provided or invalid (not implemented yet)
 
             // if resolving Error set the appropriate Error
-        
-            std::cout << "looping over headercomplete" << std::endl;
+            
+            req.showData();
+            std::cout << "finished header resolving " << RESET << std::endl;
         }
-        // if (res.validateResponse()) {
-        //     req.continueToBody();
-        // }
         
+
         if (req.isComplete() || req.hasFailed()) {
             std::cout << "looping over isComplete || hasFailed" << std::endl;
             res.serve();  // Builds response into _writeBuffer
             return 0;     // Signal done reading
         }
-        std::cout << "looping over main loop" << std::endl;
+        
 
         return bytesRead;  // Continue reading
     }
