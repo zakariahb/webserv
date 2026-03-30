@@ -39,13 +39,12 @@ int Client::recvData()
             req.feedData(buffer, bytesRead);
         if(req.hasFailed()) {
             std::cout << "request failed early no need to read more ...." << std::endl;
-            res.serve();  // Builds response into _writeBuffer
-            return 0;     // Signal done reading
+            res.serve();
+            return 0;
         }
         if (req.headersCompleted()) {
             std::cout << YELLOW << "headers are completed" << std::endl;
             ctx.resolve(req);
-
             if (!ctx.getLocation()) {
                 req.setError(404);
                 std::cout << "not found error " << std::endl;
@@ -80,7 +79,6 @@ int Client::recvData()
             return 0;     // Signal done reading
         }
         
-
         return bytesRead;  // Continue reading
     }
     

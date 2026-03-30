@@ -14,10 +14,6 @@ ClientContext& ClientContext::operator=(const ClientContext &o) {
 ClientContext::~ClientContext() {}
 
 void ClientContext::resolve(Request &req) {
-     // Step 1: Match config (first one for HTTP/1.0)
-    // config = &configs[0];
-    if (req.getErrorCode() == 400)
-        return ;
     // Step 2: Find matching location
     std::cout << "resolving location ..." << std::endl;
     const std::vector<Location>& locations = config->getLocs();
@@ -55,8 +51,6 @@ void ClientContext::resolve(Request &req) {
         }
         if (!isMethodAllowed)
             return ;
-        // config->getClientMaxBodySize();
-
     }
 
     if (req.getMethod() == Method::POST_) {
