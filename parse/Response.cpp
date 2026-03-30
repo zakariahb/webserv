@@ -148,6 +148,7 @@ void Response::serveHeader() {
     status.insert(std::pair<int, std::string>(404, "Not Found"));
     status.insert(std::pair<int, std::string>(405, "Method Not Allowed"));
     status.insert(std::pair<int, std::string>(411, "Length Required"));
+    status.insert(std::pair<int, std::string>(413, "Content Too Large"));
 
     status.insert(std::pair<int, std::string>(500, "Internal Server Error"));
     status.insert(std::pair<int, std::string>(501, "Not Implemented"));

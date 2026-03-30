@@ -59,8 +59,8 @@ void ClientContext::resolve(Request &req, const std::vector<ServerConfig>& confi
     }
 
     if (req.getMethod() == Method::POST_) {
-            std::cout << RESET << GREEN << "looking for content Length ... " << RESET << std::endl;
         const std::map<std::string, std::string>& headers = req.getHeaders();
+        std::cout << RESET << GREEN << "looking for content Length ... h size " << headers.size() << RESET << std::endl;
         std::map<std::string, std::string>::const_iterator clengthIt = headers.find("content-length");
         if (clengthIt != headers.end()) {
             hasContentLength = true;

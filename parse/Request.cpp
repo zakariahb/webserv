@@ -87,7 +87,8 @@ void Request::feedData(const char* data, size_t len) {
         parseRequestLine(line);
         buffer.erase(buffer.begin(), buffer.begin() + pos + 2);
         
-        if (parsingState == State::FAILED) return;
+        if (parsingState == State::FAILED)
+            return;
         parsingState = State::HEADERS;
     }
 
@@ -96,33 +97,42 @@ void Request::feedData(const char* data, size_t len) {
         std::string str(buffer.begin(), buffer.end());
         size_t end = str.find("\r\n\r\n");
         if (end == std::string::npos) {
-            if (buffer.size() > 8192) parsingState = State::FAILED;
+            if (str == "\r\n") {
+                buffer.clear();
+                parsingState = State::HEADERS_COMPLETE;
+                return;
+            }
+            std::cout << "waiting headers to be completed means \\r\\n\\r\\n" << std::endl;
             return;
         }
-        
-        parseHeaders(str.substr(0, end));
+        std::cout << "headers to parse [" << str << "] end: " << end << std::endl;
+        if (end == 0) { // no headers found just \r\n\r\n
+            buffer.erase(buffer.begin(), buffer.begin() + 4);
+            parsingState = State::HEADERS_COMPLETE;
+            return;
+        }
+        parseHeaders(str.substr(0, end + 2));
         buffer.erase(buffer.begin(), buffer.begin() + end + 4);
-
         if (parsingState == State::FAILED)
             return;
         parsingState = State::HEADERS_COMPLETE;
-        return ;
+        return;
     }
 
-    // Step 3: Parse body
-    if (parsingState == State::BODY) {
-        std::cout << "################[" << buffer.data() << "]##################";
-        // if payload , parse them as body ...
-        // if GET, ignore the body
-        // if big, save it to temp file
-        //  size_t bodyReceived = buffer.size();
-        if (contentLength > 1048576) {
-            parseFileBody();
-        } else {
-            parseStrBody();
-        }
-        parsingState = State::DONE;
-    }
+    // // Step 3: Parse body
+    // if (parsingState == State::BODY) {
+    //     std::cout << "################[" << buffer.data() << "]##################";
+    //     // if payload , parse them as body ...
+    //     // if GET, ignore the body
+    //     // if big, save it to temp file
+    //     //  size_t bodyReceived = buffer.size();
+    //     if (contentLength > 1048576) {
+    //         parseFileBody();
+    //     } else {
+    //         parseStrBody();
+    //     }
+    //     parsingState = State::DONE;
+    // }
 
 }
 
@@ -186,25 +196,28 @@ void Request::parseHeaders(const std::string &str) {
     size_t pos = 0; 
     size_t lineEnd = 0;
     std::string line;
+    std::cout << "trying to parse headers ......... from [" << str  << "]" << std::endl;
     while (pos < str.size()) {
         lineEnd = str.find("\r\n", pos);
-
+        std::cout << "position of CRLF is " << lineEnd << std::endl;
         // std::cout << "====> CURRENT LINE PARSEHEADERS STR \033[1;31m{" << str << "}\033[0m"  << lineEnd << std::endl << std::endl;
         // std::cout << "====> current line parseHeaders pos " << pos << " lineEnd "  << lineEnd << std::endl;
-        if (lineEnd != std::string::npos) {
-            line = str.substr(pos, lineEnd - pos);
-            if (line.empty())
-                break ;
-            // std::cout << "====> found : in the line "  << line.find(":") << std::endl;
-            if (line.find(":", 0) == std::string::npos) {
-                parsingState = State::FAILED;
-                break ;
-            }
-            
-            headers.insert(Request::splitLine(line));
-        }
-        else    
+        if (lineEnd == std::string::npos)
             break ;
+
+        line = str.substr(pos, lineEnd - pos);
+        std::cout << "line is [" << line << "]" << std::endl;
+        // if (line.empty())
+        //     break ;
+
+        // std::cout << "====> found : in the line "  << line.find(":") << std::endl;
+        if (line.find(":", 0) == std::string::npos) {
+            parsingState = State::FAILED;
+            break ;
+        }
+        std::cout << "our line is " << line << std::endl;
+        headers.insert(Request::splitLine(line));
+
         pos = lineEnd + 2;
     }
 }

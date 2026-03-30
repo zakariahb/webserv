@@ -39,7 +39,7 @@ int Client::recvData()
             req.feedData(buffer, bytesRead);
 
         if (req.headersCompleted()) {
-            std::cout << YELLOW << "header is completed" << std::endl;
+            std::cout << YELLOW << "headers are completed" << std::endl;
             ctx.resolve(req, _configs);
             if (!ctx.getLocation()) {
                 req.setError(404);
@@ -64,13 +64,13 @@ int Client::recvData()
 
             // if resolving Error set the appropriate Error
             
-            req.showData();
+            // req.showData();
             std::cout << "finished header resolving " << RESET << std::endl;
         }
         
 
         if (req.isComplete() || req.hasFailed()) {
-            std::cout << "looping over isComplete || hasFailed" << std::endl;
+            std::cout << "request " << (req.isComplete() ? "is completed " : "has failed") << std::endl;
             res.serve();  // Builds response into _writeBuffer
             return 0;     // Signal done reading
         }
