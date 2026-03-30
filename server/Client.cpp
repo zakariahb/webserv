@@ -1,7 +1,7 @@
 #include "../webserv.hpp"
 
 Client::Client(int fd, const std::vector<ServerConfig> &configs) 
-    : _clientFd(fd), _configs(configs), _status(REQUEST_INCOMPLETE), _isResponseReady(false), req(), ctx(), res(req, ctx, _writeBuffer)
+    : _clientFd(fd), _configs(configs), _status(REQUEST_INCOMPLETE), _isResponseReady(false), req(), ctx(configs), res(req, ctx, _writeBuffer)
 {
 }
 
@@ -37,10 +37,15 @@ int Client::recvData()
     if (bytesRead > 0) {
         if (!req.isComplete() && !req.hasFailed())
             req.feedData(buffer, bytesRead);
-
+        if(req.hasFailed()) {
+            std::cout << "request failed early no need to read more ...." << std::endl;
+            res.serve();  // Builds response into _writeBuffer
+            return 0;     // Signal done reading
+        }
         if (req.headersCompleted()) {
             std::cout << YELLOW << "headers are completed" << std::endl;
-            ctx.resolve(req, _configs);
+            ctx.resolve(req);
+
             if (!ctx.getLocation()) {
                 req.setError(404);
                 std::cout << "not found error " << std::endl;
@@ -70,7 +75,7 @@ int Client::recvData()
         
 
         if (req.isComplete() || req.hasFailed()) {
-            std::cout << "request " << (req.isComplete() ? "is completed " : "has failed") << std::endl;
+            std::cout << "request " << (req.isComplete() ? "is completed " : "has failed") << " at the end of the loop req.isComplete() || req.hasFailed()" << std::endl;
             res.serve();  // Builds response into _writeBuffer
             return 0;     // Signal done reading
         }

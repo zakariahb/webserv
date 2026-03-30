@@ -11,7 +11,7 @@ void Response::serve() {
     // std::cout << "status code " << status_code << std::endl;
     if (req.getErrorCode() != 0) {
         status_code = req.getErrorCode();
-        std::cout << MAGENTA << "serving Response " << RESET << std::endl;
+        std::cout << MAGENTA << "serving Response ===>" << status_code << RESET << std::endl;
         setContentLength();
         serveHeader();
         std::cout << RED << "Error content length is " << contentLength << RESET << std::endl;
@@ -73,6 +73,7 @@ void Response::setContentLength() {
     std::map<int, std::string>::const_iterator it = errorPages.find(status_code);
     if (it != errorPages.end()) {
         contentLength = it->second.size();
+        return ;
     }
 }
 

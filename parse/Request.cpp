@@ -207,11 +207,15 @@ void Request::parseHeaders(const std::string &str) {
 
         line = str.substr(pos, lineEnd - pos);
         std::cout << "line is [" << line << "]" << std::endl;
-        // if (line.empty())
-        //     break ;
+        if (line.empty()) {
+            pos = lineEnd + 2;
+            std::cout << MAGENTA << "NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN " << RESET << std::endl;
+            continue ;
+        }
 
         // std::cout << "====> found : in the line "  << line.find(":") << std::endl;
         if (line.find(":", 0) == std::string::npos) {
+            std::cout << MAGENTA << "PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP " << RESET << std::endl;
             parsingState = State::FAILED;
             break ;
         }

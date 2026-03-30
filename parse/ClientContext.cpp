@@ -1,6 +1,6 @@
 #include "../webserv.hpp"
 
-ClientContext::ClientContext(): config(NULL), location(NULL), resolvedPath(""), isMethodAllowed(false), completed(false), hasContentLength(false), contentLength(0) {}
+ClientContext::ClientContext(const std::vector<ServerConfig>& configs): config(&configs[0]), location(NULL), resolvedPath(""), isMethodAllowed(false), completed(false), hasContentLength(false), contentLength(0) {}
 
 ClientContext::ClientContext(const ClientContext &o) {
     (void)o;
@@ -13,10 +13,11 @@ ClientContext& ClientContext::operator=(const ClientContext &o) {
 
 ClientContext::~ClientContext() {}
 
-void ClientContext::resolve(Request &req, const std::vector<ServerConfig>& configs) {
+void ClientContext::resolve(Request &req) {
      // Step 1: Match config (first one for HTTP/1.0)
-    config = &configs[0];
-    
+    // config = &configs[0];
+    if (req.getErrorCode() == 400)
+        return ;
     // Step 2: Find matching location
     std::cout << "resolving location ..." << std::endl;
     const std::vector<Location>& locations = config->getLocs();

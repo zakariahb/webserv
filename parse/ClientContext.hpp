@@ -13,11 +13,11 @@ class ClientContext {
         bool hasContentLength;
         size_t contentLength;
     public:
-        ClientContext();
+        ClientContext(const std::vector<ServerConfig>& configs);
         ClientContext(const ClientContext &o);
         ClientContext& operator=(const ClientContext &o);
         ~ClientContext();
-        void resolve(Request &req, const std::vector<ServerConfig>& configs);
+        void resolve(Request &req);
         const ServerConfig* getConfig() const;
         const Location* getLocation() const;
         const std::string& getResolvedPath() const;
