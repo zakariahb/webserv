@@ -28,14 +28,12 @@ std::vector<char> &Client::getWriteBuffer()
 {
     return _writeBuffer;
 }
-#include <strings.h>
+
 int Client::recvData()
 {
     char buffer[4096];
-    // std::memset(buffer, 0, sizeof(buffer));
-    // std::cout << GREEN << "[" << (int)(buffer[0]) << "]" << RESET << std::endl;
     int bytesRead = recv(_clientFd, buffer, sizeof(buffer), 0);
-    if (bytesRead > 0 && buffer[bytesRead - 1] == EOT) // EOT
+    if (bytesRead > 0 && buffer[bytesRead - 1] == EOT) // EOT (4)
         req.setError(400);
     std::cout << "readbytes are " << bytesRead << " [" << (int)(buffer[bytesRead - 1]) << "]=" << "[" << buffer[bytesRead - 1] << "]" << std::endl;
     if (bytesRead > 0) {
@@ -71,16 +69,6 @@ int Client::recvData()
                 std::cout << "path is validated " << std::endl;
                 req.continueFeedingBody(); // Continue feeding body if needed, this will handle the case where headers are completed but body is not fully received yet
             }
-            // check for 404, 405, 413, 411 and set the appropriate error code in req
-            // 404 if no matching location
-            // 405 if method not allowed in the matched location
-            // 413 if content length exceeds max body size in the matched location
-            // 411 if content length is not provided in post request
-            // 401 if authentication is required and not provided or invalid (not implemented yet)
-
-            // if resolving Error set the appropriate Error
-            
-            // req.showData();
             std::cout << "finished header resolving CL: " << req.getContentLength() << RESET << std::endl;
         }
         

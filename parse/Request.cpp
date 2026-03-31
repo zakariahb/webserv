@@ -130,13 +130,8 @@ void Request::feedData(const char* data, size_t len) {
         std::cout << BOLD << CYAN << " ============================> PARSING BODY " << RESET << std::endl;
         std::cout << "################[" << buffer.size() << "] len: " << len << "##################" << std::endl;
         std::cout << BOLD << RED << " starting... " << RESET << std::endl;
-        // if payload , parse them as body ...
-        // if GET, ignore the body
-        // if big, save it to temp file
-        //  size_t bodyReceived = buffer.size();
         parseFileBody();
     }
-
 }
 
 
@@ -196,25 +191,20 @@ void Request::parseFileBody() {
     if (contentLength == 0)
         parsingState = State::DONE;
     std::cout << "parsing file body with content length " << getContentLength() << std::endl;
-    if (contentLength > 0) {
-        std::ofstream ofs(tmpBodyFile.c_str(), std::ios::binary);
-        if (!ofs) {
-            setError(500);
-            return;
-        }
-        if (buffer.size() > contentLength)
-            ofs.write(buffer.data(), buffer.size());
-        else
-            ofs.write(buffer.data(), contentLength);
+    size_t toWrite = std::min(buffer.size(), contentLength);
 
-        ofs.close();
-        if (buffer.size() >= contentLength) {
-            contentLength = 0;
-            parsingState = State::DONE;
-        }
-        else
-            contentLength -= buffer.size();
+    std::ofstream ofs(tmpBodyFile.c_str(), std::ios::binary | std::ios::app);
+    if (!ofs) {
+        setError(500);
+        return;
     }
+    ofs.write(buffer.data(), toWrite);
+    ofs.close();
+        contentLength -= toWrite;
+    buffer.erase(buffer.begin(), buffer.begin() + toWrite);
+
+    if (contentLength == 0)
+        parsingState = State::DONE;
 }
 
 void Request::parseHeaders(const std::string &str) {
