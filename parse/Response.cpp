@@ -14,7 +14,6 @@ void Response::serve() {
         std::cout << MAGENTA << "serving Response ===>" << status_code << RESET << std::endl;
         setContentLength();
         serveHeader();
-        std::cout << RED << "Error content length is " << contentLength << RESET << std::endl;
         serveError();
         return ;
     }
@@ -181,8 +180,9 @@ bool Response::validatePath() {
                 }
             }
         }
-        else
+        else {
             isDir = true;
+        }
     }
     else if (!S_ISREG(sb.st_mode))
         status_code = 403;

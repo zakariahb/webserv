@@ -28,16 +28,22 @@ std::vector<char> &Client::getWriteBuffer()
 {
     return _writeBuffer;
 }
-
+#include <strings.h>
 int Client::recvData()
 {
     char buffer[4096];
+    // std::memset(buffer, 0, sizeof(buffer));
+    // std::cout << GREEN << "[" << (int)(buffer[0]) << "]" << RESET << std::endl;
     int bytesRead = recv(_clientFd, buffer, sizeof(buffer), 0);
-    std::cout << "readbytes are " << bytesRead << std::endl;
+    if (bytesRead > 0 && buffer[bytesRead - 1] == EOT) // EOT
+        req.setError(400);
+    std::cout << "readbytes are " << bytesRead << " [" << (int)(buffer[bytesRead - 1]) << "]=" << "[" << buffer[bytesRead - 1] << "]" << std::endl;
     if (bytesRead > 0) {
-        if (!req.isComplete() && !req.hasFailed())
+        if (!req.isComplete() && !req.hasFailed()) {
+
             req.feedData(buffer, bytesRead);
-        if(req.hasFailed()) {
+        }
+        if (req.hasFailed()) {
             std::cout << "request failed early no need to read more ...." << std::endl;
             res.serve();
             return 0;
@@ -75,7 +81,7 @@ int Client::recvData()
             // if resolving Error set the appropriate Error
             
             // req.showData();
-            std::cout << "finished header resolving " << RESET << std::endl;
+            std::cout << "finished header resolving CL: " << req.getContentLength() << RESET << std::endl;
         }
         
 

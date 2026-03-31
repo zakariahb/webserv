@@ -48,8 +48,10 @@ std::pair<std::string, std::string> Request::splitLine(const std::string &line) 
 
 Request::Request()
     : parsingState(State::REQLINE), method(Method::NONE_), uri(""), httpVersion(""), path(""), 
-    query(""), body(""), buffer(), contentLength(0), errorCode(0), tmpBodyFile(""){
-        tmpBodyFile = "/tmp/tmpBody_" + std::to_string(std::rand());
+    query(""), body(""), buffer(), contentLength(0), errorCode(0), tmpBodyFile("") {
+        std::ostringstream oss;
+        oss << std::rand();
+        tmpBodyFile = "tmps/tmpBody_" + oss.str();
 }
 
 bool Request::isComplete() const {
@@ -77,6 +79,7 @@ void Request::feedData(const char* data, size_t len) {
     
     // Step 1: Parse request line
     if (parsingState == State::REQLINE) {
+        std::cout << BOLD << CYAN << " ============================> PARSING REQUEST LINE " << RESET << std::endl;
         size_t pos = findCRLF(0, buffer);
         if (pos == std::string::npos) {
             if (buffer.size() > 8192) parsingState = State::FAILED;
@@ -94,6 +97,7 @@ void Request::feedData(const char* data, size_t len) {
 
     // Step 2: Parse headers
     if (parsingState == State::HEADERS) {
+        std::cout << BOLD << CYAN << " ============================> PARSING HEADER " << RESET << std::endl;
         std::string str(buffer.begin(), buffer.end());
         size_t end = str.find("\r\n\r\n");
         if (end == std::string::npos) {
@@ -112,7 +116,9 @@ void Request::feedData(const char* data, size_t len) {
             return;
         }
         parseHeaders(str.substr(0, end + 2));
+        std::cout << "before erasing old buffer " << std::endl;
         buffer.erase(buffer.begin(), buffer.begin() + end + 4);
+        std::cout << "after erasing old buffer " << std::endl;
         if (parsingState == State::FAILED)
             return;
         parsingState = State::HEADERS_COMPLETE;
@@ -121,14 +127,14 @@ void Request::feedData(const char* data, size_t len) {
 
     // Step 3: Parse body
     if (parsingState == State::BODY) {
-        std::cout << "################[" << buffer.data() << "]##################";
+        std::cout << BOLD << CYAN << " ============================> PARSING BODY " << RESET << std::endl;
+        std::cout << "################[" << buffer.size() << "] len: " << len << "##################" << std::endl;
+        std::cout << BOLD << RED << " starting... " << RESET << std::endl;
         // if payload , parse them as body ...
         // if GET, ignore the body
         // if big, save it to temp file
         //  size_t bodyReceived = buffer.size();
         parseFileBody();
-
-        parsingState = State::DONE;
     }
 
 }
@@ -187,15 +193,27 @@ void Request::setError(int code) {
 // }
 
 void Request::parseFileBody() {
-    std::cout << "parsing file body with content length " << contentLength << std::endl;
+    if (contentLength == 0)
+        parsingState = State::DONE;
+    std::cout << "parsing file body with content length " << getContentLength() << std::endl;
     if (contentLength > 0) {
         std::ofstream ofs(tmpBodyFile.c_str(), std::ios::binary);
         if (!ofs) {
             setError(500);
             return;
         }
-        ofs.write(buffer.data(), buffer.size());
+        if (buffer.size() > contentLength)
+            ofs.write(buffer.data(), buffer.size());
+        else
+            ofs.write(buffer.data(), contentLength);
+
         ofs.close();
+        if (buffer.size() >= contentLength) {
+            contentLength = 0;
+            parsingState = State::DONE;
+        }
+        else
+            contentLength -= buffer.size();
     }
 }
 
@@ -272,7 +290,12 @@ void Request::parseRequestLine(std::string &line) {
 }
 
 
-Request::~Request() { }
+Request::~Request() {
+    // if (!tmpBodyFile.empty()) {
+    //     if (std::remove(tmpBodyFile.c_str()) == 0)
+    //         std::cout << "removed body file " << tmpBodyFile.c_str() << std::endl;
+    // }
+}
 
 Method::type Request::getMethod() const {
     return this->method;

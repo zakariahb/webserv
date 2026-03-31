@@ -60,6 +60,7 @@ void ClientContext::resolve(Request &req) {
         if (clengthIt != headers.end()) {
             hasContentLength = true;
             contentLength = static_cast<size_t>(std::strtoull(clengthIt->second.c_str(), NULL, 10));
+            req.setContentLength(contentLength);
             std::cout << RESET << GREEN << "found Content-Length ... " << contentLength << RESET << std::endl;
         }
     }
