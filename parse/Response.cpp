@@ -1,7 +1,7 @@
 #include "../webserv.hpp"
 
 Response::Response(Request &req, ClientContext &ctx, std::vector<char> &wbuff)
-    : status_code(200), contentType("text/html"), contentLength(0), req(req), ctx(ctx), wbuff(wbuff), getResponse(false) {
+    : status_code(200), contentType("text/html"), contentLength(0), req(req), ctx(ctx), wbuff(wbuff), fileToServe(""), isDir(false) {
     if (this->req.isComplete())
         std::cout << std::endl;
 }
@@ -23,36 +23,14 @@ void Response::serve() {
     //     wbuff.push_back(str[i]);
     // return ;
 
-    struct stat sb;
-
-    std::string filePath = ctx.getResolvedPath();
-
-    // CHECK_CONFIG check if path is without file / then add index if exist, if not show folder
-    bool isDir = false;
-    if (stat(filePath.c_str(), &sb) == -1)
-            status_code = errno == EACCES ? 403 : 404;
-    else if (S_ISDIR(sb.st_mode)) {
-        if (ctx.getConfig()->getAutoindex()) {
-            for (size_t i = 0; i < ctx.getConfig()->getIndex().size(); i++)
-            {
-                std::cout << "trying " << (filePath + ctx.getConfig()->getIndex()[i]) << std::endl;
-                if (stat((filePath + "/" + ctx.getConfig()->getIndex()[i]).c_str(), &sb) == 0 && S_ISREG(sb.st_mode)) {
-                    filePath += "/" + ctx.getConfig()->getIndex()[i];
-                    break ;
-                }
-            }
-        }
-        else
-            isDir = true;
-    }
     // calculate Length here whether the length of the file/response
-    setContentLength(filePath);
+    setContentLength(fileToServe);
     if (req.getMethod() == Method::POST_)
-        servePost(filePath);
+        servePost(fileToServe);
     else if (req.getMethod() == Method::DELETE_)
-        serveDelete(filePath);
+        serveDelete(fileToServe);
     else if (req.getMethod() == Method::GET_)
-        serveGet(filePath, isDir);
+        serveGet(fileToServe);
     // std::cout << content.str();
 }
 
@@ -77,7 +55,7 @@ void Response::setContentLength() {
     }
 }
 
-void Response::serveGet(std::string &filePath, bool isDir) {
+void Response::serveGet(std::string &filePath) {
     if (isDir)
         serveFolder(filePath);
     else
@@ -182,9 +160,38 @@ void Response::serveError() {
         // const std::string& resp = it->second;
         wbuff.insert(wbuff.end(), it->second.begin(), it->second.end());
     }
-    wbuff.insert(wbuff.end(), "\r\n", "\r\n" + 2);
+    wbuff.insert(wbuff.end(), "\r\n", "\r\n");
 }
 
+bool Response::validatePath() {
+    struct stat sb;
+
+    fileToServe = ctx.getResolvedPath();
+
+    if (stat(fileToServe.c_str(), &sb) == -1)
+        status_code = errno == EACCES ? 403 : 404;
+    else if (S_ISDIR(sb.st_mode)) {
+        if (ctx.getConfig()->getAutoindex()) {
+            for (size_t i = 0; i < ctx.getConfig()->getIndex().size(); i++)
+            {
+                std::cout << "trying " << (fileToServe + ctx.getConfig()->getIndex()[i]) << std::endl;
+                if (stat((fileToServe + "/" + ctx.getConfig()->getIndex()[i]).c_str(), &sb) == 0 && S_ISREG(sb.st_mode)) {
+                    fileToServe += "/" + ctx.getConfig()->getIndex()[i];
+                    break ;
+                }
+            }
+        }
+        else
+            isDir = true;
+    }
+    else if (!S_ISREG(sb.st_mode))
+        status_code = 403;
+    return status_code == 200;
+    
+}
 
 Response::~Response() {}
 
+int Response::getStatusCode() const {
+    return status_code;
+}

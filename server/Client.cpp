@@ -57,8 +57,14 @@ int Client::recvData()
             } else if (req.getMethod() == Method::POST_ && ctx.getContentLength() > ctx.getConfig()->getClientMaxBodySize()) {
                 req.setError(413);
                 std::cout << "payload too large error " << std::endl;
+            } else if (!res.validatePath()) {
+                req.setError(res.getStatusCode());
+                res.serve(); // This will serve the appropriate error page based on the status code set in validatePath
+                std::cout << "error in path not validated so returning " << std::endl;
+            } else {
+                std::cout << "path is validated " << std::endl;
+                req.continueFeedingBody(); // Continue feeding body if needed, this will handle the case where headers are completed but body is not fully received yet
             }
-            
             // check for 404, 405, 413, 411 and set the appropriate error code in req
             // 404 if no matching location
             // 405 if method not allowed in the matched location

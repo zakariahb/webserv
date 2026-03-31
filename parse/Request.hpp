@@ -16,10 +16,10 @@ class Request {
     std::vector<char> buffer;
     size_t contentLength;
     int errorCode;
+    std::string tmpBodyFile;
     size_t findCRLF(size_t start, std::vector<char> &data);
     void  parseRequestLine(std::string &line);
     void  parseHeaders(const std::string &line);
-    void  parseStrBody();
     void  parseFileBody();
 
   public:
@@ -36,7 +36,7 @@ class Request {
     std::string getPath() const;
     void feedData(const char* data, size_t len);
     void showData();
-    void continueToBody();
+    void continueFeedingBody();
     bool isMethodAllowed(const Location* loc) const;
     const std::map<std::string, std::string> getHeaders() const;
     static std::pair<std::string, std::string> splitLine(const std::string &line);

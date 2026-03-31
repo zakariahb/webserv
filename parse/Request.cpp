@@ -48,8 +48,8 @@ std::pair<std::string, std::string> Request::splitLine(const std::string &line) 
 
 Request::Request()
     : parsingState(State::REQLINE), method(Method::NONE_), uri(""), httpVersion(""), path(""), 
-    query(""), body(""), buffer(), contentLength(0), errorCode(0){
-
+    query(""), body(""), buffer(), contentLength(0), errorCode(0), tmpBodyFile(""){
+        tmpBodyFile = "/tmp/tmpBody_" + std::to_string(std::rand());
 }
 
 bool Request::isComplete() const {
@@ -119,25 +119,22 @@ void Request::feedData(const char* data, size_t len) {
         return;
     }
 
-    // // Step 3: Parse body
-    // if (parsingState == State::BODY) {
-    //     std::cout << "################[" << buffer.data() << "]##################";
-    //     // if payload , parse them as body ...
-    //     // if GET, ignore the body
-    //     // if big, save it to temp file
-    //     //  size_t bodyReceived = buffer.size();
-    //     if (contentLength > 1048576) {
-    //         parseFileBody();
-    //     } else {
-    //         parseStrBody();
-    //     }
-    //     parsingState = State::DONE;
-    // }
+    // Step 3: Parse body
+    if (parsingState == State::BODY) {
+        std::cout << "################[" << buffer.data() << "]##################";
+        // if payload , parse them as body ...
+        // if GET, ignore the body
+        // if big, save it to temp file
+        //  size_t bodyReceived = buffer.size();
+        parseFileBody();
+
+        parsingState = State::DONE;
+    }
 
 }
 
 
-void Request::continueToBody() {
+void Request::continueFeedingBody() {
     parsingState = method == Method::POST_ ? State::BODY : State::DONE;
 }
 
@@ -189,8 +186,18 @@ void Request::setError(int code) {
 //     // set error code if any of the above checks fail
 // }
 
-void Request::parseStrBody() {}
-void Request::parseFileBody() {}
+void Request::parseFileBody() {
+    std::cout << "parsing file body with content length " << contentLength << std::endl;
+    if (contentLength > 0) {
+        std::ofstream ofs(tmpBodyFile.c_str(), std::ios::binary);
+        if (!ofs) {
+            setError(500);
+            return;
+        }
+        ofs.write(buffer.data(), buffer.size());
+        ofs.close();
+    }
+}
 
 void Request::parseHeaders(const std::string &str) {
     size_t pos = 0; 

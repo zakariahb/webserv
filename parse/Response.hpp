@@ -24,12 +24,13 @@ class Response {
     Request &req;
     ClientContext& ctx;
     std::vector<char> &wbuff;
-    bool getResponse;
+    std::string fileToServe;
+    bool isDir;
   public:
     Response(Request &req, ClientContext& ctx, std::vector<char> &wbuff);
     bool validatePath();
     void serve();
-    void serveGet(std::string &filePath, bool isDir);
+    void serveGet(std::string &filePath);
     void servePost(std::string &filePath);
     void serveDelete(std::string &filePath);
     void serveHeader();
@@ -39,7 +40,7 @@ class Response {
     void setContentLength(std::string &path);
     void setContentLength();
     // std::string getContent() const;
-    const ServerConfig &getConfig() const;
+    int getStatusCode() const;
     ~Response();
 };
 
