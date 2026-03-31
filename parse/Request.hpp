@@ -37,6 +37,7 @@ class Request {
     void feedData(const char* data, size_t len);
     void showData();
     void continueFeedingBody();
+    std::string getBodyPath() const;
     bool isMethodAllowed(const Location* loc) const;
     const std::map<std::string, std::string> getHeaders() const;
     static std::pair<std::string, std::string> splitLine(const std::string &line);

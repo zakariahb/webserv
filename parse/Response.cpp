@@ -1,7 +1,7 @@
 #include "../webserv.hpp"
 
 Response::Response(Request &req, ClientContext &ctx, std::vector<char> &wbuff)
-    : status_code(200), contentType(""), contentLength(0), req(req), ctx(ctx), wbuff(wbuff), fileToServe(""), isDir(false) {
+    : status_code(200), contentType(""), contentLength(0), req(req), ctx(ctx), wbuff(wbuff), fileToServe(""), isDir(false), isCGI(false) {
     if (this->req.isComplete())
         std::cout << std::endl;
 }
@@ -57,8 +57,14 @@ void Response::setContentLength() {
 void Response::serveGet(std::string &filePath) {
     if (isDir)
         serveFolder(filePath);
+    else if (isCGI)
+        serveCGI(filePath);
     else
         serveStaticFile(filePath);
+}
+
+void Response::serveCGI(std::string &filePath) {
+    (void)filePath;
 }
 
 void Response::serveStaticFile(std::string &filePath) {
@@ -100,6 +106,7 @@ void Response::serveFolder(std::string &filePath) {
 }
 
 void Response::servePost(std::string &filePath) {
+    // read body from file req.getBodyPath();
     (void)filePath;
 }
 

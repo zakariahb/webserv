@@ -6,7 +6,7 @@
 /*   By: aessaadi <aessaadi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 15:53:20 by aessaadi          #+#    #+#             */
-/*   Updated: 2026/03/31 17:01:07 by aessaadi         ###   ########.fr       */
+/*   Updated: 2026/03/31 20:02:31 by aessaadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ class Response {
     std::vector<char> &wbuff;
     std::string fileToServe;
     bool isDir;
+    bool isCGI;
   public:
     Response(Request &req, ClientContext& ctx, std::vector<char> &wbuff);
     bool validatePath();
@@ -36,6 +37,7 @@ class Response {
     void serveHeader();
     void serveError();
     void serveStaticFile(std::string &filePath);
+    void serveCGI(std::string &filePath);
     void serveFolder(std::string &filePath);
     void setContentLength(std::string &path);
     void setContentLength();

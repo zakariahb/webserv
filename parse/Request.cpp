@@ -139,7 +139,9 @@ void Request::continueFeedingBody() {
     parsingState = method == Method::POST_ ? State::BODY : State::DONE;
 }
 
-
+std::string Request::getBodyPath() const {
+    return tmpBodyFile;
+}
 
 bool Request::isMethodAllowed(const Location* loc) const {
     if (loc == NULL) return false;
