@@ -73,8 +73,6 @@ void Response::serveStaticFile(std::string &filePath) {
                                             std::istreambuf_iterator<char>());
         file.close();
     }
-
-    // change later
 }
 void Response::serveFolder(std::string &filePath) {
     std::string list;
