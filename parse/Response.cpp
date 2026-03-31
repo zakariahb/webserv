@@ -1,7 +1,7 @@
 #include "../webserv.hpp"
 
 Response::Response(Request &req, ClientContext &ctx, std::vector<char> &wbuff)
-    : status_code(200), contentType("text/html"), contentLength(0), req(req), ctx(ctx), wbuff(wbuff), fileToServe(""), isDir(false) {
+    : status_code(200), contentType(""), contentLength(0), req(req), ctx(ctx), wbuff(wbuff), fileToServe(""), isDir(false) {
     if (this->req.isComplete())
         std::cout << std::endl;
 }
@@ -67,7 +67,7 @@ void Response::serveStaticFile(std::string &filePath) {
         file.seekg(0, std::ios::end);
         contentLength = file.tellg();   // file size
         file.seekg(0, std::ios::beg);   // go back to start
-        contentType = "text/html";
+        contentType = getMimeType(filePath);
         serveHeader();
         wbuff.insert(wbuff.end(), std::istreambuf_iterator<char>(file),
                                             std::istreambuf_iterator<char>());
@@ -170,7 +170,7 @@ bool Response::validatePath() {
     if (stat(fileToServe.c_str(), &sb) == -1)
         status_code = errno == EACCES ? 403 : 404;
     else if (S_ISDIR(sb.st_mode)) {
-        if (ctx.getConfig()->getAutoindex()) {
+        if (ctx.getConfig()->getAutoindex() == false) {
             for (size_t i = 0; i < ctx.getConfig()->getIndex().size(); i++)
             {
                 std::cout << "trying " << (fileToServe + ctx.getConfig()->getIndex()[i]) << std::endl;
@@ -194,4 +194,15 @@ Response::~Response() {}
 
 int Response::getStatusCode() const {
     return status_code;
+}
+
+std::string Response::getMimeType(const std::string& path) {
+    size_t dot = path.rfind('.');
+    if (dot == std::string::npos)
+        return "application/octet-stream";
+    std::string ext = path.substr(dot + 1);
+    for (int i = 0; MIME_TABLE[i].ext; ++i)
+        if (ext == MIME_TABLE[i].ext)
+            return MIME_TABLE[i].mime;
+    return "application/octet-stream";
 }

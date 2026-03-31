@@ -6,7 +6,7 @@
 /*   By: aessaadi <aessaadi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 15:53:20 by aessaadi          #+#    #+#             */
-/*   Updated: 2026/03/30 12:08:49 by aessaadi         ###   ########.fr       */
+/*   Updated: 2026/03/31 17:01:07 by aessaadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ class Response {
     void setContentLength();
     // std::string getContent() const;
     int getStatusCode() const;
+    std::string getMimeType(const std::string& path);
     ~Response();
 };
 

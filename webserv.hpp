@@ -65,8 +65,27 @@ struct State {
 #include <netdb.h>
 #include <dirent.h>
 
+static const struct { const char* ext; const char* mime; } MIME_TABLE[] = {
+    { "html", "text/html" },
+    { "htm",  "text/html" },
+    { "css",  "text/css" },
+    { "js",   "application/javascript" },
+    { "json", "application/json" },
+    { "png",  "image/png" },
+    { "jpg",  "image/jpeg" },
+    { "jpeg", "image/jpeg" },
+    { "gif",  "image/gif" },
+    { "svg",  "image/svg+xml" },
+    { "ico",  "image/x-icon" },
+    { "txt",  "text/plain" },
+    { "pdf",  "application/pdf" },
+    { "zip",  "application/zip" },
+    { NULL,   NULL }
+};
 
 #define EOT   4
+
+#define TMP_PATH "tmps/tmpBody_"
 
 #define RESET   "\033[0m"
 #define RED     "\033[31m"
