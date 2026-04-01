@@ -40,6 +40,8 @@ public:
     void setStatus(RequestStatus s);
 
     const ServerConfig &getConfig() const;
+
+    const Response& getRes() const;
 };
 
 #endif

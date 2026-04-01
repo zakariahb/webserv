@@ -1,7 +1,7 @@
 #include "../webserv.hpp"
 
 Response::Response(Request &req, ClientContext &ctx, std::vector<char> &wbuff)
-    : status_code(200), contentType(""), contentLength(0), req(req), ctx(ctx), wbuff(wbuff), fileToServe(""), isDir(false), isCGI(false) {
+    : status_code(200), contentType(""), contentLength(0), req(req), ctx(ctx), wbuff(wbuff), fileToServe(""), isDir(false), isCGI(false), _fileStream(NULL), _fileRemaining(0) {
     if (this->req.isComplete())
         std::cout << std::endl;
 }
@@ -68,17 +68,19 @@ void Response::serveCGI(std::string &filePath) {
 }
 
 void Response::serveStaticFile(std::string &filePath) {
-    std::ifstream file(filePath.c_str(), std::ios::binary);
-    if (file) {
-        file.seekg(0, std::ios::end);
-        contentLength = file.tellg();   // file size
-        file.seekg(0, std::ios::beg);   // go back to start
-        contentType = getMimeType(filePath);
-        serveHeader();
-        wbuff.insert(wbuff.end(), std::istreambuf_iterator<char>(file),
-                                            std::istreambuf_iterator<char>());
-        file.close();
+    _fileStream = new std::ifstream(filePath.c_str(), std::ios::binary);
+    if (!_fileStream->is_open()) {
+        delete _fileStream;
+        _fileStream = NULL;
+        status_code = 500;
+        return ;
     }
+    _fileStream->seekg(0, std::ios::end);
+    contentLength = _fileStream->tellg();
+    _fileStream->seekg(0, std::ios::beg);
+    contentType = getMimeType(filePath);
+    _fileRemaining = contentLength;
+    serveHeader();
 }
 void Response::serveFolder(std::string &filePath) {
     std::string list;
@@ -190,7 +192,12 @@ bool Response::validatePath() {
     
 }
 
-Response::~Response() {}
+Response::~Response() {
+    if (_fileStream) {
+        _fileStream->close();
+        delete _fileStream;
+    }
+}
 
 int Response::getStatusCode() const {
     return status_code;
@@ -208,6 +215,24 @@ std::string Response::getMimeType(const std::string& path) {
 }
 
 
+
+bool Response::hasFilePending() const {
+    return _fileStream != NULL && _fileStream->is_open() && _fileRemaining > 0;
+}
+
+void Response::streamNextChunk() {
+    char chunk[65536];
+    size_t toRead = std::min(_fileRemaining, sizeof(chunk));
+    _fileStream->read(chunk, toRead);
+    size_t got = _fileStream->gcount();
+    wbuff.insert(wbuff.end(), chunk, chunk + got);
+    _fileRemaining -= got;
+    if (_fileRemaining == 0) {
+        _fileStream->close();
+        delete _fileStream;
+        _fileStream = NULL;
+    }
+}
 
 
 
