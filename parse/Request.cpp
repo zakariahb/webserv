@@ -317,5 +317,13 @@ void Request::showData() {
     // for (std::map<std::string, std::string>::const_iterator it = headers.begin(); it != headers.end(); ++it) {
     //     std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;
     // }
+}
 
+const std::string Request::getHeader(std::string &key) const {
+    std::map<std::string, std::string> hdrs = getHeaders();
+    std::map<std::string, std::string>::const_iterator it = hdrs.find(key);
+    if (it != hdrs.end()) {
+        return it->second;
+    }
+    return NULL;
 }
