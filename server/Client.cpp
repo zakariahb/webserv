@@ -35,7 +35,6 @@ int Client::recvData()
     int bytesRead = recv(_clientFd, buffer, sizeof(buffer), 0);
     if (bytesRead > 0 && buffer[bytesRead - 1] == EOT) // EOT (4)
         req.setError(400);
-    std::cout << "readbytes are " << bytesRead << " [" << (int)(buffer[bytesRead - 1]) << "]=" << "[" << buffer[bytesRead - 1] << "]" << std::endl;
     if (bytesRead > 0) {
         if (!req.isComplete() && !req.hasFailed()) {
 

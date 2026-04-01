@@ -40,6 +40,7 @@ class Request {
     std::string getBodyPath() const;
     bool isMethodAllowed(const Location* loc) const;
     const std::map<std::string, std::string> getHeaders() const;
+    const std::string getHeader(std::string key) const;
     static std::pair<std::string, std::string> splitLine(const std::string &line);
     static std::string trim(const std::string &line);
     static std::string toLower(const std::string &s);

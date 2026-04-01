@@ -297,25 +297,37 @@ std::string Request::getPath() const { return this->path; }
 
 void Request::showData() {
     std::cout << "showoing data" << std::endl;
-    // std::vector<std::string> v;
-    // v.push_back("REQLINE");
-    // v.push_back("HEADERS");
-    // v.push_back("BODY");
-    // v.push_back("DONE");
-    // v.push_back("FAILED");
+    std::vector<std::string> v;
+    v.push_back("REQLINE");
+    v.push_back("HEADERS");
+    v.push_back("BODY");
+    v.push_back("DONE");
+    v.push_back("FAILED");
 
-    // std::cout << "METHOD [" << (method == Method::GET_ ? "GET" : (method == Method::POST_ ? "POST" : (method == Method::DELETE_ ? "DELETE" : "NONE")));
-    // std::cout << "] URI [" << uri;
-    // std::cout << "] PATH [" << path;
-    // std::cout << "] Query [" << query;
-    // std::cout << "] HTTP_VERSION [" << httpVersion;
-    // std::cout << "] ERROR [" << errorCode;
-    // std::cout << "] PARSING STATE [" << (v[parsingState]) << "]";
-    // std::cout << std::endl << std::endl;
+    std::cout << "METHOD [" << (method == Method::GET_ ? "GET" : (method == Method::POST_ ? "POST" : (method == Method::DELETE_ ? "DELETE" : "NONE")));
+    std::cout << "] URI [" << uri;
+    std::cout << "] PATH [" << path;
+    std::cout << "] Query [" << query;
+    std::cout << "] HTTP_VERSION [" << httpVersion;
+    std::cout << "] ERROR [" << errorCode;
+    std::cout << "] PARSING STATE [" << (v[parsingState]) << "]";
+    std::cout << std::endl
+              << std::endl;
 
-    // std::cout << "Header Fields: " << std::endl;
-    // for (std::map<std::string, std::string>::const_iterator it = headers.begin(); it != headers.end(); ++it) {
-    //     std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;
-    // }
+    std::cout << "Header Fields: " << std::endl;
+    for (std::map<std::string, std::string>::const_iterator it = headers.begin(); it != headers.end(); ++it)
+    {
+        std::cout << "[" << it->first << "]: [" << it->second << "]" << std::endl;
+    }
+}
 
+const std::string Request::getHeader(std::string key) const
+{
+    std::map<std::string, std::string> hdrs = getHeaders();
+    std::map<std::string, std::string>::const_iterator it = hdrs.find(key);
+    if (it != hdrs.end())
+    {
+        return it->second;
+    }
+    return NULL;
 }

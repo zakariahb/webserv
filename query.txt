@@ -1,9 +1,14 @@
-GET / HTTP/1.0
-User-Agent: NCSA_Mosaic/2.0 (Windows 3.1)
-Content-Type: text/html
-Content-Length: 5000
+POST / HTTP/1.0
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Length: 300
 
-Hello
-This is a body
-new line of body
-ok end
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="username"
+
+ChatGPT
+------WebKitFormBoundary7MA4YWxkTrZu0gW
+Content-Disposition: form-data; name="file"; filename="example.txt"
+Content-Type: text/plain
+
+Hello world, this is a test file.
+------WebKitFormBoundary7MA4YWxkTrZu0gW--
