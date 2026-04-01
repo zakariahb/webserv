@@ -321,8 +321,7 @@ void Request::showData() {
     }
 }
 
-const std::string Request::getHeader(std::string key) const
-{
+const std::string Request::getHeader(std::string key) const {
     std::map<std::string, std::string> hdrs = getHeaders();
     std::map<std::string, std::string>::const_iterator it = hdrs.find(key);
     if (it != hdrs.end())
