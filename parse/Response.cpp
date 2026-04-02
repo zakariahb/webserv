@@ -2,8 +2,8 @@
 
 Response::Response(Request &req, ClientContext &ctx, std::vector<char> &wbuff)
     : status_code(200), contentType(""), contentLength(0), req(req), ctx(ctx), wbuff(wbuff), fileToServe(""), isDir(false), isCGI(false), _fileStream(NULL), _fileRemaining(0) {
-    // if (this->req.isComplete())
-    //     std::cout << std::endl;
+    if (this->req.isComplete())
+        std::cout << std::endl;
 }
 
 void Response::serve() {
@@ -155,12 +155,7 @@ void Response::serveHeader() {
 }
 
 void Response::serveError() {
-    // std::cout << ctx.getConfig()->hasErrorPage(status_code) << std::endl;
     std::map<int, std::string> errorPages = ctx.getConfig()->getErrorPages_();
-    for (std::map<int, std::string>::const_iterator it = errorPages.begin();
-         it != errorPages.end(); ++it) {
-        std::cout << "error page for code " << it->first << " is [" << it->second << "]" << std::endl;
-    }
     std::map<int, std::string>::const_iterator it = errorPages.find(status_code);
     if (it != errorPages.end()) {
         // const std::string& resp = it->second;
@@ -305,12 +300,15 @@ void parce_url_uncoded(std::ifstream &body)
 }
 #include "map"
 
-void make_something(std::string &line, std::string &boundaary)
+void make_something(std::string &line, std::string &boundaary, bool &flag)
 {
     if (line == boundaary)
         return ;
     (void)boundaary;
-    if (line == "\r")
+    if (line == "\r"){
+        flag = true;
+        return ;
+    }
         std::cout << "\nziko\n";
     std::map<std::string , std::string> map;
     std::pair<std::string , std::string> pair;
@@ -345,7 +343,7 @@ void make_something(std::string &line, std::string &boundaary)
 void parce_multipart(std::ifstream &body, std::string &boundary)
 {
     Clien client;
-    // bool eol = false;
+    bool flag = false;
     std::map<std::string, std::string> map;
     std::string end(boundary + "--");
     std::string line;
@@ -356,7 +354,7 @@ void parce_multipart(std::ifstream &body, std::string &boundary)
     {
         if (line == end)
             break;
-        make_something(line, boundary);
+        make_something(line, boundary,flag);
 
 
 
