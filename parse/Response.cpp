@@ -273,21 +273,20 @@ void parce_url_uncoded(std::ifstream &body)
     }
 }
 
-void parce_multipart(std::ifstream &body)
+void parce_multipart(std::ifstream &body, std::string &boundary)
 {
     Clien client;
     bool eol = false;
     std::map<std::string, std::string> map;
-    std::string boundry = "ayayay";
-    std::string end(boundry + "--");
+    std::string end(boundary + "--");
     std::string line;
     std::string value;
     std::getline(body, line, '\n');
     while (std::getline(body, line, '\n'))
     {
-        if (line != boundry && line != end)
+        if (line != boundary && line != end)
             fill_map(map, line, eol, value);
-        if (line == boundry || line == end)
+        if (line == boundary || line == end)
         {
             eol = false;
             std::map<std::string, std::string>::iterator it = map.find("filename");
@@ -340,19 +339,44 @@ void parce_text(std::ifstream &body)
     file.close();
 }
 
+int check_multipart(std::string &content, std::string &boundary)
+{
+    std::string type = content.substr(0, 19);
+    std::cout << "type : " << type << std::endl;
+    if (type == "multipart/form-data")
+    {
+        size_t pos = content.find("boundary=");
+        if (pos == std::string::npos)
+            return (1);
+        boundary = content.substr(pos + 10);
+        std::cout << "boundary : " << boundary << std::endl;
+    }
+    return (0);
+}
 void Response::servePost(std::string &filePath)
 {
-    req.showData();
+    // req.showData();
+    std::string boundary;
     (void)filePath;
     std::ifstream in(req.getBodyPath().c_str());
-    std::string content = req.getHeader("content-type");
-    if (content == "application/x-www-form-urlencoded")
-        parce_url_uncoded(in);
-    else if (content == "multipart/form-data")
-        parce_multipart(in);
-    else if (content == "text/plain")
-        parce_text(in);
-    std::string response;
+    std::string line;
+    while (std::getline(in, line, '\n'))
+    {
+        std::cout << "line : " << line << std::endl;
+    }
+    // exit(1);
 
-    response = "HTTP/1.0 201 Created";
+    std::string content = req.getHeader("content-type");
+    if (content == "application/x-www-form-urlencoded") {
+        parce_url_uncoded(in);
+        return ;
+    }
+    else if (content == "text/plain") {
+        parce_text(in);
+        return ;
+    }
+    else if (!check_multipart(content, boundary)) {
+        parce_multipart(in, boundary);
+        return ;
+    }
 }
