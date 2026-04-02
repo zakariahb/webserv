@@ -3,6 +3,7 @@
 int main(int argc, char **argv)
 {
     signal(SIGPIPE, SIG_IGN);
+    std::srand(time(0));
     try
     {
         ConfigParser parser;
