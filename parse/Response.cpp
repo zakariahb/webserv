@@ -155,7 +155,7 @@ void Response::serveHeader() {
 }
 
 void Response::serveError() {
-    std::cout << ctx.getConfig()->hasErrorPage(status_code) << std::endl;
+    // std::cout << ctx.getConfig()->hasErrorPage(status_code) << std::endl;
     std::map<int, std::string> errorPages = ctx.getConfig()->getErrorPages_();
     for (std::map<int, std::string>::const_iterator it = errorPages.begin();
          it != errorPages.end(); ++it) {
@@ -265,6 +265,7 @@ public:
 void fill_map(std::map<std::string, std::string> &map,
               std::string &line, bool &eol, std::string &value)
 {
+    std::cout << "zakaria : " << line << std::endl;
     if (line.empty())
     {
         if (eol)
@@ -302,44 +303,82 @@ void parce_url_uncoded(std::ifstream &body)
         client.map.insert(std::make_pair(first, second));
     }
 }
+#include "map"
+
+void make_something(std::string &line, std::string &boundaary)
+{
+    if (line == boundaary)
+        return ;
+    (void)boundaary;
+    if (line == "\r")
+        std::cout << "\nziko\n";
+    std::map<std::string , std::string> map;
+    std::pair<std::string , std::string> pair;
+    std::stringstream ss(line);
+    std::string str;
+    while (std::getline(ss, str, ';'))
+    {
+        if (str.find(':') != std::string::npos)
+        {
+            pair.first = str.substr(0, str.find(':'));
+            pair.second = str.substr(str.find(':'), str.length() - str.find(':'));
+            std::cout << "pair.first : " << pair.first << std::endl;
+            std::cout << "pair.second : " << pair.second << std::endl;
+        }
+        else if (str.find('=') != std::string::npos)
+        {
+            pair.first = str.substr(0, str.find('='));
+            pair.second = str.substr(str.find('='), str.length() - str.find('='));
+            std::cout << "pair.first : " << pair.first << std::endl;
+            std::cout << "pair.second : " << pair.second << std::endl;
+        }
+        if (str == "\r")
+            break;
+        std::cout << "str : " << str << std::endl;
+    }
+    
+
+
+
+}
 
 void parce_multipart(std::ifstream &body, std::string &boundary)
 {
     Clien client;
-    bool eol = false;
+    // bool eol = false;
     std::map<std::string, std::string> map;
     std::string end(boundary + "--");
     std::string line;
     std::string value;
     std::getline(body, line, '\n');
+    // std::cout << "line : " << line << std::endl;
     while (std::getline(body, line, '\n'))
     {
-        if (line != boundary && line != end)
-            fill_map(map, line, eol, value);
-        if (line == boundary || line == end)
-        {
-            eol = false;
-            std::map<std::string, std::string>::iterator it = map.find("filename");
-            if (it != map.end())
-            {
-                std::ofstream file((*it).second.c_str());
-                file << value;
-                file.close();
-            }
-            else if (it == map.end())
-            {
-                it = map.find("name");
-                if (it == map.end())
-                    break;
-                std::string second = value;
-                std::string first = (*it).second;
-                client.map.insert(std::make_pair(first, second));
-            }
-            value.clear();
-            map.clear();
-        }
-        else if (line == end)
+        if (line == end)
             break;
+        make_something(line, boundary);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      
     }
 }
 std::string intToString(int number)
@@ -388,13 +427,13 @@ void Response::servePost(std::string &filePath)
     // req.showData();
     std::string boundary;
     (void)filePath;
-    std::ifstream in(req.getBodyPath().c_str());
-    std::string line;
-    while (std::getline(in, line, '\n'))
+    std::ifstream on(req.getBodyPath().c_str());
+    std::string body;
+    while (std::getline(on, body, '\n'))
     {
-        std::cout << "line : " << line << std::endl;
+        std::cout << "body : " << body << std::endl;
     }
-
+    std::ifstream in(req.getBodyPath().c_str());
     std::string content = req.getHeader("content-type");
     if (content.empty())
         content = "application/x-www-form-urlencoded";
