@@ -66,20 +66,42 @@ struct State {
 #include <dirent.h>
 
 static const struct { const char* ext; const char* mime; } MIME_TABLE[] = {
-    { "html", "text/html" },
-    { "htm",  "text/html" },
-    { "css",  "text/css" },
-    { "js",   "application/javascript" },
-    { "json", "application/json" },
-    { "png",  "image/png" },
-    { "jpg",  "image/jpeg" },
-    { "jpeg", "image/jpeg" },
-    { "gif",  "image/gif" },
-    { "svg",  "image/svg+xml" },
-    { "ico",  "image/x-icon" },
-    { "txt",  "text/plain" },
-    { "pdf",  "application/pdf" },
-    { "zip",  "application/zip" },
+    { "mp4",  "video/mp4"},
+    { "webm", "video/webm"},
+    { "ogg",  "video/ogg"},
+    { "avi",  "video/x-msvideo"},
+    { "mov",  "video/quicktime"},
+    { "mkv",  "video/x-matroska"},
+    { "flv",  "video/x-flv"},
+    { "wmv",  "video/x-ms-wmv"},
+    // Audio
+    { "mp3",  "audio/mpeg"},
+    { "wav",  "audio/wav"},
+    { "ogg",  "audio/ogg"},
+    { "flac", "audio/flac"},
+    // Images
+    { "jpg",  "image/jpeg"},
+    { "jpeg", "image/jpeg"},
+    { "png",  "image/png"},
+    { "gif",  "image/gif"},
+    { "webp", "image/webp"},
+    { "svg",  "image/svg+xml"},
+    { "ico",  "image/x-icon"},
+    // Text
+    { "html", "text/html"},
+    { "css",  "text/css"},
+    { "js",   "application/javascript"},
+    { "json", "application/json"},
+    { "xml",  "application/xml"},
+    { "txt",  "text/plain"},
+    // Fonts
+    { "ttf",  "font/ttf"},
+    { "woff", "font/woff"},
+    { "woff2","font/woff2"},
+    // Archives / binary
+    { "pdf",  "application/pdf"},
+    { "zip",  "application/zip"},
+    { "gz",   "application/gzip"},
     { NULL,   NULL }
 };
 

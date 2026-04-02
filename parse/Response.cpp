@@ -2,8 +2,8 @@
 
 Response::Response(Request &req, ClientContext &ctx, std::vector<char> &wbuff)
     : status_code(200), contentType(""), contentLength(0), req(req), ctx(ctx), wbuff(wbuff), fileToServe(""), isDir(false), isCGI(false), _fileStream(NULL), _fileRemaining(0) {
-    if (this->req.isComplete())
-        std::cout << std::endl;
+    // if (this->req.isComplete())
+    //     std::cout << std::endl;
 }
 
 void Response::serve() {
@@ -155,7 +155,12 @@ void Response::serveHeader() {
 }
 
 void Response::serveError() {
+    std::cout << ctx.getConfig()->hasErrorPage(status_code) << std::endl;
     std::map<int, std::string> errorPages = ctx.getConfig()->getErrorPages_();
+    for (std::map<int, std::string>::const_iterator it = errorPages.begin();
+         it != errorPages.end(); ++it) {
+        std::cout << "error page for code " << it->first << " is [" << it->second << "]" << std::endl;
+    }
     std::map<int, std::string>::const_iterator it = errorPages.find(status_code);
     if (it != errorPages.end()) {
         // const std::string& resp = it->second;

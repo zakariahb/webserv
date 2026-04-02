@@ -15,7 +15,7 @@ ClientContext::~ClientContext() {}
 
 void ClientContext::resolve(Request &req) {
     // Step 2: Find matching location
-    std::cout << "resolving location ..." << std::endl;
+    // std::cout << "resolving location ..." << std::endl;
     const std::vector<Location>& locations = config->getLocs();
     std::string path = req.getPath();
     const Location* best = NULL;
@@ -36,7 +36,7 @@ void ClientContext::resolve(Request &req) {
         // location->print();
         resolvedPath = location->getRoot() + path;
 
-        std::cout << "resolving method allowance ..." << std::endl;
+        // std::cout << "resolving method allowance ..." << std::endl;
         std::string methods[4];
         methods[0] = "NONE";
         methods[1] = "GET";
@@ -54,17 +54,13 @@ void ClientContext::resolve(Request &req) {
     }
 
     if (req.getMethod() == Method::POST_) {
-        const std::map<std::string, std::string>& headers = req.getHeaders();
-        std::cout << RESET << GREEN << "looking for content Length ... h size " << headers.size() << RESET << std::endl;
-        std::map<std::string, std::string>::const_iterator clengthIt = headers.find("content-length");
-        if (clengthIt != headers.end()) {
+        std::string contentLengthHeader = req.getHeader("content-length");
+        if (!contentLengthHeader.empty()) {
             hasContentLength = true;
-            contentLength = static_cast<size_t>(std::strtoull(clengthIt->second.c_str(), NULL, 10));
+            contentLength = static_cast<size_t>(std::strtoull(contentLengthHeader.c_str(), NULL, 10));
             req.setContentLength(contentLength);
-            std::cout << RESET << GREEN << "found Content-Length ... " << contentLength << RESET << std::endl;
         }
     }
-
     completed = true;
 }
 

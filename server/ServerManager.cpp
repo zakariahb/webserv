@@ -48,14 +48,14 @@ void ServerManager::run() {
 
         for (size_t i = 0; i < _pollSet.size(); ++i) {
             if (_pollSet[i].revents & POLLIN) {
-                std::cout << MAGENTA << "POLLIN" << RESET << std::endl;
+                // std::cout << MAGENTA << "POLLIN" << RESET << std::endl;
                 if (_listeners.count(_pollSet[i].fd))
                     acceptConnection(_pollSet[i].fd);
                 else
                     handleRead(_pollSet[i].fd);
             }
             if (_pollSet[i].revents & POLLOUT) {
-                std::cout << MAGENTA << "POLLOUT" << RESET << std::endl;
+                // std::cout << MAGENTA << "POLLOUT" << RESET << std::endl;
                 handleWrite(_pollSet[i].fd);
             }
         }
@@ -261,7 +261,7 @@ void ServerManager::acceptConnection(int l_fd) {
 
 void ServerManager::handleRead(int fd) {
     Client *c = _activeClients[fd];
-    std::cout << BLUE << "FD RD: " << fd << RESET << std::endl;
+    // std::cout << BLUE << "FD RD: " << fd << RESET << std::endl;
     int result = c->recvData();
     
     if (result == 0) {  // Request complete, switch to writing
@@ -279,7 +279,7 @@ void ServerManager::handleRead(int fd) {
 
 void ServerManager::handleWrite(int fd) {
     Client *c = _activeClients[fd];
-    std::cout << GREEN << "FD WR: " << fd << RESET << std::endl;
+    // std::cout << GREEN << "FD WR: " << fd << RESET << std::endl;
     
     if (c->sendData() < 0) {
         closeConnection(fd);
