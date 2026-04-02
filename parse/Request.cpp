@@ -274,6 +274,9 @@ void Request::parseRequestLine(std::string &line) {
         setError(405);
         return ;
     }
+    // if (uri.size() > 1)
+    //     uri = uri.substr(0, uri.find_last_of('/'));
+    std::cout << "uri is [" << uri << "]" << std::endl;
     size_t qpos = uri.find("?");
     if (qpos != std::string::npos) {
         query = uri.substr(qpos + 1);

@@ -85,18 +85,89 @@ void Response::serveStaticFile(std::string &filePath) {
 void Response::serveFolder(std::string &filePath) {
     std::string list;
 
-    list += "<html>\r\n";
-    list += "<head><title>Index of " + req.getPath() + "</title></head>\r\n";
-    list += "<body>";
-    list += "<h1>Index of " + req.getPath() + "</h1><hr><pre>";
+    std::string basePath = req.getPath();
+    if (basePath.empty() || basePath[basePath.size() - 1] != '/')
+        basePath += '/';
+
+    list += "<!DOCTYPE html>\n";
+    list += "<html lang=\"en\">\n";
+    list += "<head>\n";
+    list += "<meta charset=\"UTF-8\">\n";
+    list += "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n";
+    list += "<title>Index of " + req.getPath() + "</title>\n";
+
+    list += "<style>\n";
+    list += "body { font-family: Arial, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; padding:20px; }\n";
+    list += "h1 { font-size:22px; margin-bottom:10px; }\n";
+    list += ".container { max-width:900px; margin:auto; }\n";
+    list += "table { width:100%; border-collapse: collapse; margin-top:15px; }\n";
+    list += "th, td { padding:10px; text-align:left; }\n";
+    list += "th { border-bottom:1px solid #334155; color:#94a3b8; }\n";
+    list += "tr:hover { background:#1e293b; }\n";
+    list += "a { color:#38bdf8; text-decoration:none; }\n";
+    list += "a:hover { text-decoration:underline; }\n";
+    list += ".dir { color:#22c55e; }\n";
+    list += ".file { color:#e2e8f0; }\n";
+    list += ".footer { margin-top:20px; font-size:12px; color:#64748b; }\n";list += ".credits { margin-top:30px; padding-top:15px; border-top:1px solid #334155; display:flex; justify-content:space-around; }\n";
+    list += ".person { display:flex; align-items:center; gap:10px; }\n";
+    list += ".person img { width:40px; height:40px; border-radius:50%; object-fit:cover; border:2px solid #334155; }\n";
+    list += ".person a { color:#e2e8f0; font-size:14px; }\n";
+    list += ".person a:hover { color:#38bdf8; }\n";
+    list += "</style>\n";
+
+    list += "</head>\n";
+    list += "<body>\n";
+    list += "<div class=\"container\">\n";
+
+    list += "<h1>Index of " + req.getPath() + "</h1>\n";
+    list += "<table>\n";
+    list += "<tr><th>Name</th><th>Type</th></tr>\n";
+
     DIR* dir = opendir(filePath.c_str());
     struct dirent* entry;
     while ((entry = readdir(dir)) != NULL) {
-        list += "<a href=\"/" + req.getPath() + "/" + std::string(entry->d_name) +"\">" + std::string(entry->d_name) +"</a>\r\n";
+        std::string name = entry->d_name;
+        if (name == ".")
+            continue;
+        bool is_dir = (entry->d_type == DT_DIR);
+        if (is_dir)
+            name[name.size()] = 0;
+        list += "<tr>";
+        list += "<td><a href=\"" + basePath + name + "\" class=\"" + (is_dir ? "dir" : "file") + "\">";
+        list += (is_dir ? "📁 " : "📄 ") + name;
+        list += "</a></td>";
+        list += "<td>" + std::string(is_dir ? "Directory" : "File") + "</td>";
+        list += "</tr>\n";
     }
     closedir(dir);
-    list += "</pre><hr></body>\r\n";
-    list += "</html>";
+
+    list += "</table>\n";
+    list += "<div class=\"footer\">Webserv42 Directory Listing</div>\n";
+    list += "<div class=\"credits\">";
+
+
+    // Person 1
+    list += "<div class=\"person\">";
+    list += "<img src=\"https://cdn.intra.42.fr/users/806ad2f231069b86aff6a24a34070d1b/zalaksya.jpg\" alt=\"Zakaria Laksyar\">";
+    list += "<a href=\"https://profile.intra.42.fr/users/zalaksya\" target=\"_blank\">Zakaria Laksyar</a>";
+    list += "</div>";
+
+    // Person 2
+    list += "<div class=\"person\">";
+    list += "<img src=\"https://cdn.intra.42.fr/users/18424117af6a46097d9038978ac497ad/aessaadi.jpg\" alt=\"Ayoub Essaadi\">";
+    list += "<a href=\"https://profile.intra.42.fr/users/aessaadi\" target=\"_blank\">Ayoub Essaadi</a>";
+    list += "</div>";
+
+    // Person 3
+    list += "<div class=\"person\">";
+    list += "<img src=\"https://cdn.intra.42.fr/users/d5cb4fbe9f24c23572880177f3428ec0/amsaq.jpeg\" alt=\"Amine Msaq\">";
+    list += "<a href=\"https://profile.intra.42.fr/users/amsaq\" target=\"_blank\">Amine Msaq</a>";
+    list += "</div>";
+
+    list += "</div>";
+    list += "</div>\n";
+    list += "</body>\n";
+    list += "</html>\n";
 
     contentLength = list.size();
     contentType = "text/html";
