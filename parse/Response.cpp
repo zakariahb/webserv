@@ -266,36 +266,6 @@ public:
     std::map<std::string, std::string> map;
 };
 
-void fill_map(std::map<std::string, std::string> &map,
-              std::string &line, bool &eol, std::string &value)
-{
-    std::cout << "zakaria : " << line << std::endl;
-    if (line.empty())
-    {
-        if (eol)
-            value += '\n';
-        eol = true;
-        return;
-    }
-    if (eol)
-    {
-        value += line;
-        value += '\n';
-        return;
-    }
-    std::stringstream ss(line);
-    std::string str;
-    getline(ss, str, ';');
-    std::string first = str.substr(0, str.find(':'));
-    std::string second = str.substr(str.find(':') + 2, str.length() - (str.find(':')));
-    map.insert(std::make_pair(first, second));
-    while (getline(ss, str, ';'))
-    {
-        first = str.substr(1, str.find('=') - 1);
-        second = str.substr(str.find('=') + 2, (str.find_last_of('"') - str.find('=')) - 2);
-        map.insert(std::make_pair(first, second));
-    }
-}
 void parce_url_uncoded(std::ifstream &body)
 {
     Clien client;
@@ -309,17 +279,13 @@ void parce_url_uncoded(std::ifstream &body)
 }
 #include "map"
 
-void make_something(std::string &line, std::string &boundaary, bool &flag)
+void make_something(std::string &line, std::string &boundaary, bool &flag, std::map<std::string , std::string> &map)
 {
-    if (line == boundaary)
-        return ;
-    (void)boundaary;
     if (line == "\r"){
         flag = true;
         return ;
     }
-        std::cout << "\nziko\n";
-    std::map<std::string , std::string> map;
+    (void)boundaary;
     std::pair<std::string , std::string> pair;
     std::stringstream ss(line);
     std::string str;
@@ -329,19 +295,17 @@ void make_something(std::string &line, std::string &boundaary, bool &flag)
         {
             pair.first = str.substr(0, str.find(':'));
             pair.second = str.substr(str.find(':'), str.length() - str.find(':'));
-            std::cout << "pair.first : " << pair.first << std::endl;
-            std::cout << "pair.second : " << pair.second << std::endl;
+            // std::cout << "pair.first : " << pair.first << std::endl;
+            // std::cout << "pair.second : " << pair.second << std::endl;
         }
         else if (str.find('=') != std::string::npos)
         {
             pair.first = str.substr(0, str.find('='));
             pair.second = str.substr(str.find('='), str.length() - str.find('='));
-            std::cout << "pair.first : " << pair.first << std::endl;
-            std::cout << "pair.second : " << pair.second << std::endl;
+            // std::cout << "pair.first : " << pair.first << std::endl;
+            // std::cout << "pair.second : " << pair.second << std::endl;
         }
-        if (str == "\r")
-            break;
-        std::cout << "str : " << str << std::endl;
+        map.insert(pair);
     }
     
 
@@ -353,38 +317,38 @@ void parce_multipart(std::ifstream &body, std::string &boundary)
 {
     Clien client;
     bool flag = false;
-    std::map<std::string, std::string> map;
     std::string end(boundary + "--");
     std::string line;
     std::string value;
+    std::map<std::string , std::string> map;
     std::getline(body, line, '\n');
     // std::cout << "line : " << line << std::endl;
     while (std::getline(body, line, '\n'))
     {
         if (line == end)
             break;
-        make_something(line, boundary,flag);
+        if (line == boundary)
+        {
+            std::cout << "\nhhhhhhhhhh\n";
+            flag = false;
+            // std::map<std::string, std::string>::iterator it = 
+            if (map.find("filename") != map.end())
+            {
+                std::cout << map.at("filname") << std::endl;
+            }
+            if (map.find("name") != map.end())
+            {
+                std::cout << map.at("name") << std::endl;
+            }
+            continue;
+        }
+        if (flag)
+        {
+            value += line;
+            value += '\n';
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        }
+        make_something(line, boundary,flag, map);
       
     }
 }
@@ -442,8 +406,9 @@ void Response::servePost(std::string &filePath)
     }
     std::ifstream in(req.getBodyPath().c_str());
     std::string content = req.getHeader("content-type");
-    if (content.empty())
-        content = "application/x-www-form-urlencoded";
+    // if (content.empty())
+    //     content = "application/x-www-form-urlencoded";
+    // std::cout << "content : " << content << std::endl;
     if (content == "application/x-www-form-urlencoded") {
         parce_url_uncoded(in);
         return ;
