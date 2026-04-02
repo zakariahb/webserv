@@ -89,39 +89,39 @@ void Response::serveFolder(std::string &filePath) {
     if (basePath.empty() || basePath[basePath.size() - 1] != '/')
         basePath += '/';
 
-    list += "<!DOCTYPE html>\n";
-    list += "<html lang=\"en\">\n";
-    list += "<head>\n";
-    list += "<meta charset=\"UTF-8\">\n";
-    list += "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n";
-    list += "<title>Index of " + req.getPath() + "</title>\n";
+    list += "<!DOCTYPE html>\r\n";
+    list += "<html lang=\"en\">\r\n";
+    list += "<head>\r\n";
+    list += "<meta charset=\"UTF-8\">\r\n";
+    list += "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n";
+    list += "<title>Index of " + req.getPath() + "</title>\r\n";
 
-    list += "<style>\n";
-    list += "body { font-family: Arial, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; padding:20px; }\n";
-    list += "h1 { font-size:22px; margin-bottom:10px; }\n";
-    list += ".container { max-width:900px; margin:auto; }\n";
-    list += "table { width:100%; border-collapse: collapse; margin-top:15px; }\n";
-    list += "th, td { padding:10px; text-align:left; }\n";
-    list += "th { border-bottom:1px solid #334155; color:#94a3b8; }\n";
-    list += "tr:hover { background:#1e293b; }\n";
-    list += "a { color:#38bdf8; text-decoration:none; }\n";
-    list += "a:hover { text-decoration:underline; }\n";
-    list += ".dir { color:#22c55e; }\n";
-    list += ".file { color:#e2e8f0; }\n";
-    list += ".footer { margin-top:20px; font-size:12px; color:#64748b; }\n";list += ".credits { margin-top:30px; padding-top:15px; border-top:1px solid #334155; display:flex; justify-content:space-around; }\n";
-    list += ".person { display:flex; align-items:center; gap:10px; }\n";
-    list += ".person img { width:40px; height:40px; border-radius:50%; object-fit:cover; border:2px solid #334155; }\n";
-    list += ".person a { color:#e2e8f0; font-size:14px; }\n";
-    list += ".person a:hover { color:#38bdf8; }\n";
-    list += "</style>\n";
+    list += "<style>\r\n";
+    list += "body { font-family: Arial, sans-serif; background:#0f172a; color:#e2e8f0; margin:0; padding:20px; }\r\n";
+    list += "h1 { font-size:22px; margin-bottom:10px; }\r\n";
+    list += ".container { max-width:900px; margin:auto; }\r\n";
+    list += "table { width:100%; border-collapse: collapse; margin-top:15px; }\r\n";
+    list += "th, td { padding:10px; text-align:left; }\r\n";
+    list += "th { border-bottom:1px solid #334155; color:#94a3b8; }\r\n";
+    list += "tr:hover { background:#1e293b; }\r\n";
+    list += "a { color:#38bdf8; text-decoration:none; }\r\n";
+    list += "a:hover { text-decoration:underline; }\r\n";
+    list += ".dir { color:#22c55e; }\r\n";
+    list += ".file { color:#e2e8f0; }\r\n";
+    list += ".footer { margin-top:20px; font-size:12px; color:#64748b; }\r\n";list += ".credits { margin-top:30px; padding-top:15px; border-top:1px solid #334155; display:flex; justify-content:space-around; }\r\n";
+    list += ".person { display:flex; align-items:center; gap:10px; }\r\n";
+    list += ".person img { width:40px; height:40px; border-radius:50%; object-fit:cover; border:2px solid #334155; }\r\n";
+    list += ".person a { color:#e2e8f0; font-size:14px; }\r\n";
+    list += ".person a:hover { color:#38bdf8; }\r\n";
+    list += "</style>\r\n";
 
-    list += "</head>\n";
-    list += "<body>\n";
-    list += "<div class=\"container\">\n";
+    list += "</head>\r\n";
+    list += "<body>\r\n";
+    list += "<div class=\"container\">\r\n";
 
-    list += "<h1>Index of " + req.getPath() + "</h1>\n";
-    list += "<table>\n";
-    list += "<tr><th>Name</th><th>Type</th></tr>\n";
+    list += "<h1>Index of " + req.getPath() + "</h1>\r\n";
+    list += "<table>\r\n";
+    list += "<tr><th>Name</th><th>Type</th></tr>\r\n";
 
     DIR* dir = opendir(filePath.c_str());
     struct dirent* entry;
@@ -137,12 +137,12 @@ void Response::serveFolder(std::string &filePath) {
         list += (is_dir ? "📁 " : "📄 ") + name;
         list += "</a></td>";
         list += "<td>" + std::string(is_dir ? "Directory" : "File") + "</td>";
-        list += "</tr>\n";
+        list += "</tr>\r\n";
     }
     closedir(dir);
 
-    list += "</table>\n";
-    list += "<div class=\"footer\">Webserv42 Directory Listing</div>\n";
+    list += "</table>\r\n";
+    list += "<div class=\"footer\">Webserv42 Directory Listing</div>\r\n";
     list += "<div class=\"credits\">";
 
 
@@ -165,9 +165,9 @@ void Response::serveFolder(std::string &filePath) {
     list += "</div>";
 
     list += "</div>";
-    list += "</div>\n";
-    list += "</body>\n";
-    list += "</html>\n";
+    list += "</div>\r\n";
+    list += "</body>\r\n";
+    list += "</html>\r\n";
 
     contentLength = list.size();
     contentType = "text/html";
