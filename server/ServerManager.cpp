@@ -48,13 +48,16 @@ void ServerManager::run() {
 
         for (size_t i = 0; i < _pollSet.size(); ++i) {
             if (_pollSet[i].revents & POLLIN) {
+                std::cout << MAGENTA << "POLLIN" << RESET << std::endl;
                 if (_listeners.count(_pollSet[i].fd))
                     acceptConnection(_pollSet[i].fd);
                 else
                     handleRead(_pollSet[i].fd);
             }
-            if (_pollSet[i].revents & POLLOUT)
+            if (_pollSet[i].revents & POLLOUT) {
+                std::cout << MAGENTA << "POLLOUT" << RESET << std::endl;
                 handleWrite(_pollSet[i].fd);
+            }
         }
     }
 }
@@ -283,7 +286,7 @@ void ServerManager::handleWrite(int fd) {
         return;
     }
     
-    if (c->getWriteBuffer().empty()) {
+    if (c->getWriteBuffer().empty() && !c->getRes().hasFilePending()) {
         closeConnection(fd);  // HTTP/1.0: close after sending
     }
 }

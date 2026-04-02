@@ -6,7 +6,7 @@
 /*   By: aessaadi <aessaadi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 15:53:20 by aessaadi          #+#    #+#             */
-/*   Updated: 2026/03/31 20:02:31 by aessaadi         ###   ########.fr       */
+/*   Updated: 2026/04/01 19:06:24 by aessaadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@ class Response {
     std::string fileToServe;
     bool isDir;
     bool isCGI;
+    std::ifstream* _fileStream;
+    size_t _fileRemaining;
   public:
     Response(Request &req, ClientContext& ctx, std::vector<char> &wbuff);
     bool validatePath();
@@ -44,6 +46,9 @@ class Response {
     // std::string getContent() const;
     int getStatusCode() const;
     std::string getMimeType(const std::string& path);
+    const Request getReq() const;
+    bool hasFilePending() const;
+    void streamNextChunk();
     ~Response();
 };
 

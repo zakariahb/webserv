@@ -87,12 +87,14 @@ int Client::recvData()
 
 int Client::sendData()
 {
+    if (_writeBuffer.empty() && res.hasFilePending())
+        res.streamNextChunk();
     if (_writeBuffer.empty()) return 0;
     int bytesSent = send(_clientFd, &_writeBuffer[0], _writeBuffer.size(), 0);
     if (bytesSent > 0)
     {
         _writeBuffer.erase(_writeBuffer.begin(), _writeBuffer.begin() + bytesSent);
-        if (_writeBuffer.empty() && _status == REQUEST_DONE)
+        if (_writeBuffer.empty() && !res.hasFilePending() && _status == REQUEST_DONE)
         {
              _isResponseReady = false;
              _status = REQUEST_INCOMPLETE;
@@ -161,4 +163,8 @@ void Client::setStatus(RequestStatus s)
 const ServerConfig &Client::getConfig() const
 {
     return _configs[0];
+}
+
+const Response& Client::getRes() const {
+    return res;
 }
