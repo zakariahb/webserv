@@ -34,8 +34,10 @@ void ClientContext::resolve(Request &req) {
     // Step 3: Resolve file path
     if (location) {
         // location->print();
-        resolvedPath = location->getRoot() + path;
-
+        std::string relative = path.substr(location->getPath().size());
+        if (relative.empty() || relative[0] != '/')
+            relative = "/" + relative;
+        resolvedPath = location->getRoot() + relative;
         // std::cout << "resolving method allowance ..." << std::endl;
         std::string methods[4];
         methods[0] = "NONE";

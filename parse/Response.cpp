@@ -30,7 +30,8 @@ void Response::serve() {
         serveDelete(fileToServe);
     else if (req.getMethod() == Method::GET_)
         serveGet(fileToServe);
-    // std::cout << content.str();
+
+    
 }
 
 void Response::setContentLength(std::string &path) {
@@ -61,6 +62,7 @@ void Response::serveGet(std::string &filePath) {
         serveCGI(filePath);
     else
         serveStaticFile(filePath);
+    
 }
 
 void Response::serveCGI(std::string &filePath) {
@@ -178,20 +180,29 @@ void Response::serveFolder(std::string &filePath) {
 
 }
 
+std::string Response::buildResponse() {
+    std::stringstream content;
+    content << status_code << " " << statusPair()[status_code] << "\r\n";
+    std::string str = content.str();
+    return str;
+}
+
 void Response::serveDelete(std::string &filePath) {
     if (isDir) {
         // explore all subfolders and delete them
     } else if (isCGI) {
         // send as post request to cgi maybe and add delete to form
     } else {
-        // if (std::remove(filePath.c_str()) == 0) {
-        // remove the file
-        // }
+        if (std::remove(filePath.c_str()) == 0) {
+            status_code = 204;
+        } else {
+            status_code = errno == EACCES ? 403 : 404;
+        }
     }
     (void)filePath;
 }
 
-void Response::serveHeader() {
+std::map<int, std::string> Response::statusPair() {
     std::map<int, std::string> status;
 
     status.insert(std::pair<int, std::string>(200, "OK"));
@@ -215,6 +226,10 @@ void Response::serveHeader() {
     status.insert(std::pair<int, std::string>(502, "Bad Gateway")); // 
     status.insert(std::pair<int, std::string>(503, "Service Unavailable"));
     status.insert(std::pair<int, std::string>(505, "HTTP Version Not Supported"));
+    return status;
+}
+void Response::serveHeader() {
+    
 
     std::time_t t = std::time(NULL);
     std::tm* tm_struct = std::gmtime(&t);
@@ -223,7 +238,7 @@ void Response::serveHeader() {
     std::strftime(buffer, sizeof(buffer), "%a, %d %b %Y %H:%M:%S GMT", tm_struct);
     std::string dt(buffer);
     std::stringstream content;
-    content << "HTTP/1.0 " << status_code << " " << status[status_code] << "\r\n";
+    content << "HTTP/1.0 " << status_code << " " << statusPair()[status_code] << "\r\n";
     content << "Server: WebServ/42\r\n";
     content << "Date: " << dt << "\r\n";
     content << "Content-Type: " << contentType << "\r\n";
@@ -261,13 +276,15 @@ bool Response::validatePath() {
                     break ;
                 }
             }
-        }
-        else {
+        } else {
             isDir = true;
         }
     }
     else if (!S_ISREG(sb.st_mode))
         status_code = 403;
+    std::cout << "FILE TO SERVER is [" << fileToServe << "] isGCI ? " << (ctx.getLocation()->getCgiExtensions().size() != 0) << std::endl;
+    // if (ctx.getLocation().getCGIPath() != "" && fileToServe.find(ctx.getLocation().getCGIPath()) == 0)
+    //     isCGI = true;
     return status_code == 200;
     
 }

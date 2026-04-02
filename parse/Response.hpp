@@ -31,6 +31,8 @@ class Response {
     size_t _fileRemaining;
   public:
     Response(Request &req, ClientContext& ctx, std::vector<char> &wbuff);
+    static std::map<int, std::string> statusPair();
+    std::string buildResponse();
     bool validatePath();
     void serve();
     void serveGet(std::string &filePath);
