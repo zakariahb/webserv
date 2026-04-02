@@ -389,9 +389,10 @@ void Response::servePost(std::string &filePath)
     {
         std::cout << "line : " << line << std::endl;
     }
-    // exit(1);
 
     std::string content = req.getHeader("content-type");
+    if (content.empty())
+        content = "application/x-www-form-urlencoded";
     if (content == "application/x-www-form-urlencoded") {
         parce_url_uncoded(in);
         return ;

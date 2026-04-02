@@ -328,5 +328,5 @@ const std::string Request::getHeader(std::string key) const {
     {
         return it->second;
     }
-    return NULL;
+    return "";
 }
