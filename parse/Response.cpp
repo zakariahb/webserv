@@ -92,7 +92,7 @@ void Response::serveFolder(std::string &filePath) {
     DIR* dir = opendir(filePath.c_str());
     struct dirent* entry;
     while ((entry = readdir(dir)) != NULL) {
-        list += "<a href=\"/" + std::string(entry->d_name) +"\">" + std::string(entry->d_name) +"</a>\r\n";
+        list += "<a href=\"/" + req.getPath() + "/" + std::string(entry->d_name) +"\">" + std::string(entry->d_name) +"</a>\r\n";
     }
     closedir(dir);
     list += "</pre><hr></body>\r\n";
@@ -108,6 +108,15 @@ void Response::serveFolder(std::string &filePath) {
 }
 
 void Response::serveDelete(std::string &filePath) {
+    if (isDir) {
+        // explore all subfolders and delete them
+    } else if (isCGI) {
+        // send as post request to cgi maybe and add delete to form
+    } else {
+        // if (std::remove(filePath.c_str()) == 0) {
+        // remove the file
+        // }
+    }
     (void)filePath;
 }
 
