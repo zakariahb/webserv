@@ -297,7 +297,9 @@ void Response::serveError() {
     std::map<int, std::string> errorPages = ctx.getConfig()->getErrorPages_();
     std::map<int, std::string>::const_iterator it = errorPages.find(status_code);
     if (it != errorPages.end()) {
-        // const std::string& resp = it->second;
+        // check if the error page is a file or a string based on second pair (first: isString, second: content or path)
+        // if it's a file, we need to read it and serve it
+        // else already implemented
         wbuff.insert(wbuff.end(), it->second.begin(), it->second.end());
     }
     wbuff.insert(wbuff.end(), "\r\n", "\r\n");
@@ -353,7 +355,6 @@ std::string Response::getMimeType(const std::string& path) {
             return MIME_TABLE[i].mime;
     return "application/octet-stream";
 }
-
 
 
 bool Response::hasFilePending() const {
