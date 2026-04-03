@@ -180,7 +180,7 @@ void Response::serveFolder(std::string &filePath) {
 
 }
 
-std::string Response::buildResponse() {
+std::string Response::buildPlainResponse() {
     std::stringstream content;
     content << status_code << " " << statusPair()[status_code] << "\r\n";
     std::string str = content.str();
@@ -199,6 +199,16 @@ void Response::serveDelete(std::string &filePath) {
             status_code = errno == EACCES ? 403 : 404;
         }
     }
+    
+    if (status_code >= 400) {
+        setContentLength();
+        serveHeader();
+        serveError();
+    }
+        // show normal error pages
+        // else if isCGI
+        // else if not 200 show buildPlainResponse
+        // else show no
     (void)filePath;
 }
 
@@ -230,7 +240,6 @@ std::map<int, std::string> Response::statusPair() {
 }
 void Response::serveHeader() {
     
-
     std::time_t t = std::time(NULL);
     std::tm* tm_struct = std::gmtime(&t);
 
@@ -267,8 +276,8 @@ bool Response::validatePath() {
     if (stat(fileToServe.c_str(), &sb) == -1)
         status_code = errno == EACCES ? 403 : 404;
     else if (S_ISDIR(sb.st_mode)) {
-        if (ctx.getConfig()->getAutoindex() == false) {
-            for (size_t i = 0; i < ctx.getConfig()->getIndex().size(); i++)
+        if (ctx.getLocation()->isAutoindex() == false) {
+            for (size_t i = 0; i < ctx.getLocation()->getIndex().size(); i++)
             {
                 std::cout << "trying " << (fileToServe + ctx.getConfig()->getIndex()[i]) << std::endl;
                 if (stat((fileToServe + "/" + ctx.getConfig()->getIndex()[i]).c_str(), &sb) == 0 && S_ISREG(sb.st_mode)) {

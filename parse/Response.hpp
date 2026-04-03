@@ -6,7 +6,7 @@
 /*   By: aessaadi <aessaadi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 15:53:20 by aessaadi          #+#    #+#             */
-/*   Updated: 2026/04/01 19:06:24 by aessaadi         ###   ########.fr       */
+/*   Updated: 2026/04/03 10:40:46 by aessaadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ class Response {
   public:
     Response(Request &req, ClientContext& ctx, std::vector<char> &wbuff);
     static std::map<int, std::string> statusPair();
-    std::string buildResponse();
+    std::string buildPlainResponse();
     bool validatePath();
     void serve();
     void serveGet(std::string &filePath);
