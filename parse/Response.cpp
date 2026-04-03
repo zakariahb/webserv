@@ -62,7 +62,6 @@ void Response::serveGet(std::string &filePath) {
         serveCGI(filePath);
     else
         serveStaticFile(filePath);
-    
 }
 
 void Response::serveCGI(std::string &filePath) {
@@ -90,6 +89,15 @@ void Response::serveFolder(std::string &filePath) {
     std::string basePath = req.getPath();
     if (basePath.empty() || basePath[basePath.size() - 1] != '/')
         basePath += '/';
+
+    DIR* dir = opendir(filePath.c_str());
+    if (!dir) {
+        status_code = errno == EACCES ? 403 : 404;
+        setContentLength();
+        serveHeader();
+        serveError();
+        return ;
+    }
 
     list += "<!DOCTYPE html>\r\n";
     list += "<html lang=\"en\">\r\n";
@@ -125,15 +133,13 @@ void Response::serveFolder(std::string &filePath) {
     list += "<table>\r\n";
     list += "<tr><th>Name</th><th>Type</th></tr>\r\n";
 
-    DIR* dir = opendir(filePath.c_str());
     struct dirent* entry;
     while ((entry = readdir(dir)) != NULL) {
         std::string name = entry->d_name;
         if (name == ".")
             continue;
         bool is_dir = (entry->d_type == DT_DIR);
-        if (is_dir)
-            name[name.size()] = 0;
+
         list += "<tr>";
         list += "<td><a href=\"" + basePath + name + "\" class=\"" + (is_dir ? "dir" : "file") + "\">";
         list += (is_dir ? "📁 " : "📄 ") + name;
@@ -187,29 +193,57 @@ std::string Response::buildPlainResponse() {
     return str;
 }
 
-void Response::serveDelete(std::string &filePath) {
-    if (isDir) {
-        // explore all subfolders and delete them
-    } else if (isCGI) {
-        // send as post request to cgi maybe and add delete to form
-    } else {
-        if (std::remove(filePath.c_str()) == 0) {
-            status_code = 204;
-        } else {
-            status_code = errno == EACCES ? 403 : 404;
-        }
+void Response::deleteFile(const std::string &filePath) {
+    if (remove(filePath.c_str()) == -1)
+        status_code = errno == EACCES ? 403 : 500;
+    else
+        status_code = 204;
+}
+
+void Response::deleteDirectory(const std::string &dirPath) {
+    DIR *dir = opendir(dirPath.c_str());
+    if (!dir) { status_code = 403; return; }
+
+    struct dirent *entry;
+    while ((entry = readdir(dir)) != NULL) {
+        std::string name = entry->d_name;
+        if (name == "." || name == "..")
+            continue;
+        std::string full = dirPath + "/" + name;
+        struct stat sb;
+        if (stat(full.c_str(), &sb) == 0 && S_ISDIR(sb.st_mode))
+            deleteDirectory(full);
+        else
+            remove(full.c_str());
     }
+    closedir(dir);
+    if (rmdir(dirPath.c_str()) == -1)
+        status_code = 500;
+    else
+        status_code = 204;
+}
+
+void Response::serveDelete(std::string &filePath) {
+    struct stat sb;
+    if (stat(filePath.c_str(), &sb) == -1) {
+        status_code = 404;
+        return;
+    }
+    if (S_ISDIR(sb.st_mode))
+        deleteDirectory(filePath);
+    else
+        deleteFile(filePath);
     
     if (status_code >= 400) {
         setContentLength();
         serveHeader();
         serveError();
+    } else if (status_code >= 200 && status_code < 300) {
+        std::string response = buildPlainResponse();
+        contentLength = response.size();
+        serveHeader();
+        wbuff.insert(wbuff.end(), response.begin(), response.end());
     }
-        // show normal error pages
-        // else if isCGI
-        // else if not 200 show buildPlainResponse
-        // else show no
-    (void)filePath;
 }
 
 std::map<int, std::string> Response::statusPair() {
@@ -238,6 +272,7 @@ std::map<int, std::string> Response::statusPair() {
     status.insert(std::pair<int, std::string>(505, "HTTP Version Not Supported"));
     return status;
 }
+
 void Response::serveHeader() {
     
     std::time_t t = std::time(NULL);
@@ -276,26 +311,25 @@ bool Response::validatePath() {
     if (stat(fileToServe.c_str(), &sb) == -1)
         status_code = errno == EACCES ? 403 : 404;
     else if (S_ISDIR(sb.st_mode)) {
-        if (ctx.getLocation()->isAutoindex() == false) {
-            for (size_t i = 0; i < ctx.getLocation()->getIndex().size(); i++)
-            {
-                std::cout << "trying " << (fileToServe + ctx.getConfig()->getIndex()[i]) << std::endl;
-                if (stat((fileToServe + "/" + ctx.getConfig()->getIndex()[i]).c_str(), &sb) == 0 && S_ISREG(sb.st_mode)) {
-                    fileToServe += "/" + ctx.getConfig()->getIndex()[i];
-                    break ;
-                }
+        for (size_t i = 0; i < ctx.getLocation()->getIndex().size(); i++)
+        {
+            std::cout << "trying " << (fileToServe + ctx.getLocation()->getIndex()[i]) << std::endl;
+            if (stat((fileToServe + "/" + ctx.getLocation()->getIndex()[i]).c_str(), &sb) == 0 && S_ISREG(sb.st_mode)) {
+                fileToServe += "/" + ctx.getLocation()->getIndex()[i];
+                std::cout << GREEN << "Index file to serve is " << fileToServe << RESET << std::endl;
+                return true;
             }
-        } else {
-            isDir = true;
         }
-    }
-    else if (!S_ISREG(sb.st_mode))
+        if (ctx.getLocation()->isAutoindex() == true) {
+            isDir = true;
+            return true;
+        } else
+            status_code = 403;
+    } else if (S_ISREG(sb.st_mode)) {
+        return true;
+    } else
         status_code = 403;
-    std::cout << "FILE TO SERVER is [" << fileToServe << "] isGCI ? " << (ctx.getLocation()->getCgiExtensions().size() != 0) << std::endl;
-    // if (ctx.getLocation().getCGIPath() != "" && fileToServe.find(ctx.getLocation().getCGIPath()) == 0)
-    //     isCGI = true;
-    return status_code == 200;
-    
+    return false;
 }
 
 Response::~Response() {

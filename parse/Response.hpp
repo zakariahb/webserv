@@ -51,6 +51,8 @@ class Response {
     const Request getReq() const;
     bool hasFilePending() const;
     void streamNextChunk();
+    void deleteFile(const std::string &filePath);
+    void deleteDirectory(const std::string &dirPath);
     ~Response();
 };
 
