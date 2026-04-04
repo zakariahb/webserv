@@ -9,6 +9,15 @@ Response::Response(Request &req, ClientContext &ctx, std::vector<char> &wbuff)
 void Response::serve() {
 
     // std::cout << "status code " << status_code << std::endl;
+    if (ctx.getLocation()->isRedirect()) {
+        status_code = ctx.getLocation()->getRedirect().first;
+        std::string response = buildPlainResponse();
+        contentLength = response.size();
+        std::cout << "Redirect " << status_code <<  " ["<< ctx.getLocation()->getRedirect().second <<"]" << std::endl;
+        serveHeader();
+        wbuff.insert(wbuff.end(), response.begin(), response.end());
+        return ;
+    }
     if (req.getErrorCode() != 0) {
         status_code = req.getErrorCode();
         std::cout << MAGENTA << "serving Response ===>" << status_code << RESET << std::endl;
@@ -296,7 +305,10 @@ void Response::serveHeader() {
     content << "Date: " << dt << "\r\n";
     content << "Content-Type: " << contentType << "\r\n";
     content << "Content-Length: " << contentLength << "\r\n";
+    if (ctx.getLocation()->isRedirect())
+        content << "Location: " << ctx.getLocation()->getRedirect().second << "\r\n";
     content << "Connection: close\r\n\r\n";
+
     std::string str = content.str();
     wbuff.insert(wbuff.end(), str.begin(), str.end());
 

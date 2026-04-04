@@ -41,6 +41,7 @@ public:
     void setUploadEnabled(bool u);
     void setUploadPath(const std::string &p);
     void setRedirect(int code, const std::string &url);
+    bool isRedirect() const;
     void addCgiExtension(const std::string &ext, const std::string &bin);
     bool hasCgiExtension(const std::string &ext) const;
     void inheritFromServer(const ServerConfig &server);

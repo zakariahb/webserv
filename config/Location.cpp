@@ -37,7 +37,7 @@ void Location::setUploadPath(const std::string &p) { if(upload_path_set) throw s
 void Location::setRedirect(int code, const std::string &url) { redirect_set=true; redirect.first=code; redirect.second=url; }
 void Location::addCgiExtension(const std::string &ext, const std::string &bin) { cgi_extensions[ext]=bin; }
 bool Location::hasCgiExtension(const std::string &ext) const { return cgi_extensions.find(ext)!=cgi_extensions.end(); }
-
+bool Location::isRedirect() const { return redirect_set; }
 void Location::inheritFromServer(const ServerConfig &server)
 {
     if(!root_set) root = server.getRoot();
