@@ -156,7 +156,7 @@ void Response::serveFolder(std::string &filePath) {
 
     // Person 1
     list += "<div class=\"person\">";
-    list += "<img src=\"https://cdn.intra.42.fr/users/806ad2f231069b86aff6a24a34070d1b/zalaksya.jpg\" alt=\"Zakaria Laksyar\">";
+    list += "<img src=\"https://cdn.intra.42.fr/usrers/806ad2f231069b86aff6a24a34070d1b/zalaksya.jpg\" alt=\"Zakaria Laksyar\">";
     list += "<a href=\"https://profile.intra.42.fr/users/zalaksya\" target=\"_blank\">Zakaria Laksyar</a>";
     list += "</div>";
 
@@ -245,6 +245,15 @@ void Response::serveDelete(std::string &filePath) {
         wbuff.insert(wbuff.end(), response.begin(), response.end());
     }
 }
+
+/*
+// show error
+status_code = 403;
+setContentLength();
+serveHeader();
+serveError();
+return ;
+*/
 
 std::map<int, std::string> Response::statusPair() {
     std::map<int, std::string> status;
@@ -421,25 +430,18 @@ std::string trimBothEndsMulti(const std::string &str)
     size_t end = str.length();
 
     while (start < end && isTarget(str[start]))
-    {
         start++;
-    }
-
     while (end > start && isTarget(str[end - 1]))
-    {
         end--;
-    }
-
     return str.substr(start, end - start);
 }
 
-void fill_map(std::string &line, std::string &boundary, bool &flag, std::map<std::string, std::string> &map)
+void fill_map(std::string &line, bool &flag, std::map<std::string, std::string> &map)
 {
     if (line == "\r"){
         flag = true;
         return ;
     }
-    (void)boundary;
     std::pair<std::string , std::string> pair;
 
     std::stringstream ss(line);
@@ -484,11 +486,13 @@ std::string getName()
     std::string name(intToString(datetime.tm_hour) + ':' + intToString(datetime.tm_min) + ':' + intToString(datetime.tm_sec));
     return name;
 }
-void execute(std::map<std::string, std::string> &map, std::string &value)
+void execute(std::map<std::string, std::string> &map, std::string &value, bool &isUpload, std::string &path)
 {
     if (map.find("filename") != map.end())
     {
-        std::ofstream infile((map["filename"] + getName()).c_str());
+        if (!isUpload)
+            return ;
+        std::ofstream infile((path + '/'+ map["filename"]).c_str());
         infile << value;
     }
     else if (map.find("name") != map.end())
@@ -497,7 +501,7 @@ void execute(std::map<std::string, std::string> &map, std::string &value)
         // add to the clinet map
     }
 }
-void parce_multipart(std::ifstream &body, std::string &boundary)
+void parce_multipart(std::ifstream &body, std::string &boundary, bool &isUpload, std::string &path)
 {
 
     Clien client;
@@ -513,12 +517,12 @@ void parce_multipart(std::ifstream &body, std::string &boundary)
     while (std::getline(body, line, '\n'))
     {
         if (line == end){
-            execute(map, value);
+            execute(map, value, isUpload,path);
             break;
         }
         if (line == boundary )
         {
-            execute(map, value);
+            execute(map, value, isUpload,path);
             flag = false;
             map.clear();
             value.clear();
@@ -530,7 +534,7 @@ void parce_multipart(std::ifstream &body, std::string &boundary)
             value += '\n';
             continue;
         }
-        fill_map(line, boundary, flag, map);
+        fill_map(line, flag, map);
     }
 }
 
@@ -566,7 +570,8 @@ void Response::servePost(std::string &filePath)
     // req.showData();
     std::string boundary;
     (void)filePath;
-    std::ifstream on(req.getBodyPath().c_str());
+    bool isUpload = ctx.getLocation()->isUploadEnabled();
+    std::string path = ctx.getLocation()->getUploadPath();
     std::ifstream in(req.getBodyPath().c_str());
     std::string content = req.getHeader("content-type");
     if (content == "application/x-www-form-urlencoded") {
@@ -578,9 +583,10 @@ void Response::servePost(std::string &filePath)
         return ;
     }
     else if (!check_multipart(content, boundary)) {
-        parce_multipart(in, boundary);
+        parce_multipart(in, boundary, isUpload, path);
         return ;
     }
+    std::cout << RED "no content provided \n";
 }
 /* ************************************************************************** */
 /*                                                                            */

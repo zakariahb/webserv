@@ -1,4 +1,4 @@
-POST / HTTP/1.0
+POST www/uploads HTTP/1.0
 Content-Type: multipart/form-data; boundary=------WebKitFormBoundary7MA4YWxkTrZu0gW
 Content-Length: 317
 
