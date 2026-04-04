@@ -41,6 +41,7 @@ struct State {
 
 
 #include <iostream>
+#include <sys/wait.h>
 #include <string>
 #include <vector>
 #include <map>

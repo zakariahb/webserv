@@ -409,16 +409,39 @@ void parce_url_uncoded(std::ifstream &body)
         client.map.insert(std::make_pair(first, second));
     }
 }
-#include "map"
 
-void make_something(std::string &line, std::string &boundaary, bool &flag, std::map<std::string , std::string> &map)
+bool isTarget(char c)
+{
+    return c == '=' || c == '"' || c == ' ';
+}
+
+std::string trimBothEndsMulti(const std::string &str)
+{
+    size_t start = 0;
+    size_t end = str.length();
+
+    while (start < end && isTarget(str[start]))
+    {
+        start++;
+    }
+
+    while (end > start && isTarget(str[end - 1]))
+    {
+        end--;
+    }
+
+    return str.substr(start, end - start);
+}
+
+void fill_map(std::string &line, std::string &boundary, bool &flag, std::map<std::string, std::string> &map)
 {
     if (line == "\r"){
         flag = true;
         return ;
     }
-    (void)boundaary;
+    (void)boundary;
     std::pair<std::string , std::string> pair;
+
     std::stringstream ss(line);
     std::string str;
     while (std::getline(ss, str, ';'))
@@ -426,62 +449,25 @@ void make_something(std::string &line, std::string &boundaary, bool &flag, std::
         if (str.find(':') != std::string::npos)
         {
             pair.first = str.substr(0, str.find(':'));
-            pair.second = str.substr(str.find(':'), str.length() - str.find(':'));
-            // std::cout << "pair.first : " << pair.first << std::endl;
-            // std::cout << "pair.second : " << pair.second << std::endl;
+            pair.second = str.substr(str.find(':') + 1, str.length() - str.find(':') - 1);
+            pair.first = trimBothEndsMulti(pair.first);
+            pair.second = trimBothEndsMulti(pair.second);
         }
         else if (str.find('=') != std::string::npos)
         {
             pair.first = str.substr(0, str.find('='));
-            pair.second = str.substr(str.find('='), str.length() - str.find('='));
-            // std::cout << "pair.first : " << pair.first << std::endl;
-            // std::cout << "pair.second : " << pair.second << std::endl;
+            pair.second = str.substr(str.find('=') + 1, str.length() - str.find('=') - 2);
+            pair.first = trimBothEndsMulti(pair.first);
+            pair.second = trimBothEndsMulti(pair.second);
         }
         map.insert(pair);
     }
-    
-
-
-
 }
-
-void parce_multipart(std::ifstream &body, std::string &boundary)
+void printMap(const std::map<std::string, std::string> &map)
 {
-    Clien client;
-    bool flag = false;
-    std::string end(boundary + "--");
-    std::string line;
-    std::string value;
-    std::map<std::string , std::string> map;
-    std::getline(body, line, '\n');
-    // std::cout << "line : " << line << std::endl;
-    while (std::getline(body, line, '\n'))
+    for (std::map<std::string, std::string>::const_iterator pair = map.begin(); pair != map.end(); ++pair)
     {
-        if (line == end)
-            break;
-        if (line == boundary)
-        {
-            std::cout << "\nhhhhhhhhhh\n";
-            flag = false;
-            // std::map<std::string, std::string>::iterator it = 
-            if (map.find("filename") != map.end())
-            {
-                std::cout << map.at("filname") << std::endl;
-            }
-            if (map.find("name") != map.end())
-            {
-                std::cout << map.at("name") << std::endl;
-            }
-            continue;
-        }
-        if (flag)
-        {
-            value += line;
-            value += '\n';
-
-        }
-        make_something(line, boundary,flag, map);
-      
+        std::cout << pair->first << " : " << pair->second << std::endl;
     }
 }
 std::string intToString(int number)
@@ -490,6 +476,7 @@ std::string intToString(int number)
     ss << number;
     return ss.str();
 }
+
 std::string getName()
 {
     time_t timestamp = time(NULL);
@@ -497,6 +484,56 @@ std::string getName()
     std::string name(intToString(datetime.tm_hour) + ':' + intToString(datetime.tm_min) + ':' + intToString(datetime.tm_sec));
     return name;
 }
+void execute(std::map<std::string, std::string> &map, std::string &value)
+{
+    if (map.find("filename") != map.end())
+    {
+        std::ofstream infile((map["filename"] + getName()).c_str());
+        infile << value;
+    }
+    else if (map.find("name") != map.end())
+    {
+        std::cout << "name : " << map.at("name") << std::endl;
+        // add to the clinet map
+    }
+}
+void parce_multipart(std::ifstream &body, std::string &boundary)
+{
+
+    Clien client;
+    bool flag = false;
+    std::string line;
+    std::string value;
+    std::map<std::string , std::string> map;
+    std::getline(body, line, '\n');
+    
+    std::string end = boundary;
+    end = end.erase(end.length() - 1);
+    end += "--\r";
+    while (std::getline(body, line, '\n'))
+    {
+        if (line == end){
+            execute(map, value);
+            break;
+        }
+        if (line == boundary )
+        {
+            execute(map, value);
+            flag = false;
+            map.clear();
+            value.clear();
+            continue;
+        }
+        if (flag)
+        {
+            value += line;
+            value += '\n';
+            continue;
+        }
+        fill_map(line, boundary, flag, map);
+    }
+}
+
 void parce_text(std::ifstream &body)
 {
     Clien client;
@@ -520,8 +557,7 @@ int check_multipart(std::string &content, std::string &boundary)
         size_t pos = content.find("boundary=");
         if (pos == std::string::npos)
             return (1);
-        boundary = content.substr(pos + 10);
-        std::cout << "boundary : " << boundary << std::endl;
+        boundary = content.substr(pos + 9) + '\r';
     }
     return (0);
 }
@@ -531,16 +567,8 @@ void Response::servePost(std::string &filePath)
     std::string boundary;
     (void)filePath;
     std::ifstream on(req.getBodyPath().c_str());
-    std::string body;
-    while (std::getline(on, body, '\n'))
-    {
-        std::cout << "body : " << body << std::endl;
-    }
     std::ifstream in(req.getBodyPath().c_str());
     std::string content = req.getHeader("content-type");
-    // if (content.empty())
-    //     content = "application/x-www-form-urlencoded";
-    // std::cout << "content : " << content << std::endl;
     if (content == "application/x-www-form-urlencoded") {
         parce_url_uncoded(in);
         return ;
@@ -553,4 +581,79 @@ void Response::servePost(std::string &filePath)
         parce_multipart(in, boundary);
         return ;
     }
+}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   cgi.cpp                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/01/06 11:49:34 by zalaksya          #+#    #+#             */
+/*   Updated: 2026/01/27 10:41:09 by zalaksya         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+
+std::string cgi_file()
+{
+    std::string j ;
+
+    char *run_args[] = {
+    (char *)"/usr/bin/php",
+    (char *)"file.php",
+    NULL
+    };
+
+    char *envp[] = {
+    (char *)"GATEWAY_INTERFACE=CGI/1.1",
+    (char *)"SERVER_PROTOCOL=HTTP/1.0",
+    (char *)"REQUEST_METHOD=GET",
+    // (char *)"SCRIPT_NAME=/cgi-bin/test.cgi",
+    (char *)"SCRIPT_FILENAME=/var/www/cgi-bin/test.cgi",
+    (char *)"QUERY_STRING=name=bob",
+    (char *)"SERVER_NAME=localhost",
+    (char *)"SERVER_PORT=8080",
+    (char *)"REMOTE_ADDR=127.0.0.1",
+    (char *)"HTTP_USER_AGENT=curl/8.5.0",
+    NULL
+    };
+    int in_fd[2];
+    int out_fd[2];
+	pipe(in_fd);
+	pipe(out_fd);
+    pid_t pid = fork();
+	if (pid == 0)
+    {
+		dup2(in_fd[0], STDIN_FILENO);		
+		dup2(out_fd[1], STDOUT_FILENO);
+		close (in_fd[1]);
+		close (out_fd[0]);
+        execve(run_args[0], run_args, envp);
+
+		exit(1);
+    }
+	else
+	{
+		close(in_fd[0]);
+		close(out_fd[1]);
+
+		std::string body;
+		std::string query;
+		close(in_fd[1]);
+		if (!body.empty())
+			write(in_fd[1], body.c_str(), body.length());
+        if (!query.empty())
+			write(in_fd[1], query.c_str(), query.length());
+		std::string out;
+		char buffer[1024];
+		while((read(out_fd[0], &buffer, sizeof(buffer))) > 0)
+			out.append(buffer);
+		close(out_fd[0]);
+		int status;
+		
+		waitpid(pid, &status, 0);
+		std::cout <<   "cgi : " << out << std::endl;
+		return out;
+	}
 }
