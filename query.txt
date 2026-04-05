@@ -19,3 +19,15 @@ Content-Type: text/plain
 Content-Length: 18
 
 Hello from Telnet!
+
+POST /cgi-bin/script.py HTTP/1.0
+Host: localhost
+Content-Type: multipart/form-data; boundary=----MyBoundary
+Content-Length: 165
+
+------MyBoundary
+Content-Disposition: form-data; name="file"; filename="hello.txt"
+Content-Type: text/plain
+
+This is the content of the file!
+------MyBoundary--

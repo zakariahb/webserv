@@ -53,6 +53,7 @@ class Response {
     void streamNextChunk();
     void deleteFile(const std::string &filePath);
     void deleteDirectory(const std::string &dirPath);
+    
     ~Response();
     Response();
 };
