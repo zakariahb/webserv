@@ -69,16 +69,13 @@ int Client::recvData()
             }
             std::cout << "finished header resolving CL: " << req.getContentLength() << RESET << std::endl;
         }
-        if (!req.isComplete() && !req.hasFailed()) {
-            req.feedData(buffer, bytesRead);
-        }
         if (req.isComplete() || req.hasFailed()) {
             std::cout << "request " << (req.isComplete() ? "is completed " : "has failed") << " at the end of the loop req.isComplete() || req.hasFailed()" << std::endl;
-            res.serve();  // Builds response into _writeBuffer
-            return 0;     // Signal done reading
+            res.serve();
+            return 0; 
         }
         
-        return bytesRead;  // Continue reading
+        return bytesRead;
     }
     
     if (bytesRead == 0) return -1;  // Client closed

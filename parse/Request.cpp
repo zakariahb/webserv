@@ -137,6 +137,11 @@ void Request::feedData(const char* data, size_t len) {
 
 void Request::continueFeedingBody() {
     parsingState = method == Method::POST_ ? State::BODY : State::DONE;
+    if (parsingState == State::BODY) {
+        if (buffer.size() >= 2 && buffer[0] == '\r' && buffer[1] == '\n')
+            buffer.erase(buffer.begin(), buffer.begin() + 2);
+        parseFileBody();
+    }
 }
 
 std::string Request::getBodyPath() const {
@@ -190,9 +195,11 @@ void Request::setError(int code) {
 // }
 
 void Request::parseFileBody() {
-    if (contentLength == 0)
+    if (contentLength == 0) {
         parsingState = State::DONE;
-    std::cout << "parsing file body with content length " << getContentLength() << std::endl;
+        return ;
+    }
+    std::cout << "start parseFileBody " << contentLength << std::endl;
     size_t toWrite = std::min(buffer.size(), contentLength);
 
     std::ofstream ofs(tmpBodyFile.c_str(), std::ios::binary | std::ios::app);
@@ -200,10 +207,16 @@ void Request::parseFileBody() {
         setError(500);
         return;
     }
+    std::cout << YELLOW << "writing data: " << std::endl;
+
+    std::cout << std::string(buffer.data(), toWrite) << std::endl;
+
     ofs.write(buffer.data(), toWrite);
+    std::cout << "end writing data" << RESET << std::endl;
     ofs.close();
         contentLength -= toWrite;
     buffer.erase(buffer.begin(), buffer.begin() + toWrite);
+    std::cout << "end parseFileBody " << contentLength << std::endl;
 
     if (contentLength == 0)
         parsingState = State::DONE;
@@ -284,6 +297,7 @@ void Request::parseRequestLine(std::string &line) {
     path = uri.substr(0, qpos);
 }
 
+State::step Request::getParsingState() const { return parsingState; }
 
 Request::~Request() {
     // if (!tmpBodyFile.empty()) {
