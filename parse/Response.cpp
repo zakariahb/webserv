@@ -7,8 +7,16 @@ Response::Response(Request &req, ClientContext &ctx, std::vector<char> &wbuff)
 }
 
 void Response::serve(){
-
-    // std::cout << "status code " << status_code << std::endl;
+    if (req.getErrorCode() != 0) {
+        status_code = req.getErrorCode();
+        std::cout << MAGENTA << "serving Response ===>" << status_code << RESET << std::endl;
+        setContentLength();
+        serveHeader();
+        serveError();
+        std::cout << YELLOW << "Response done ===>" << status_code << RESET << std::endl;
+        return ;
+    }
+    
     if (ctx.getLocation()->isRedirect()) {
         status_code = ctx.getLocation()->getRedirect().first;
         std::string response = buildPlainResponse();
@@ -16,14 +24,6 @@ void Response::serve(){
         std::cout << "Redirect " << status_code <<  " ["<< ctx.getLocation()->getRedirect().second <<"]" << std::endl;
         serveHeader();
         wbuff.insert(wbuff.end(), response.begin(), response.end());
-        return ;
-    }
-    if (req.getErrorCode() != 0) {
-        status_code = req.getErrorCode();
-        std::cout << MAGENTA << "serving Response ===>" << status_code << RESET << std::endl;
-        setContentLength();
-        serveHeader();
-        serveError();
         return ;
     }
     // std::string str = "HTTP/1.0 200 OK\r\nContent-Length: 13\r\n\r\nHello World!\n";
@@ -100,7 +100,7 @@ void Response::serveCGI(std::string &filePath) {
 		dup2(out_fd[1], STDOUT_FILENO);
 		close (in_fd[1]);
 		close (out_fd[0]);
-        execve(run_args[0], run_args, envp);
+        execve(run_args[0], run_args, NULL);
 
 		exit(1);
     }
@@ -356,7 +356,7 @@ void Response::serveHeader() {
     content << "Date: " << dt << "\r\n";
     content << "Content-Type: " << contentType << "\r\n";
     content << "Content-Length: " << contentLength << "\r\n";
-    if (ctx.getLocation()->isRedirect())
+    if (status_code != 400 && ctx.getLocation()->isRedirect())
         content << "Location: " << ctx.getLocation()->getRedirect().second << "\r\n";
     content << "Connection: close\r\n\r\n";
 
