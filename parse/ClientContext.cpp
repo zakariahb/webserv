@@ -23,9 +23,13 @@ void ClientContext::resolve(Request &req) {
     for (size_t i = 0; i < locations.size(); ++i) {
         std::string locPath = locations[i].getPath();
         
-        if (path.find(locPath) == 0 && locPath.size() > longest) {
-            best = &locations[i];
-            longest = locPath.size();
+        if (path.find(locPath) == 0) {
+            if (locPath.size() < path.size() && path[locPath.size()] != '/' && locPath != "/")
+                continue ;
+            if (locPath.size() > longest) {
+                best = &locations[i];
+                longest = locPath.size();
+            }
         }
     }
     location = best;
@@ -51,6 +55,8 @@ void ClientContext::resolve(Request &req) {
                 break ;
             }
         }
+
+        std::cout << "method is " << methods[req.getMethod()] << "location " << getLocation()->getPath() << std::endl;
         if (!isMethodAllowed)
             return ;
     }
