@@ -1,0 +1,9 @@
+
+<form action="http://localhost:8082/upload" method="POST" enctype="multipart/form-data">
+  <div>
+    <input name="name" value="Hi" /> 
+    <label for="single-file">Choose a file to upload:</label>
+    <input type="file" name="files[]" multiple>
+  </div>
+  <button type="submit">Upload</button>
+</form>

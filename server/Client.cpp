@@ -37,7 +37,6 @@ int Client::recvData()
         req.setError(400);
     if (bytesRead > 0) {
         if (!req.isComplete() && !req.hasFailed()) {
-
             req.feedData(buffer, bytesRead);
         }
         if (req.hasFailed()) {
@@ -70,8 +69,9 @@ int Client::recvData()
             }
             std::cout << "finished header resolving CL: " << req.getContentLength() << RESET << std::endl;
         }
-        
-
+        if (!req.isComplete() && !req.hasFailed()) {
+            req.feedData(buffer, bytesRead);
+        }
         if (req.isComplete() || req.hasFailed()) {
             std::cout << "request " << (req.isComplete() ? "is completed " : "has failed") << " at the end of the loop req.isComplete() || req.hasFailed()" << std::endl;
             res.serve();  // Builds response into _writeBuffer

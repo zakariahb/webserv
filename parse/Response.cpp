@@ -631,15 +631,15 @@ int get_boundary(std::string &content, std::string &boundary)
 }
 void Response::servePost(std::string &filePath)
 {
-    isCGI = true;
+    // isCGI = true;
     std::cout << RED "ayay\n";
-    if (isCGI)
-    {
-        serveCGI(filePath);
-        return ;
-    }
-    std::cout << GREEN "ayay\n";
+    // if (isCGI)
+    // {
+    //     serveCGI(filePath);
+    //     return ;
+    // }
 
+   
     // req.showData();
     std::string boundary;
     (void)filePath;
@@ -647,6 +647,11 @@ void Response::servePost(std::string &filePath)
     std::string path = ctx.getLocation()->getUploadPath();
     std::ifstream in(req.getBodyPath().c_str());
     std::string content = req.getHeader("content-type");
+    std::cout << RESET GREEN << content << std::endl;
+    if (in.is_open()) {
+        std::cout << in.rdbuf(); // Directly pipes buffer to cout
+    }
+    return ;
     if (content == "application/x-www-form-urlencoded") {
         parce_url_uncoded(in);
         return ;
