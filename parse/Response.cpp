@@ -26,21 +26,13 @@ void Response::serve(){
         wbuff.insert(wbuff.end(), response.begin(), response.end());
         return ;
     }
-    // std::string str = "HTTP/1.0 200 OK\r\nContent-Length: 13\r\n\r\nHello World!\n";
-    // for (size_t i = 0; i < str.size(); i++)
-    //     wbuff.push_back(str[i]);
-    // return ;
 
-    // calculate Length here whether the length of the file/response
-    setContentLength(fileToServe);
-    if (req.getMethod() == Method::POST_)
+    if (req.getMethod() == Method::GET_)
+        serveGet(fileToServe);
+    else if (req.getMethod() == Method::POST_)
         servePost(fileToServe);
     else if (req.getMethod() == Method::DELETE_)
         serveDelete(fileToServe);
-    else if (req.getMethod() == Method::GET_)
-        serveGet(fileToServe);
-
-    
 }
 
 void Response::setContentLength(std::string &path) {
@@ -68,12 +60,12 @@ void Response::serveGet(std::string &filePath) {
     if (isDir)
         serveFolder(filePath);
     else if (isCGI)
-        serveCGI(filePath);
+        serveCGI(filePath, Method::GET_);
     else
         serveStaticFile(filePath);
 }
 
-void Response::serveCGI(std::string &filePath) {
+void Response::serveCGI(std::string &filePath, Method::type method) {
     (void)filePath;
     std::cout << "filepath : " << filePath<< std::endl;
     req.showData();
@@ -284,6 +276,7 @@ void Response::deleteDirectory(const std::string &dirPath) {
 }
 
 void Response::serveDelete(std::string &filePath) {
+    
     struct stat sb;
     if (stat(filePath.c_str(), &sb) == -1) {
         status_code = 404;
@@ -377,6 +370,27 @@ void Response::serveError() {
     wbuff.insert(wbuff.end(), "\r\n", "\r\n");
 }
 
+bool Response::isCgiFile(const std::string &filepath) {
+    size_t dot = filepath.rfind('.');
+    if (dot == std::string::npos)
+        return false;
+    ext = filepath.substr(dot);
+    if (ctx.getLocation()->hasCgiExtension(ext))
+        return true;
+    ext.clear();
+    return false;
+}
+
+std::string Response::getCgiInterpreter(const std::string& filepath) {
+    if (ext.empty())
+        return "";
+    const std::map<std::string, std::string>& m = ctx.getLocation()->getCgiExtensions();
+    std::map<std::string, std::string>::const_iterator it = m.find(ext);
+    if (it == m.end())
+        return "";
+    return it->second;
+}
+
 bool Response::validatePath() {
     struct stat sb;
 
@@ -392,6 +406,7 @@ bool Response::validatePath() {
             if (stat((fileToServe + "/" + ctx.getLocation()->getIndex()[i]).c_str(), &sb) == 0 && S_ISREG(sb.st_mode)) {
                 fileToServe += "/" + ctx.getLocation()->getIndex()[i];
                 std::cout << GREEN << "Index file to serve is " << fileToServe << RESET << std::endl;
+                isCGI = isCgiFile(fileToServe);
                 return true;
             }
         }
@@ -401,6 +416,7 @@ bool Response::validatePath() {
         } else
             status_code = 403;
     } else if (S_ISREG(sb.st_mode)) {
+        isCGI = isCgiFile(fileToServe);
         return true;
     } else
         status_code = 403;

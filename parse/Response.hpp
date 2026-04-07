@@ -6,7 +6,7 @@
 /*   By: aessaadi <aessaadi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 15:53:20 by aessaadi          #+#    #+#             */
-/*   Updated: 2026/04/03 10:40:46 by aessaadi         ###   ########.fr       */
+/*   Updated: 2026/04/07 13:27:44 by aessaadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ class Response {
     bool isCGI;
     std::ifstream* _fileStream;
     size_t _fileRemaining;
+    std::string ext;
   public:
     Response(Request &req, ClientContext& ctx, std::vector<char> &wbuff);
     static std::map<int, std::string> statusPair();
@@ -41,7 +42,7 @@ class Response {
     void serveHeader();
     void serveError();
     void serveStaticFile(std::string &filePath);
-    void serveCGI(std::string &filePath);
+    void serveCGI(std::string &filePath, Method::type method);
     void serveFolder(std::string &filePath);
     void setContentLength(std::string &path);
     void setContentLength();
@@ -53,9 +54,10 @@ class Response {
     void streamNextChunk();
     void deleteFile(const std::string &filePath);
     void deleteDirectory(const std::string &dirPath);
+    bool isCgiFile(const std::string &filepath);
+    std::string getCgiInterpreter(const std::string& filepath);
     
     ~Response();
-    Response();
 };
 
 #endif
