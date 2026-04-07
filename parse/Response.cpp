@@ -67,6 +67,7 @@ void Response::serveGet(std::string &filePath) {
 
 void Response::serveCGI(std::string &filePath, Method::type method) {
     (void)filePath;
+    (void)method;
     std::cout << "filepath : " << filePath<< std::endl;
     req.showData();
     exit(1);
@@ -381,7 +382,7 @@ bool Response::isCgiFile(const std::string &filepath) {
     return false;
 }
 
-std::string Response::getCgiInterpreter(const std::string& filepath) {
+std::string Response::getCgiInterpreter() {
     if (ext.empty())
         return "";
     const std::map<std::string, std::string>& m = ctx.getLocation()->getCgiExtensions();

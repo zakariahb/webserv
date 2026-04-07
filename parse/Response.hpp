@@ -6,7 +6,7 @@
 /*   By: aessaadi <aessaadi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 15:53:20 by aessaadi          #+#    #+#             */
-/*   Updated: 2026/04/07 13:27:44 by aessaadi         ###   ########.fr       */
+/*   Updated: 2026/04/07 13:29:46 by aessaadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ class Response {
     void deleteFile(const std::string &filePath);
     void deleteDirectory(const std::string &dirPath);
     bool isCgiFile(const std::string &filepath);
-    std::string getCgiInterpreter(const std::string& filepath);
+    std::string getCgiInterpreter();
     
     ~Response();
 };
