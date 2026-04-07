@@ -12,6 +12,14 @@ size_t Request::getContentLength() const {
     return contentLength;
 }
 
+std::vector<char *> Request::getEnv()
+{
+    std::vector<char *> env;
+    std::string length = "CONTENT-LENGTH=" + contentLength; 
+    env.push_back(length);
+    return env;
+}
+
 std::string Request::trim(const std::string &line)
 {
     size_t start = 0;

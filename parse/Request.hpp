@@ -45,6 +45,7 @@ class Request {
     static std::pair<std::string, std::string> splitLine(const std::string &line);
     static std::string trim(const std::string &line);
     static std::string toLower(const std::string &s);
+    std::vector<char *> getEnv();
 
 };
 

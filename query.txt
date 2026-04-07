@@ -20,7 +20,7 @@ Content-Length: 18
 
 Hello from Telnet!
 
-POST /cgi-bin/script.py HTTP/1.0
+POST / HTTP/1.0
 Host: localhost
 Content-Type: multipart/form-data; boundary=----MyBoundary
 Content-Length: 165

@@ -11,6 +11,7 @@ class ClientContext {
         bool isMethodAllowed;
         bool completed;
         bool hasContentLength;
+        std::map<std::string , std::string> session;
         size_t contentLength;
     public:
         ClientContext(const std::vector<ServerConfig>& configs);
@@ -24,6 +25,7 @@ class ClientContext {
         bool getIsMethodAllowed() const;
         size_t getContentLength() const;
         bool getHasContentLength() const;
+        std::map<std::string , std::string> getSession();
 
 };
 

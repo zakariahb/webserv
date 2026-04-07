@@ -76,6 +76,7 @@ void Response::serveCGI(std::string &filePath, Method::type method) {
     // req.query;
     req.getContentLength();
     req.getHeader("content-type");
+    req.httpVersion;
 
     char *run_args[] = {
     (char *)"/usr/bin/php",
@@ -209,7 +210,7 @@ void Response::serveFolder(std::string &filePath) {
 
     // Person 1
     list += "<div class=\"person\">";
-    list += "<img src=\"https://cdn.intra.42.fr/usrers/806ad2f231069b86aff6a24a34070d1b/zalaksya.jpg\" alt=\"Zakaria Laksyar\">";
+    list += "<img src=\"https://cdn.intra.42.fr/users/806ad2f231069b86aff6a24a34070d1b/zalaksya.jpg\" alt=\"Zakaria Laksyar\">";
     list += "<a href=\"https://profile.intra.42.fr/users/zalaksya\" target=\"_blank\">Zakaria Laksyar</a>";
     list += "</div>";
 
@@ -567,24 +568,33 @@ std::string getName()
     std::string name(intToString(datetime.tm_hour) + ':' + intToString(datetime.tm_min) + ':' + intToString(datetime.tm_sec));
     return name;
 }
-void execute(std::map<std::string, std::string> &map, std::string &value, bool &isUpload, std::string &path)
+void execute(std::map<std::string, std::string> &map, std::string &value, bool &isUpload, std::string &path,  std::map<std::string, std::string> &session)
 {
+    (void)isUpload;
     if (map.find("filename") != map.end())
     {
-        if (!isUpload)
-            return ;
+        if (map["filename"].empty())
+            map["filename"] = getName();
+        // if (!isUpload)
+        //     return ;
         std::ofstream infile((path + '/'+ map["filename"]).c_str());
         infile << value;
+        return ;
     }
     else if (map.find("name") != map.end())
     {
-        std::cout << "name : " << map.at("name") << std::endl;
+        std::pair<std::string, std::string> pair;
+        pair.first = map.at("name");
+        pair.second = value;
+        session.insert(pair);
+        return;
         // add to the clinet map
     }
 }
-void parce_multipart(std::ifstream &body, std::string &boundary, bool &isUpload, std::string &path)
+void parce_multipart(std::ifstream &body, std::string &boundary, bool &isUpload, std::string &path, std::map<std::string, std::string> &session)
 {
 
+    std::cout << "zkaria\n";
     Clien client;
     bool flag = false;
     std::string line;
@@ -597,13 +607,14 @@ void parce_multipart(std::ifstream &body, std::string &boundary, bool &isUpload,
     end += "--\r";
     while (std::getline(body, line, '\n'))
     {
+        // std::cout << "line  : " << line << std::endl;
         if (line == end){
-            execute(map, value, isUpload,path);
+            execute(map, value, isUpload, path, session);
             break;
         }
-        if (line == boundary )
+        if (line == boundary)
         {
-            execute(map, value, isUpload,path);
+            execute(map, value, isUpload,path, session);
             flag = false;
             map.clear();
             value.clear();
@@ -642,14 +653,13 @@ int get_boundary(std::string &content, std::string &boundary)
         size_t pos = content.find("boundary=");
         if (pos == std::string::npos)
             return (1);
-        boundary = content.substr(pos + 9) + '\r';
+        boundary = "--" + content.substr(pos + 9) + '\r';
     }
     return (0);
 }
 void Response::servePost(std::string &filePath)
 {
     // isCGI = true;
-    std::cout << RED "ayay\n";
     // if (isCGI)
     // {
     //     serveCGI(filePath);
@@ -657,18 +667,14 @@ void Response::servePost(std::string &filePath)
     // }
 
    
-    // req.showData();
+    std::map<std::string, std::string> session = ctx.getSession();
     std::string boundary;
     (void)filePath;
     bool isUpload = ctx.getLocation()->isUploadEnabled();
     std::string path = ctx.getLocation()->getUploadPath();
     std::ifstream in(req.getBodyPath().c_str());
     std::string content = req.getHeader("content-type");
-    std::cout << RESET GREEN << content << std::endl;
-    if (in.is_open()) {
-        std::cout << in.rdbuf(); // Directly pipes buffer to cout
-    }
-    return ;
+
     if (content == "application/x-www-form-urlencoded") {
         parce_url_uncoded(in);
         return ;
@@ -678,7 +684,7 @@ void Response::servePost(std::string &filePath)
         return ;
     }
     else if (!get_boundary(content, boundary)) {
-        parce_multipart(in, boundary, isUpload, path);
+        parce_multipart(in, boundary, isUpload, path,session);
         return ;
     }
     std::cout << RED "no content provided \n";
