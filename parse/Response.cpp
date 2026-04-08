@@ -57,7 +57,6 @@ void Response::setContentLength() {
 }
 
 void Response::serveGet(std::string &filePath) {
-    std::cout << "\nayayya\n";
     if (isDir)
         serveFolder(filePath);
     else if (isCGI)
@@ -669,7 +668,7 @@ void Response::servePost(std::string &filePath)
 {
     if (isCGI)
     {
-        serveCGI(filePath);
+        serveCGI(filePath, "POST");
         return ;
     } 
 
