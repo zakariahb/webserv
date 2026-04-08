@@ -354,9 +354,9 @@ void Response::serveDelete(std::string &filePath) {
 /*
 // show error
 status_code = 403;
-setContentLength(); // set Content Length internally based on status_code on error pages map
+std::string response = getErrorPage();
 serveHeader();
-serveError();
+serveError(response);
 return ;
 */
 
