@@ -78,89 +78,81 @@ void Response::serveGet(std::string &filePath) {
     else
         serveStaticFile(filePath);
 }
+std::string intToString(size_t number)
+{
+    std::stringstream ss;
+    ss << number;
+    return ss.str();
+}
 
 
-
-// std::vector<std::string> getEnv()
-// {
-    
-//     std::vector<std::string> env;
-//     env.push_back("CONTENT-LENGTH=" + contentLength);
-//     env.push_back("CONTENT-TYPE=" + getHeader("content-type"));
-    
-//     env.push_back("METHOD=" + Method::toString(getMethod()));
-//     return env;
-// }
-
-void Response::serveCGI(std::string &filePath, std::string method) {
+void Response::serveCGI(std::string &filePath, std::string method)
+{
     (void)filePath;
     std::vector<std::string> env;
 
-    env.push_back("CONTENT-LENGTH="+req.getContentLength());
-    env.push_back("CONTENT-TYPE="+req.getHeader("content-type"));
-    env.push_back("QUERY=" + req.getQuery());
-    env.push_back("METHOD=" + method);
+    std::cout << "contetn-lenght" << len << std::endl;
+    env.push_back("CONTENT_LENGTH=" + len);
+    env.push_back("CONTENT_TYPE=" + req.getHeader("content-type"));
+    env.push_back("QUERY_STRING=" + req.getQuery());
+    env.push_back("REQUEST_METHOD=" + method);
     env.push_back("SERVER_PROTOCOL=HTTP/1.0");
+    env.push_back("GATEWAY_INTERFACE=CGI/1.1");
     env.push_back("SCRIPT_NAME=" + req.getPath());
     env.push_back("PATH_INFO=" + fileToServe);
 
-    std::vector<std::string>::iterator it = env.begin();
-    for(;it != env.end(); it++)
-        std::cout << *it << std::endl;
-    exit(1);
-    // (void)method;
-    // std::cout << req.getPath() ctx.file <<
-    req.showData();
-    // req.ge
-    std::string j ;
-    req.getMethod();
-    // req.query;
-    req.getContentLength();
-    req.getHeader("content-type");
-    // req.httpVersion;
+   std::vector<char*> envp;
+   std::vector<std::string>::iterator it = env.begin();
+    envp.reserve(env.size() + 1);
+    for (;it != env.end();it++)
+        envp.push_back(const_cast<char*>(it->c_str()));
+    envp.push_back(NULL);
 
-    char *run_args[] = {
-    (char *)"/usr/bin/php",
-    (char *)"file.php",
-    NULL
+    std::string interpreter = getCgiInterpreter();
+    char* const args[] = { 
+        const_cast<char*>(interpreter.c_str()), 
+        const_cast<char*>(fileToServe.c_str()), 
+        NULL 
     };
+
     int in_fd[2];
     int out_fd[2];
-	pipe(in_fd);
-	pipe(out_fd);
+    if (pipe(in_fd) == -1 || pipe(out_fd) == -1) return;
     pid_t pid = fork();
-	if (pid == 0)
-    {
-		dup2(in_fd[0], STDIN_FILENO);		
-		dup2(out_fd[1], STDOUT_FILENO);
-		close (in_fd[1]);
-		close (out_fd[0]);
-        execve(run_args[0], run_args, NULL);
+    if (pid == 0) {
+        dup2(in_fd[0], STDIN_FILENO);       
+        dup2(out_fd[1], STDOUT_FILENO);
+        
+        close(in_fd[0]); close(in_fd[1]);
+        close(out_fd[0]); close(out_fd[1]);
 
-		exit(1);
-    }
-	else
-	{
-        
-        
+        execve(args[0], args, envp.data());
+        exit(1); 
+    } else {
         close(in_fd[0]);
-		close(out_fd[1]);
-        
-		std::string body;
-		std::string query;
-		close(in_fd[1]);
-        if (method == "POST" && !body.empty())
-			write(in_fd[1], body.c_str(), body.length());
-		std::string out;
-		char buffer[1024];
-		while((read(out_fd[0], &buffer, sizeof(buffer))) > 0)
+        close(out_fd[1]);
+
+        if (method == "POST") {
+            std::string file = req.getBodyPath();
+            std::ifstream intfile(file);
+            std::string line;
+            std::string body;
+            while (std::getline(intfile, line, '\n'))
+                body += line += '\n';
+            if (!body.empty()) {
+                write(in_fd[1], body.c_str(), body.length());
+            }
+        }
+        close(in_fd[1]);
+        std::string out;
+        char buffer[4096];
+        while((read(out_fd[0], &buffer, sizeof(buffer))) > 0)
 			out.append(buffer);
-		close(out_fd[0]);
-		int status;
-		
-		waitpid(pid, &status, 0);
-		std::cout <<   "cgi : " << out << std::endl;
-	}
+        close(out_fd[0]);
+
+        int status;
+        waitpid(pid, &status, 0);
+    }
 }
 
 void Response::serveStaticFile(std::string &filePath) {
@@ -602,12 +594,6 @@ void printMap(const std::map<std::string, std::string> &map)
         std::cout << pair->first << " : " << pair->second << std::endl;
     }
 }
-std::string intToString(int number)
-{
-    std::stringstream ss;
-    ss << number;
-    return ss.str();
-}
 
 std::string getName()
 {
@@ -691,7 +677,6 @@ void parce_text(std::ifstream &body)
 int get_boundary(std::string &content, std::string &boundary)
 {
     std::string type = content.substr(0, 19);
-    std::cout << "type : " << type << std::endl;
     if (type == "multipart/form-data")
     {
         size_t pos = content.find("boundary=");
@@ -717,12 +702,7 @@ void Response::servePost(std::string &filePath)
     std::string path = ctx.getLocation()->getUploadPath();
     std::ifstream in(req.getBodyPath().c_str());
     std::string content = req.getHeader("content-type");
-
-    if (content == "application/x-www-form-urlencoded") {
-        // parce_url_uncoded(in);
-        return ;
-    }
-    else if (content == "text/plain") {
+    if (content == "text/plain") {
         parce_text(in);
         return ;
     }

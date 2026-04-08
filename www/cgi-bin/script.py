@@ -1,23 +1,15 @@
-#!/usr/bin/python3
-import sys
+#!/usr/bin/env python3
 import os
 
-# 1. CGI scripts MUST print headers first, followed by a blank line
-print("Content-Type: text/html\r\n\r\n")
+# The mandatory CGI response headers
+print("Content-Type: text/plain")
+print("")
 
-# 2. Access the environment variables your C++ server set
-method = os.environ.get("REQUEST_METHOD", "UNKNOWN")
-content_length = int(os.environ.get("CONTENT_LENGTH", 0))
+print("======= CGI ENVIRONMENT DUMP =======")
 
-print(f"<h1>Python CGI Test</h1>")
-print(f"<p>Method: {method}</p>")
-print(f"<p>Expected Bytes: {content_length}</p>")
+# Loop through all environment variables passed by execve
+# Sorting them makes it easier to read in your terminal
+for key, value in sorted(os.environ.items()):
+    print(f"{key}={value}")
 
-# 3. Read the body from the pipe (stdin)
-if content_length > 0:
-    # We read exactly the number of bytes specified in the header
-    body = sys.stdin.read(content_length)
-    print("<h3>Post Body Received:</h3>")
-    print(f"<pre>{body}</pre>")
-else:
-    print("<p>No body data received.</p>")
+print("====================================")
