@@ -132,6 +132,7 @@ class Request;
 class Response;
 
 
+
 #include "parse/ClientContext.hpp"
 #include "parse/Request.hpp"
 #include "parse/Response.hpp"
@@ -143,5 +144,6 @@ class Response;
 #include "server/Client.hpp"
 #include "server/ServerManager.hpp"
 
+std::string joinPath(const std::string &base, const std::string &path);
 
 #endif

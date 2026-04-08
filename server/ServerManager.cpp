@@ -1,6 +1,6 @@
 #include "../webserv.hpp"
 
-static std::string joinPath(const std::string &base,
+std::string joinPath(const std::string &base,
                             const std::string &path) {
     if (path.empty())
         return "";

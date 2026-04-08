@@ -58,7 +58,9 @@ std::string Response::getErrorPage() {
             contentLength = it->second.second.size();
             return it->second.second;
         }
-        std::ifstream errFile(it->second.second.c_str());
+        std::cout << GREEN "file inteded to be open is " << it->second.second << RESET << std::endl;
+        std::string errPagePath = joinPath(ctx.getConfig()->getRoot(), it->second.second);
+        std::ifstream errFile(errPagePath.c_str());
         if (!errFile.is_open()) {
             status_code = 500;
             return "Server Error!";
