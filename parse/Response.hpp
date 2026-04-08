@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Response.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aessaadi <aessaadi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 15:53:20 by aessaadi          #+#    #+#             */
-/*   Updated: 2026/04/07 13:29:46 by aessaadi         ###   ########.fr       */
+/*   Updated: 2026/04/08 12:28:17 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ class Response {
     void serveHeader();
     void serveError();
     void serveStaticFile(std::string &filePath);
-    void serveCGI(std::string &filePath, Method::type method);
+    void serveCGI(std::string &filePath, std::string method);
     void serveFolder(std::string &filePath);
     void setContentLength(std::string &path);
     void setContentLength();
@@ -56,8 +56,10 @@ class Response {
     void deleteDirectory(const std::string &dirPath);
     bool isCgiFile(const std::string &filepath);
     std::string getCgiInterpreter();
-    
     ~Response();
 };
+
+
+
 
 #endif

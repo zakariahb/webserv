@@ -12,14 +12,6 @@ size_t Request::getContentLength() const {
     return contentLength;
 }
 
-std::vector<char *> Request::getEnv()
-{
-    std::vector<char *> env;
-    std::string length = "CONTENT-LENGTH=" + contentLength; 
-    env.push_back(length);
-    return env;
-}
-
 std::string Request::trim(const std::string &line)
 {
     size_t start = 0;
@@ -80,6 +72,10 @@ size_t Request::findCRLF(size_t start, std::vector<char> &data) {
             return i;
     }
     return std::string::npos;
+}
+std::string Request::getQuery() const
+{
+    return this->query;
 }
 
 void Request::feedData(const char* data, size_t len) {

@@ -26,7 +26,7 @@ Content-Type: multipart/form-data; boundary=----MyBoundary
 Content-Length: 165
 
 ------MyBoundary
-Content-Disposition: form-data; name="file"; filename="hello.txt"
+Content-Disposition: form-data; name="file"; 
 Content-Type: text/plain
 
 This is the content of the file!

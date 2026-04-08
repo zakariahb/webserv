@@ -57,26 +57,48 @@ void Response::setContentLength() {
 }
 
 void Response::serveGet(std::string &filePath) {
+    std::cout << "\nayayya\n";
     if (isDir)
         serveFolder(filePath);
     else if (isCGI)
-        serveCGI(filePath, Method::GET_);
+        serveCGI(filePath, "GET");
     else
         serveStaticFile(filePath);
 }
 
-void Response::serveCGI(std::string &filePath, Method::type method) {
+
+
+// std::vector<std::string> getEnv()
+// {
+    
+//     std::vector<std::string> env;
+//     env.push_back("CONTENT-LENGTH=" + contentLength);
+//     env.push_back("CONTENT-TYPE=" + getHeader("content-type"));
+    
+//     env.push_back("METHOD=" + Method::toString(getMethod()));
+//     return env;
+// }
+
+void Response::serveCGI(std::string &filePath, std::string method) {
     (void)filePath;
-    (void)method;
+    std::vector<std::string> env;
+
+    env.push_back("CONTENT-LENGTH="+req.getContentLength());
+    env.push_back("CONTENT-TYPE="+req.getHeader("content-type"));
+    env.push_back("QUERY=" + req.getQuery());
+    env.push_back("METHOD=" + method);
+    env.push_back("SERVER_PROTOCOL=HTTP/1.0");
+    // (void)method;
     std::cout << "filepath : " << filePath<< std::endl;
+    // std::cout << req.getPath() ctx.file <<
+    std::cout << "file to serve " << fileToServe << std::endl; 
     req.showData();
-    exit(1);
     std::string j ;
     req.getMethod();
     // req.query;
     req.getContentLength();
     req.getHeader("content-type");
-    req.httpVersion;
+    // req.httpVersion;
 
     char *run_args[] = {
     (char *)"/usr/bin/php",
@@ -354,7 +376,6 @@ void Response::serveHeader() {
     if (status_code != 400 && ctx.getLocation()->isRedirect())
         content << "Location: " << ctx.getLocation()->getRedirect().second << "\r\n";
     content << "Connection: close\r\n\r\n";
-
     std::string str = content.str();
     wbuff.insert(wbuff.end(), str.begin(), str.end());
 
@@ -483,23 +504,8 @@ void Response::streamNextChunk() {
 
 /* POST PART */
 
-class Clien
-{
-public:
-    std::map<std::string, std::string> map;
-};
 
-void parce_url_uncoded(std::ifstream &body)
-{
-    Clien client;
-    std::string line;
-    while (std::getline(body, line, '&'))
-    {
-        std::string first = line.substr(0, line.find('='));
-        std::string second = line.substr(line.find('=') + 1, line.length() - line.find('=') - 1);
-        client.map.insert(std::make_pair(first, second));
-    }
-}
+
 
 bool isTarget(char c)
 {
@@ -594,8 +600,6 @@ void execute(std::map<std::string, std::string> &map, std::string &value, bool &
 void parce_multipart(std::ifstream &body, std::string &boundary, bool &isUpload, std::string &path, std::map<std::string, std::string> &session)
 {
 
-    std::cout << "zkaria\n";
-    Clien client;
     bool flag = false;
     std::string line;
     std::string value;
@@ -632,8 +636,6 @@ void parce_multipart(std::ifstream &body, std::string &boundary, bool &isUpload,
 
 void parce_text(std::ifstream &body)
 {
-    Clien client;
-
     std::string line;
     std::string value;
     while (std::getline(body, line, '\n'))
@@ -662,9 +664,9 @@ void Response::servePost(std::string &filePath)
     // isCGI = true;
     // if (isCGI)
     // {
-    //     serveCGI(filePath);
+        // serveCGI(filePath);
     //     return ;
-    // }
+    // } 
 
    
     std::map<std::string, std::string> session = ctx.getSession();
@@ -676,7 +678,7 @@ void Response::servePost(std::string &filePath)
     std::string content = req.getHeader("content-type");
 
     if (content == "application/x-www-form-urlencoded") {
-        parce_url_uncoded(in);
+        // parce_url_uncoded(in);
         return ;
     }
     else if (content == "text/plain") {
