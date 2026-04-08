@@ -91,7 +91,6 @@ void Response::serveCGI(std::string &filePath, std::string method)
     (void)filePath;
     std::vector<std::string> env;
 
-    std::cout << "contetn-lenght" << len << std::endl;
     env.push_back("CONTENT_LENGTH=" + len);
     env.push_back("CONTENT_TYPE=" + req.getHeader("content-type"));
     env.push_back("QUERY_STRING=" + req.getQuery());
