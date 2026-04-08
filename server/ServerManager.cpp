@@ -144,14 +144,14 @@ bool ServerManager::validatePaths(const ServerConfig &config) {
         }
     }
 
-    std::map<int, std::string> errorPages = config.getErrorPages();
-    for (std::map<int, std::string>::iterator it = errorPages.begin();
+    std::map<int, std::pair<bool, std::string> > errorPages = config.getErrorPages();
+    for (std::map<int, std::pair<bool, std::string> >::iterator it = errorPages.begin();
          it != errorPages.end(); ++it) {
 
-        if (it->second.empty() || it->second[0] == '<')
+        if (it->second.second.empty() || it->second.second[0] == '<')
             continue;
-
-        std::string errPath = it->second;
+        // continue from here
+        std::string errPath = it->second.second;
         if (errPath[0] != '/')
             errPath = joinPath(serverRoot, errPath);
 

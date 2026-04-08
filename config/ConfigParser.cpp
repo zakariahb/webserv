@@ -79,21 +79,21 @@ static bool isValidTimeOut(int t)
     return false;
 }
 
-static std::map<int, std::string> getDefaultErrorPages() {
-    std::map<int, std::string> m;
-    m[400] = "<html><head><title>400 Bad Request</title></head><body><center><h1>400 Bad Request</h1></center><hr><center>webserv/1.0</center></body></html>";
-    m[401] = "<html><head><title>401 Unauthorized</title></head><body><center><h1>401 Unauthorized</h1></center><hr><center>webserv/1.0</center></body></html>";
-    m[403] = "<html><head><title>403 Forbidden</title></head><body><center><h1>403 Forbidden</h1></center><hr><center>webserv/1.0</center></body></html>";
-    m[404] = "<html><head><title>404 Not Found</title></head><body><center><h1>404 Not Found</h1></center><hr><center>webserv/1.0</center></body></html>";
-    m[405] = "<html><head><title>405 Method Not Allowed</title></head><body><center><h1>405 Method Not Allowed</h1></center><hr><center>webserv/1.0</center></body></html>";
-    m[411] = "<html><head><title>411 Length Required</title></head><body><center><h1>411 Length Required</h1></center><hr><center>webserv/1.0</center></body></html>";
-    m[413] = "<html><head><title>413 Content Too Large</title></head><body><center><h1>413 Content Too Large</h1></center><hr><center>webserv/1.0</center></body></html>";
+static std::map<int, std::pair<bool, std::string> > getDefaultErrorPages() {
+    std::map<int, std::pair<bool, std::string> > m;
+    m[400] = std::pair<bool, std::string>(false, "<html><head><title>400 Bad Request</title></head><body><center><h1>400 Bad Request</h1></center><hr><center>webserv/1.0</center></body></html>");
+    m[401] = std::pair<bool, std::string>(false, "<html><head><title>401 Unauthorized</title></head><body><center><h1>401 Unauthorized</h1></center><hr><center>webserv/1.0</center></body></html>");
+    m[403] = std::pair<bool, std::string>(false, "<html><head><title>403 Forbidden</title></head><body><center><h1>403 Forbidden</h1></center><hr><center>webserv/1.0</center></body></html>");
+    m[404] = std::pair<bool, std::string>(false, "<html><head><title>404 Not Found</title></head><body><center><h1>404 Not Found</h1></center><hr><center>webserv/1.0</center></body></html>");
+    m[405] = std::pair<bool, std::string>(false, "<html><head><title>405 Method Not Allowed</title></head><body><center><h1>405 Method Not Allowed</h1></center><hr><center>webserv/1.0</center></body></html>");
+    m[411] = std::pair<bool, std::string>(false, "<html><head><title>411 Length Required</title></head><body><center><h1>411 Length Required</h1></center><hr><center>webserv/1.0</center></body></html>");
+    m[413] = std::pair<bool, std::string>(false, "<html><head><title>413 Content Too Large</title></head><body><center><h1>413 Content Too Large</h1></center><hr><center>webserv/1.0</center></body></html>");
     
-    m[500] = "<html><head><title>500 Internal Server Error</title></head><body><center><h1>500 Internal Server Error</h1></center><hr><center>webserv/1.0</center></body></html>";
-    m[501] = "<html><head><title>501 Not Implemented</title></head><body><center><h1>501 Not Implemented</h1></center><hr><center>webserv/1.0</center></body></html>";
-    m[502] = "<html><head><title>502 Bad Gateway</title></head><body><center><h1>502 Bad Gateway</h1></center><hr><center>webserv/1.0</center></body></html>";
-    m[503] = "<html><head><title>503 Service Unavailable</title></head><body><center><h1>503 Service Unavailable</h1></center><hr><center>webserv/1.0</center></body></html>";
-    m[505] = "<html><head><title>505 HTTP Version Not Supported</title></head><body><center><h1>505 HTTP Version Not Supported</h1></center><hr><center>webserv/1.0</center></body></html>";
+    m[500] = std::pair<bool, std::string>(false, "<html><head><title>500 Internal Server Error</title></head><body><center><h1>500 Internal Server Error</h1></center><hr><center>webserv/1.0</center></body></html>");
+    m[501] = std::pair<bool, std::string>(false, "<html><head><title>501 Not Implemented</title></head><body><center><h1>501 Not Implemented</h1></center><hr><center>webserv/1.0</center></body></html>");
+    m[502] = std::pair<bool, std::string>(false, "<html><head><title>502 Bad Gateway</title></head><body><center><h1>502 Bad Gateway</h1></center><hr><center>webserv/1.0</center></body></html>");
+    m[503] = std::pair<bool, std::string>(false, "<html><head><title>503 Service Unavailable</title></head><body><center><h1>503 Service Unavailable</h1></center><hr><center>webserv/1.0</center></body></html>");
+    m[505] = std::pair<bool, std::string>(false, "<html><head><title>505 HTTP Version Not Supported</title></head><body><center><h1>505 HTTP Version Not Supported</h1></center><hr><center>webserv/1.0</center></body></html>");
     return m;
 }
 
@@ -249,7 +249,7 @@ void parseConfigTokens(const std::vector<Token> &tokens,
                         int code = toInt(args[0], "Invalid error code");
                         if (!isValidHttpErrorCode(code))
                             throw std::runtime_error("Invalid HTTP error code");
-                        currentServer.addErrorPage(code, args[1]);
+                        currentServer.addErrorPage(code, std::pair<bool, std::string>(true, args[1]));
                     }
                     else if (directive == "autoindex")
                     {
@@ -280,9 +280,9 @@ void parseConfigTokens(const std::vector<Token> &tokens,
                     if (currentServer.getRoot().empty())
                         throw std::runtime_error("Server must have a root directive");
                     
-                    std::map<int, std::string> defaults = getDefaultErrorPages();
-                    std::map<int, std::string> current = currentServer.getErrorPages();
-                    for (std::map<int, std::string>::iterator it = defaults.begin(); it != defaults.end(); ++it) {
+                    std::map<int, std::pair<bool, std::string> > defaults = getDefaultErrorPages();
+                    std::map<int, std::pair<bool, std::string> > current = currentServer.getErrorPages();
+                    for (std::map<int, std::pair<bool, std::string> >::iterator it = defaults.begin(); it != defaults.end(); ++it) {
                         if (current.find(it->first) == current.end())
                             currentServer.addErrorPage(it->first, it->second);
                     }

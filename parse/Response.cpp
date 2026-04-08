@@ -10,9 +10,9 @@ void Response::serve(){
     if (req.getErrorCode() != 0) {
         status_code = req.getErrorCode();
         std::cout << MAGENTA << "serving Response ===>" << status_code << RESET << std::endl;
-        setContentLength();
+        std::string response = getErrorPage();
         serveHeader();
-        serveError();
+        serveError(response);
         std::cout << YELLOW << "Response done ===>" << status_code << RESET << std::endl;
         return ;
     }
@@ -47,13 +47,19 @@ void Response::setContentLength(std::string &path) {
     }
 }
 
-void Response::setContentLength() {
-    std::map<int, std::string> errorPages = ctx.getConfig()->getErrorPages_();
-    std::map<int, std::string>::const_iterator it = errorPages.find(status_code);
+std::string Response::getErrorPage() {
+    std::map<int, std::pair<bool, std::string> > errorPages = ctx.getConfig()->getErrorPages_();
+    std::map<int, std::pair<bool, std::string> >::const_iterator it = errorPages.find(status_code);
     if (it != errorPages.end()) {
-        contentLength = it->second.size();
-        return ;
+        if (!it->second.first) {
+            contentLength = it->second.second.size();
+            return it->second.second;
+        }
+        
+        contentLength = 15;
+        return "new Error Page";
     }
+    return "";
 }
 
 void Response::serveGet(std::string &filePath) {
@@ -174,9 +180,9 @@ void Response::serveFolder(std::string &filePath) {
     DIR* dir = opendir(filePath.c_str());
     if (!dir) {
         status_code = errno == EACCES ? 403 : 404;
-        setContentLength();
+        std::string response = getErrorPage();
         serveHeader();
-        serveError();
+        serveError(response);
         return ;
     }
 
@@ -305,7 +311,13 @@ void Response::deleteDirectory(const std::string &dirPath) {
 }
 
 void Response::serveDelete(std::string &filePath) {
-    
+    if (isCGI) {
+        status_code = 501;
+        std::string response = getErrorPage();
+        serveHeader();
+        serveError(response);
+        return ;
+    }
     struct stat sb;
     if (stat(filePath.c_str(), &sb) == -1) {
         status_code = 404;
@@ -317,9 +329,10 @@ void Response::serveDelete(std::string &filePath) {
         deleteFile(filePath);
     
     if (status_code >= 400) {
-        setContentLength();
+        // setContentLength();
+        std::string response = getErrorPage();
         serveHeader();
-        serveError();
+        serveError(response);
     } else if (status_code >= 200 && status_code < 300) {
         std::string response = buildPlainResponse();
         contentLength = response.size();
@@ -331,7 +344,7 @@ void Response::serveDelete(std::string &filePath) {
 /*
 // show error
 status_code = 403;
-setContentLength();
+setContentLength(); // set Content Length internally based on status_code on error pages map
 serveHeader();
 serveError();
 return ;
@@ -386,15 +399,10 @@ void Response::serveHeader() {
 
 }
 
-void Response::serveError() {
-    std::map<int, std::string> errorPages = ctx.getConfig()->getErrorPages_();
-    std::map<int, std::string>::const_iterator it = errorPages.find(status_code);
-    if (it != errorPages.end()) {
-        // check if the error page is a file or a string based on second pair (first: isString, second: content or path)
-        // if it's a file, we need to read it and serve it
-        // else already implemented
-        wbuff.insert(wbuff.end(), it->second.begin(), it->second.end());
-    }
+void Response::serveError(const std::string &response) {
+    // std::string respo = getErrorPage();
+    if (!response.empty())
+        wbuff.insert(wbuff.end(), response.begin(), response.end());
     wbuff.insert(wbuff.end(), "\r\n", "\r\n");
 }
 

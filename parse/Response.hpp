@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Response.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aessaadi <aessaadi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 15:53:20 by aessaadi          #+#    #+#             */
-/*   Updated: 2026/04/08 13:25:20 by zalaksya         ###   ########.fr       */
+/*   Updated: 2026/04/08 15:57:14 by aessaadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,12 +40,12 @@ class Response {
     void servePost(std::string &filePath);
     void serveDelete(std::string &filePath);
     void serveHeader();
-    void serveError();
+    void serveError(const std::string &response);
     void serveStaticFile(std::string &filePath);
     void serveCGI(std::string &filePath, std::string method);
     void serveFolder(std::string &filePath);
     void setContentLength(std::string &path);
-    void setContentLength();
+    std::string getErrorPage();
     // std::string getContent() const;
     int getStatusCode() const;
     std::string getMimeType(const std::string& path);
