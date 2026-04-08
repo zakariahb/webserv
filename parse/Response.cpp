@@ -27,6 +27,9 @@ void Response::serve(){
         return ;
     }
 
+    getCgiInterpreter();
+
+
     if (req.getMethod() == Method::GET_)
         serveGet(fileToServe);
     else if (req.getMethod() == Method::POST_)
@@ -55,9 +58,16 @@ std::string Response::getErrorPage() {
             contentLength = it->second.second.size();
             return it->second.second;
         }
-        
-        contentLength = 15;
-        return "new Error Page";
+        std::ifstream errFile(it->second.second.c_str());
+        if (!errFile.is_open()) {
+            status_code = 500;
+            return "Server Error!";
+        }
+        std::stringstream buffer;
+        buffer << errFile.rdbuf();
+        std::string tmp = buffer.str();
+        contentLength = tmp.size();
+        return tmp;
     }
     return "";
 }
@@ -400,7 +410,6 @@ void Response::serveHeader() {
 }
 
 void Response::serveError(const std::string &response) {
-    // std::string respo = getErrorPage();
     if (!response.empty())
         wbuff.insert(wbuff.end(), response.begin(), response.end());
     wbuff.insert(wbuff.end(), "\r\n", "\r\n");
@@ -424,6 +433,7 @@ std::string Response::getCgiInterpreter() {
     std::map<std::string, std::string>::const_iterator it = m.find(ext);
     if (it == m.end())
         return "";
+    std::cout << ext << " -> " << it->second << std::endl;
     return it->second;
 }
 
