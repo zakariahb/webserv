@@ -88,11 +88,17 @@ void Response::serveCGI(std::string &filePath, std::string method) {
     env.push_back("QUERY=" + req.getQuery());
     env.push_back("METHOD=" + method);
     env.push_back("SERVER_PROTOCOL=HTTP/1.0");
+    env.push_back("SCRIPT_NAME=" + req.getPath());
+    env.push_back("PATH_INFO=" + fileToServe);
+
+    std::vector<std::string>::iterator it = env.begin();
+    for(;it != env.end(); it++)
+        std::cout << *it << std::endl;
+    exit(1);
     // (void)method;
-    std::cout << "filepath : " << filePath<< std::endl;
     // std::cout << req.getPath() ctx.file <<
-    std::cout << "file to serve " << fileToServe << std::endl; 
     req.showData();
+    // req.ge
     std::string j ;
     req.getMethod();
     // req.query;
@@ -130,7 +136,7 @@ void Response::serveCGI(std::string &filePath, std::string method) {
 		std::string body;
 		std::string query;
 		close(in_fd[1]);
-        if (req.getMethod() == Method::POST_ && !body.empty())
+        if (method == "POST" && !body.empty())
 			write(in_fd[1], body.c_str(), body.length());
 		std::string out;
 		char buffer[1024];
@@ -373,7 +379,7 @@ void Response::serveHeader() {
     content << "Date: " << dt << "\r\n";
     content << "Content-Type: " << contentType << "\r\n";
     content << "Content-Length: " << contentLength << "\r\n";
-    if (status_code != 400 && ctx.getLocation()->isRedirect())
+    if (status_code != 400 && ctx.getLocation() && ctx.getLocation()->isRedirect())
         content << "Location: " << ctx.getLocation()->getRedirect().second << "\r\n";
     content << "Connection: close\r\n\r\n";
     std::string str = content.str();
@@ -661,12 +667,11 @@ int get_boundary(std::string &content, std::string &boundary)
 }
 void Response::servePost(std::string &filePath)
 {
-    // isCGI = true;
-    // if (isCGI)
-    // {
-        // serveCGI(filePath);
-    //     return ;
-    // } 
+    if (isCGI)
+    {
+        serveCGI(filePath);
+        return ;
+    } 
 
    
     std::map<std::string, std::string> session = ctx.getSession();
