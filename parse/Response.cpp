@@ -9,11 +9,11 @@ Response::Response(Request &req, ClientContext &ctx, std::vector<char> &wbuff)
 void Response::serve(){
     if (req.getErrorCode() != 0) {
         status_code = req.getErrorCode();
-        std::cout << MAGENTA << "serving Response ===>" << status_code << RESET << std::endl;
+        std::cout << MAGENTA << "serving early error Response ===>" << status_code << RESET << std::endl;
         std::string response = getErrorPage();
         serveHeader();
         serveError(response);
-        std::cout << YELLOW << "Response done ===>" << status_code << RESET << std::endl;
+        std::cout << YELLOW << "early error Response done ===>" << status_code << RESET << std::endl;
         return ;
     }
     
@@ -21,14 +21,10 @@ void Response::serve(){
         status_code = ctx.getLocation()->getRedirect().first;
         std::string response = buildPlainResponse();
         contentLength = response.size();
-        std::cout << "Redirect " << status_code <<  " ["<< ctx.getLocation()->getRedirect().second <<"]" << std::endl;
         serveHeader();
         wbuff.insert(wbuff.end(), response.begin(), response.end());
         return ;
     }
-
-    getCgiInterpreter();
-
 
     if (req.getMethod() == Method::GET_)
         serveGet(fileToServe);
@@ -168,11 +164,28 @@ void Response::serveCGI(std::string &filePath, std::string method) {
 }
 
 void Response::serveStaticFile(std::string &filePath) {
+    if (access(filePath.c_str(), F_OK) != 0) {
+        status_code = 404;
+        std::string response = getErrorPage();
+        serveHeader();
+        serveError(response);
+        return ;
+    } else if (access(filePath.c_str(), R_OK) != 0) {
+        status_code = 403;
+        std::string response = getErrorPage();
+        serveHeader();
+        serveError(response);
+        return ;
+    }
+
     _fileStream = new std::ifstream(filePath.c_str(), std::ios::binary);
     if (!_fileStream->is_open()) {
         delete _fileStream;
         _fileStream = NULL;
         status_code = 500;
+        std::string response = getErrorPage();
+        serveHeader();
+        serveError(response);
         return ;
     }
     _fileStream->seekg(0, std::ios::end);
@@ -444,9 +457,11 @@ bool Response::validatePath() {
 
     fileToServe = ctx.getResolvedPath();
 
-    std::cout << "filetoserve :  "  << fileToServe << std::endl; 
-    if (stat(fileToServe.c_str(), &sb) == -1)
-        status_code = errno == EACCES ? 403 : 404;
+    std::cout << "filetoserve: "  << fileToServe << "access() = " << stat(fileToServe.c_str(), &sb) << std::endl; 
+    if (stat(fileToServe.c_str(), &sb) != 0) {
+        status_code = (errno == EACCES || errno == EPERM) ? 403 : 404;
+        std::cout << " stat failed errno " << errno << std::endl;
+    }
     else if (S_ISDIR(sb.st_mode)) {
         for (size_t i = 0; i < ctx.getLocation()->getIndex().size(); i++)
         {
@@ -464,10 +479,12 @@ bool Response::validatePath() {
         } else
             status_code = 403;
     } else if (S_ISREG(sb.st_mode)) {
+        std::cout << " regular file should test for access " << std::endl;
         isCGI = isCgiFile(fileToServe);
         return true;
     } else
         status_code = 403;
+    std::cout << YELLOW "Stats code from validatePath() " << status_code << RESET << std::endl;
     return false;
 }
 
