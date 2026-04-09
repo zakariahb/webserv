@@ -91,7 +91,8 @@ void Response::serveCGI(std::string &filePath, std::string method)
     (void)filePath;
     std::vector<std::string> env;
 
-    env.push_back("CONTENT_LENGTH=" + len);
+    std::string length = intToString(req.getContentLength());
+    env.push_back("CONTENT_LENGTH=" + length);
     env.push_back("CONTENT_TYPE=" + req.getHeader("content-type"));
     env.push_back("QUERY_STRING=" + req.getQuery());
     env.push_back("REQUEST_METHOD=" + method);
@@ -133,7 +134,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
 
         if (method == "POST") {
             std::string file = req.getBodyPath();
-            std::ifstream intfile(file);
+            std::ifstream intfile(file.c_str());
             std::string line;
             std::string body;
             while (std::getline(intfile, line, '\n'))
