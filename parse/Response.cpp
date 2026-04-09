@@ -704,6 +704,19 @@ int get_boundary(std::string &content, std::string &boundary)
     }
     return (0);
 }
+
+void parce_urlencoded(std::ifstream &body)
+{
+    std::map<std::string,std::string> map;
+    std::string    line;
+    while (std::getline(body, line , '&'))
+    {
+        std::string first = line.substr(0, line.find('='));
+        std::string second = line.substr(line.find('=') + 1, line.length() - line.find('=') - 1);
+        map.insert(std::make_pair(first, second));
+    }
+}
+
 void Response::servePost(std::string &filePath)
 {
     if (isCGI)
@@ -721,6 +734,11 @@ void Response::servePost(std::string &filePath)
     if (content == "text/plain") {
         parce_text(in);
         return ;
+    }
+    else if (content == "application/x-www-form-urlencoded")
+    {
+        parce_urlencoded(in);   
+        return;
     }
     else if (!get_boundary(content, boundary)) {
         parce_multipart(in, boundary, isUpload, path,session);
