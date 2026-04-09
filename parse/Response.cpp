@@ -127,6 +127,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
         close(out_fd[0]); close(out_fd[1]);
 
         execve(args[0], args, envp.data());
+
         exit(1); 
     } else {
         close(in_fd[0]);
@@ -149,9 +150,14 @@ void Response::serveCGI(std::string &filePath, std::string method)
         while((read(out_fd[0], &buffer, sizeof(buffer))) > 0)
 			out.append(buffer);
         close(out_fd[0]);
-
         int status;
         waitpid(pid, &status, 0);
+        status_code = 200;
+        std::string response = buildPlainResponse();
+        contentLength = out.size();
+        serveHeader();
+        response = out;
+        wbuff.insert(wbuff.end(), response.begin(), response.end());
     }
 }
 
@@ -359,12 +365,24 @@ void Response::serveDelete(std::string &filePath) {
 }
 
 /*
-// show error
+
+// show error >= 400
 status_code = 403;
 std::string response = getErrorPage();
 serveHeader();
 serveError(response);
 return ;
+
+
+
+// build normal response (not error) < 400
+status_code = 201;
+std::string response = buildPlainResponse();
+contentLength = response.size();
+serveHeader();
+wbuff.insert(wbuff.end(), response.begin(), response.end());
+return ;
+
 */
 
 std::map<int, std::string> Response::statusPair() {
@@ -692,9 +710,7 @@ void Response::servePost(std::string &filePath)
     {
         serveCGI(filePath, "POST");
         return ;
-    } 
-
-   
+    }
     std::map<std::string, std::string> session = ctx.getSession();
     std::string boundary;
     (void)filePath;
@@ -710,7 +726,11 @@ void Response::servePost(std::string &filePath)
         parce_multipart(in, boundary, isUpload, path,session);
         return ;
     }
-    std::cout << RED "no content provided \n";
+    status_code = 201;
+    std::string response = buildPlainResponse();
+    contentLength = response.size();
+    serveHeader();
+    wbuff.insert(wbuff.end(), response.begin(), response.end());
 }
 
 

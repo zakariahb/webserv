@@ -1,9 +1,6 @@
-#!/usr/bin/env python3
+ #!/usr/bin/env python3
 import os
 
-# The mandatory CGI response headers
-print("Content-Type: text/plain")
-print("")
 
 print("======= CGI ENVIRONMENT DUMP =======")
 

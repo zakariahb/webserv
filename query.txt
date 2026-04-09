@@ -31,7 +31,8 @@ Content-Type: text/plain
 
 This is the content of the file!
 ------MyBoundary--
-POST /cgi-bin/script.cgi HTTP/1.1
+POST /cgi-bin/script.py HTTP/1.0
 Content-Type: application/x-www-form-urlencoded
+content-Length: 20
 
 fname=John&lname=Doe
