@@ -88,7 +88,6 @@ std::string intToString(size_t number)
 
 void Response::serveCGI(std::string &filePath, std::string method)
 {
-    (void)filePath;
     std::vector<std::string> env;
 
     std::string length = intToString(req.getContentLength());
@@ -99,7 +98,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
     env.push_back("SERVER_PROTOCOL=HTTP/1.0");
     env.push_back("GATEWAY_INTERFACE=CGI/1.1");
     env.push_back("SCRIPT_NAME=" + req.getPath());
-    env.push_back("PATH_INFO=" + fileToServe);
+    env.push_back("PATH_INFO=" + filePath);
 
    std::vector<char*> envp;
    std::vector<std::string>::iterator it = env.begin();
@@ -117,22 +116,33 @@ void Response::serveCGI(std::string &filePath, std::string method)
 
     int in_fd[2];
     int out_fd[2];
-    if (pipe(in_fd) == -1 || pipe(out_fd) == -1) return;
     pid_t pid = fork();
+    if (pid == -1 || pipe(in_fd) == -1 || pipe(out_fd) == -1)
+    {
+        status_code = 502;
+        std::string response = getErrorPage();
+        serveHeader();
+        serveError(response);
+        return;
+    }
     if (pid == 0) {
         dup2(in_fd[0], STDIN_FILENO);       
         dup2(out_fd[1], STDOUT_FILENO);
         
         close(in_fd[0]); close(in_fd[1]);
         close(out_fd[0]); close(out_fd[1]);
-
         execve(args[0], args, envp.data());
-
+        status_code = 502;
+        std::string response = getErrorPage();
+        serveHeader();
+        serveError(response);
         exit(1); 
-    } else {
+        } 
+        else
+        {
+        time_t start = time(0);
         close(in_fd[0]);
         close(out_fd[1]);
-
         if (method == "POST") {
             std::string file = req.getBodyPath();
             std::ifstream intfile(file.c_str());
@@ -140,18 +150,38 @@ void Response::serveCGI(std::string &filePath, std::string method)
             std::string body;
             while (std::getline(intfile, line, '\n'))
                 body += line += '\n';
-            if (!body.empty()) {
-                write(in_fd[1], body.c_str(), body.length());
+            if (POLL_IN)
+            {
+                if (!body.empty()) {
+                    write(in_fd[1], body.c_str(), body.length());
+                }
             }
         }
         close(in_fd[1]);
+        
         std::string out;
         char buffer[4096];
-        while((read(out_fd[0], &buffer, sizeof(buffer))) > 0)
-			out.append(buffer);
+        if (POLLOUT)
+        {
+            while((read(out_fd[0], &buffer, sizeof(buffer))) > 0)
+                out.append(buffer);
+        }
         close(out_fd[0]);
         int status;
-        waitpid(pid, &status, 0);
+        while(1){
+            pid_t res = waitpid(pid, &status, WNOHANG);
+            if (res == pid)
+                break;
+            if (time(0) - start > 5)
+            {
+                kill(pid, SIGKILL);
+                waitpid(pid, &status, 0);
+                break;
+            }
+        }
+
+
+
         status_code = 200;
         std::string response = buildPlainResponse();
         contentLength = out.size();
@@ -401,12 +431,13 @@ std::map<int, std::string> Response::statusPair() {
     status.insert(std::pair<int, std::string>(403, "Forbidden"));
     status.insert(std::pair<int, std::string>(404, "Not Found"));
     status.insert(std::pair<int, std::string>(405, "Method Not Allowed"));
+    status.insert(std::pair<int, std::string>(502, "Gateway Timeout"));
     status.insert(std::pair<int, std::string>(411, "Length Required"));
     status.insert(std::pair<int, std::string>(413, "Content Too Large"));
 
     status.insert(std::pair<int, std::string>(500, "Internal Server Error"));
     status.insert(std::pair<int, std::string>(501, "Not Implemented"));
-    status.insert(std::pair<int, std::string>(502, "Bad Gateway")); // 
+    status.insert(std::pair<int, std::string>(502, "Bad Gateway"));
     status.insert(std::pair<int, std::string>(503, "Service Unavailable"));
     status.insert(std::pair<int, std::string>(505, "HTTP Version Not Supported"));
     return status;
@@ -620,30 +651,34 @@ std::string getName()
     std::string name(intToString(datetime.tm_hour) + ':' + intToString(datetime.tm_min) + ':' + intToString(datetime.tm_sec));
     return name;
 }
-void execute(std::map<std::string, std::string> &map, std::string &value, bool &isUpload, std::string &path,  std::map<std::string, std::string> &session)
+int execute(std::map<std::string, std::string> &map, std::string &value, ClientContext &ctx)
 {
-    (void)isUpload;
+    std::string path = ctx.getLocation()->getUploadPath();
     if (map.find("filename") != map.end())
     {
         if (map["filename"].empty())
             map["filename"] = getName();
-        // if (!isUpload)
-        //     return ;
+        if (!ctx.getLocation()->isUploadEnabled())
+        {
+        //     status_code = 502;
+        // std::string response = getErrorPage();
+        // serveHeader();
+        // serveError(response);
+        // return (1);
+        }
         std::ofstream infile((path + '/'+ map["filename"]).c_str());
         infile << value;
-        return ;
     }
     else if (map.find("name") != map.end())
     {
         std::pair<std::string, std::string> pair;
         pair.first = map.at("name");
         pair.second = value;
-        session.insert(pair);
-        return;
-        // add to the clinet map
+        ctx.setInfo(pair);
     }
+    return(0);
 }
-void parce_multipart(std::ifstream &body, std::string &boundary, bool &isUpload, std::string &path, std::map<std::string, std::string> &session)
+int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &ctx)
 {
 
     bool flag = false;
@@ -659,12 +694,14 @@ void parce_multipart(std::ifstream &body, std::string &boundary, bool &isUpload,
     {
         // std::cout << "line  : " << line << std::endl;
         if (line == end){
-            execute(map, value, isUpload, path, session);
+            if (execute(map, value, ctx))
+                return (1);
             break;
         }
         if (line == boundary)
         {
-            execute(map, value, isUpload,path, session);
+            if (execute(map, value, ctx))
+                return (1);
             flag = false;
             map.clear();
             value.clear();
@@ -678,6 +715,7 @@ void parce_multipart(std::ifstream &body, std::string &boundary, bool &isUpload,
         }
         fill_map(line, flag, map);
     }
+    return (0);
 }
 
 void parce_text(std::ifstream &body)
@@ -705,15 +743,14 @@ int get_boundary(std::string &content, std::string &boundary)
     return (0);
 }
 
-void parce_urlencoded(std::ifstream &body)
+void parce_urlencoded(std::ifstream &body, ClientContext &ctx)
 {
-    std::map<std::string,std::string> map;
     std::string    line;
     while (std::getline(body, line , '&'))
     {
         std::string first = line.substr(0, line.find('='));
         std::string second = line.substr(line.find('=') + 1, line.length() - line.find('=') - 1);
-        map.insert(std::make_pair(first, second));
+        ctx.setInfo(std::make_pair(first, second));
     }
 }
 
@@ -724,11 +761,7 @@ void Response::servePost(std::string &filePath)
         serveCGI(filePath, "POST");
         return ;
     }
-    std::map<std::string, std::string> session = ctx.getSession();
     std::string boundary;
-    (void)filePath;
-    bool isUpload = ctx.getLocation()->isUploadEnabled();
-    std::string path = ctx.getLocation()->getUploadPath();
     std::ifstream in(req.getBodyPath().c_str());
     std::string content = req.getHeader("content-type");
     if (content == "text/plain") {
@@ -737,11 +770,11 @@ void Response::servePost(std::string &filePath)
     }
     else if (content == "application/x-www-form-urlencoded")
     {
-        parce_urlencoded(in);   
+        parce_urlencoded(in, ctx);   
         return;
     }
     else if (!get_boundary(content, boundary)) {
-        parce_multipart(in, boundary, isUpload, path,session);
+        parce_multipart(in, boundary, ctx);
         return ;
     }
     status_code = 201;

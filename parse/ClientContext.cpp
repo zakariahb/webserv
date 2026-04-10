@@ -13,9 +13,14 @@ ClientContext& ClientContext::operator=(const ClientContext &o) {
 
 ClientContext::~ClientContext() {}
 
-std::map<std::string , std::string>  ClientContext::getSession()
+std::map<std::string , std::string>  ClientContext::getInfo()
 {
-    return this->session;
+    return this->info;
+}
+
+void ClientContext::setInfo(std::pair<std::string, std::string> pair)
+{
+    info.insert(pair);
 }
 void ClientContext::resolve(Request &req) {
     // Step 2: Find matching location
