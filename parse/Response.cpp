@@ -179,9 +179,6 @@ void Response::serveCGI(std::string &filePath, std::string method)
                 break;
             }
         }
-
-
-
         status_code = 200;
         std::string response = buildPlainResponse();
         contentLength = out.size();
@@ -656,18 +653,10 @@ int execute(std::map<std::string, std::string> &map, std::string &value, ClientC
     std::string path = ctx.getLocation()->getUploadPath();
     if (map.find("filename") != map.end())
     {
-        if (map["filename"].empty())
-            map["filename"] = getName();
-        if (!ctx.getLocation()->isUploadEnabled())
-        {
-        //     status_code = 502;
-        // std::string response = getErrorPage();
-        // serveHeader();
-        // serveError(response);
-        // return (1);
-        }
         std::ofstream infile((path + '/'+ map["filename"]).c_str());
         infile << value;
+        infile.close();
+        
     }
     else if (map.find("name") != map.end())
     {
@@ -691,8 +680,7 @@ int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &c
     end = end.erase(end.length() - 1);
     end += "--\r";
     while (std::getline(body, line, '\n'))
-    {
-        // std::cout << "line  : " << line << std::endl;
+    { 
         if (line == end){
             if (execute(map, value, ctx))
                 return (1);
@@ -766,22 +754,44 @@ void Response::servePost(std::string &filePath)
     std::string content = req.getHeader("content-type");
     if (content == "text/plain") {
         parce_text(in);
+        status_code = 200;
+        std::string response = buildPlainResponse();
+        contentLength = response.size();
+        serveHeader();
+        wbuff.insert(wbuff.end(), response.begin(), response.end());
         return ;
     }
     else if (content == "application/x-www-form-urlencoded")
     {
-        parce_urlencoded(in, ctx);   
+        parce_urlencoded(in, ctx);
+        status_code = 200;
+        std::string response = buildPlainResponse();
+        contentLength = response.size();
+        serveHeader();
+        wbuff.insert(wbuff.end(), response.begin(), response.end());
         return;
     }
     else if (!get_boundary(content, boundary)) {
+        if (boundary.empty() || !ctx.getLocation()->isUploadEnabled())
+        {
+            if (boundary.empty())
+                status_code = 400;
+            if (!ctx.getLocation()->isUploadEnabled())
+                status_code = 403;
+            std::string response = getErrorPage();
+            serveHeader();
+            serveError(response);
+            return ;
+            
+        }
         parce_multipart(in, boundary, ctx);
+        status_code = 201;
+        std::string response = buildPlainResponse();
+        contentLength = response.size();
+        serveHeader();
+        wbuff.insert(wbuff.end(), response.begin(), response.end());
         return ;
     }
-    status_code = 201;
-    std::string response = buildPlainResponse();
-    contentLength = response.size();
-    serveHeader();
-    wbuff.insert(wbuff.end(), response.begin(), response.end());
 }
 
 
