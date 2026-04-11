@@ -118,8 +118,15 @@ void Response::serveCGI(std::string &filePath, std::string method)
 
     int in_fd[2];
     int out_fd[2];
+    if (pipe(in_fd) == -1 || pipe(out_fd) == -1) {
+        status_code = 502;
+        std::string response = getErrorPage();
+        serveHeader();
+        serveError(response);
+        return;
+    }
     pid_t pid = fork();
-    if (pid == -1 || pipe(in_fd) == -1 || pipe(out_fd) == -1)
+    if (pid == -1)
     {
         status_code = 502;
         std::string response = getErrorPage();
@@ -139,9 +146,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
         serveHeader();
         serveError(response);
         exit(1); 
-        } 
-        else
-        {
+    } else {
         time_t start = time(0);
         close(in_fd[0]);
         close(out_fd[1]);
@@ -163,8 +168,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
         
         std::string out;
         char buffer[4096];
-        if (POLLOUT)
-        {
+        if (POLLOUT) {
             while((read(out_fd[0], &buffer, sizeof(buffer))) > 0)
                 out.append(buffer);
         }
@@ -181,8 +185,9 @@ void Response::serveCGI(std::string &filePath, std::string method)
                 break;
             }
         }
+        std::cout << GREEN "OUT : " << out << std::endl;
         status_code = 200;
-        std::string response = buildPlainResponse();
+        std::string response;
         contentLength = out.size();
         serveHeader();
         response = out;

@@ -120,6 +120,7 @@ static const struct { const char* ext; const char* mime; } MIME_TABLE[] = {
 #define BOLD    "\033[1m"
 
 class ServerManager;
+class SessionManager;
 
 class Location;
 class ConfigParser;
@@ -143,6 +144,7 @@ class Response;
 #include "config/ConfigParser.hpp"
 #include "server/Client.hpp"
 #include "server/ServerManager.hpp"
+#include "parse/SessionManager.hpp"
 
 std::string joinPath(const std::string &base, const std::string &path);
 
