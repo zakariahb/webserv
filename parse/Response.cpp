@@ -100,6 +100,8 @@ void Response::serveCGI(std::string &filePath, std::string method)
     env.push_back("SCRIPT_NAME=" + req.getPath());
     env.push_back("PATH_INFO=" + filePath);
 
+    std::cout << req.getPath() << std::endl;
+    std::cout << filePath << std::endl;
    std::vector<char*> envp;
    std::vector<std::string>::iterator it = env.begin();
     envp.reserve(env.size() + 1);
@@ -495,7 +497,7 @@ bool Response::validatePath() {
 
     fileToServe = ctx.getResolvedPath();
 
-    std::cout << "filetoserve: "  << fileToServe << "access() = " << stat(fileToServe.c_str(), &sb) << std::endl; 
+    std::cout << "filetoserve: ["  << fileToServe << "] access() = " << stat(fileToServe.c_str(), &sb) << std::endl; 
     if (stat(fileToServe.c_str(), &sb) != 0) {
         status_code = (errno == EACCES || errno == EPERM) ? 403 : 404;
         std::cout << " stat failed errno " << errno << std::endl;
@@ -503,7 +505,7 @@ bool Response::validatePath() {
     else if (S_ISDIR(sb.st_mode)) {
         for (size_t i = 0; i < ctx.getLocation()->getIndex().size(); i++)
         {
-            std::cout << "trying " << (fileToServe + ctx.getLocation()->getIndex()[i]) << std::endl;
+            std::cout << "trying " << (fileToServe + "/" + ctx.getLocation()->getIndex()[i]) << std::endl;
             if (stat((fileToServe + "/" + ctx.getLocation()->getIndex()[i]).c_str(), &sb) == 0 && S_ISREG(sb.st_mode)) {
                 fileToServe += "/" + ctx.getLocation()->getIndex()[i];
                 std::cout << GREEN << "Index file to serve is " << fileToServe << RESET << std::endl;
@@ -515,7 +517,7 @@ bool Response::validatePath() {
             isDir = true;
             return true;
         } else
-            status_code = 403;
+            status_code = 404;
     } else if (S_ISREG(sb.st_mode)) {
         std::cout << " regular file should test for access " << std::endl;
         isCGI = isCgiFile(fileToServe);
@@ -725,9 +727,14 @@ int get_boundary(std::string &content, std::string &boundary)
     {
         size_t pos = content.find("boundary=");
         if (pos == std::string::npos)
-            return (1);
+        {
+            boundary = "";
+            return (0);
+        }
         boundary = "--" + content.substr(pos + 9) + '\r';
     }
+    else
+        boundary = "";
     return (0);
 }
 
