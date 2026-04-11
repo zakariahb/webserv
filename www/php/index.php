@@ -1,5 +1,12 @@
 <?php 
-header('Content-Type: text/html; charset=utf-8');
+
+session_start();
+
+if (isset($_COOKIE["name"]))
+    echo "the cookie name is ".$_COOKIE["name"]."<br />";
+else 
+    echo "the cookie name is not exist<br />";
+
 
 echo "hello world from index.php<br />";
 
@@ -30,7 +37,7 @@ else if ($_SERVER['REQUEST_METHOD'] == "GET") {
 <hr>
 
 <h3>POST Form</h3>
-<form action="/index.php/test/path" method="POST">
+<form action="/index.php" method="POST">
     <label>First name:</label><br />
     <input type="text" name="first_name"><br />
 
@@ -46,7 +53,7 @@ else if ($_SERVER['REQUEST_METHOD'] == "GET") {
 <hr>
 
 <h3>GET Form</h3>
-<form action="/index.php/test/path" method="GET">
+<form action="/index.php" method="GET">
     <label>First name:</label><br />
     <input type="text" name="first_name"><br />
 

@@ -25,7 +25,7 @@ void Response::serve(){
         wbuff.insert(wbuff.end(), response.begin(), response.end());
         return ;
     }
-
+    req.showData();
     if (req.getMethod() == Method::GET_)
         serveGet(fileToServe);
     else if (req.getMethod() == Method::POST_)
@@ -90,20 +90,32 @@ void Response::serveCGI(std::string &filePath, std::string method)
 {
     std::vector<std::string> env;
 
-    std::string length = intToString(req.getContentLength());
+    std::string length = intToString(ctx.getContentLength());
+    std::cout << YELLOW << "cl: " << ctx.getContentLength() << std::endl;
     env.push_back("CONTENT_LENGTH=" + length);
     env.push_back("CONTENT_TYPE=" + req.getHeader("content-type"));
     env.push_back("QUERY_STRING=" + req.getQuery());
     env.push_back("REQUEST_METHOD=" + method);
     env.push_back("SERVER_PROTOCOL=HTTP/1.0");
     env.push_back("GATEWAY_INTERFACE=CGI/1.1");
+    std::cout << YELLOW << " filePath " << filePath << std::endl;
+    std::cout << YELLOW << " fileToServe " << fileToServe << std::endl;
+    std::cout << YELLOW << " req.getPath() " << req.getPath() << std::endl;
+    env.push_back("SCRIPT_FILENAME=" + fileToServe);
     env.push_back("SCRIPT_NAME=" + req.getPath());
-    env.push_back("PATH_INFO=" + filePath);
+    env.push_back("PATH_INFO=");
+    if (!req.getHeader("cookie").empty())
+    {
+        std::cout << MAGENTA << "YES COOKIE EXISSSSSST " << req.getHeader("cookie") << std::endl;
+        env.push_back("HTTP_COOKIE=" + req.getHeader("cookie"));
+    }
+    
+    env.push_back("REDIRECT_STATUS=200");
 
     std::cout << req.getPath() << std::endl;
     std::cout << filePath << std::endl;
-   std::vector<char*> envp;
-   std::vector<std::string>::iterator it = env.begin();
+    std::vector<char *> envp;
+    std::vector<std::string>::iterator it = env.begin();
     envp.reserve(env.size() + 1);
     for (;it != env.end();it++)
         envp.push_back(const_cast<char*>(it->c_str()));
@@ -151,27 +163,30 @@ void Response::serveCGI(std::string &filePath, std::string method)
         close(in_fd[0]);
         close(out_fd[1]);
         if (method == "POST") {
+            std::cout << RED << "POSTING in CGI in process ...." << std::endl;
             std::string file = req.getBodyPath();
             std::ifstream intfile(file.c_str());
             std::string line;
-            std::string body;
-            while (std::getline(intfile, line, '\n'))
-                body += line += '\n';
-            if (POLL_IN)
-            {
+            std::ifstream f(file.c_str(), std::ios::binary);
+std::string body((std::istreambuf_iterator<char>(f)),
+                  std::istreambuf_iterator<char>());
+            std::cout << "body : " << body << std::endl;
+            // if (POLL_IN)
+            // {
                 if (!body.empty()) {
                     write(in_fd[1], body.c_str(), body.length());
                 }
-            }
+            // }
         }
         close(in_fd[1]);
         
         std::string out;
         char buffer[4096];
-        if (POLLOUT) {
-            while((read(out_fd[0], &buffer, sizeof(buffer))) > 0)
-                out.append(buffer);
-        }
+        ssize_t bytes;
+        // if (POLLOUT) {
+        while ((bytes = read(out_fd[0], buffer, sizeof(buffer))) > 0)
+            out.append(buffer, bytes);
+        // }
         close(out_fd[0]);
         int status;
         while(1){
@@ -185,13 +200,11 @@ void Response::serveCGI(std::string &filePath, std::string method)
                 break;
             }
         }
-        std::cout << GREEN "OUT : " << out << std::endl;
         status_code = 200;
-        std::string response;
         contentLength = out.size();
+        contentType = "text/html";
         serveHeader();
-        response = out;
-        wbuff.insert(wbuff.end(), response.begin(), response.end());
+        wbuff.insert(wbuff.end(), out.begin(), out.end());
     }
 }
 
@@ -446,6 +459,9 @@ std::map<int, std::string> Response::statusPair() {
     status.insert(std::pair<int, std::string>(505, "HTTP Version Not Supported"));
     return status;
 }
+
+// void Response::serveHeaderCGI() { 
+// }
 
 void Response::serveHeader() {
     

@@ -75,6 +75,7 @@ void ClientContext::resolve(Request &req) {
         if (!contentLengthHeader.empty()) {
             hasContentLength = true;
             contentLength = static_cast<size_t>(std::strtoull(contentLengthHeader.c_str(), NULL, 10));
+            std::cout << GREEN << "content-length : h " << contentLengthHeader << " intvlaue " << contentLength <<  std::endl;
             req.setContentLength(contentLength);
         }
     }
