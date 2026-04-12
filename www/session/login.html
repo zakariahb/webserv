@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Cookies & session Tester</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1a1a1a;
+    }
+    .card {
+      background: #fff;
+      border: 0.5px solid #e0e0e0;
+      border-radius: 14px;
+      padding: 2rem 2.5rem;
+      width: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    h1 { font-size: 20px; font-weight: 500; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 13px; color: #666; }
+    input {
+      border: 0.5px solid #ccc;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input:focus { border-color: #555; }
+    button {
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.85; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .notice {
+      font-size: 13px;
+      color: #555;
+      text-align: center;
+      min-height: 20px;
+    }
+    nav { font-size: 13px; color: #888; text-align: center; }
+    nav a { color: #1a1a1a; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Login</h1>
+
+    <div class="field">
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="ayoub" value="ayoub" />
+    </div>
+
+    <div class="field">
+      <label for="role">Role</label>
+      <input type="text" id="role" placeholder="admin" value="admin" />
+    </div>
+
+    <div class="field">
+      <label for="theme">Theme preference</label>
+      <input type="text" id="theme" placeholder="dark" value="dark" />
+    </div>
+
+    <button id="loginBtn" onclick="login()">Set cookies &amp; login</button>
+    <div class="notice" id="notice"></div>
+
+    <nav>
+      <a href="index.html">→ index</a> &nbsp;|&nbsp;
+      <a href="logout.html">→ logout</a>
+    </nav>
+  </div>
+
+  <script>
+    function setCookie(name, value, days) {
+      const expires = new Date(Date.now() + days * 864e5).toUTCString();
+      document.cookie = `${name}=${encodeURIComponent(value)}; expires=${expires}; path=/; SameSite=Lax`;
+    }
+
+    function login() {
+      const username = document.getElementById('username').value.trim();
+      const role     = document.getElementById('role').value.trim();
+      const theme    = document.getElementById('theme').value.trim();
+
+      if (!username) { alert('Username is required.'); return; }
+
+      setCookie('username',   username, 7);
+      setCookie('role',       role,     7);
+      setCookie('theme',      theme,    7);
+      setCookie('loggedInAt', new Date().toISOString(), 7);
+      setCookie('sessionId',  Math.random().toString(36).slice(2), 7);
+
+      const btn    = document.getElementById('loginBtn');
+      const notice = document.getElementById('notice');
+      btn.disabled = true;
+
+      let secs = 3;
+      notice.textContent = `Cookies set! Redirecting in ${secs}s…`;
+      const t = setInterval(() => {
+        secs--;
+        if (secs > 0) {
+          notice.textContent = `Cookies set! Redirecting in ${secs}s…`;
+        } else {
+          clearInterval(t);
+          window.location.href = 'index.html';
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

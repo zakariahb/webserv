@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logout — Cookies & session Tester</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1a1a1a;
+    }
+    .card {
+      background: #fff;
+      border: 0.5px solid #e0e0e0;
+      border-radius: 14px;
+      padding: 2rem 2.5rem;
+      width: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      text-align: center;
+    }
+    h1 { font-size: 20px; font-weight: 500; }
+    .notice { font-size: 14px; color: #555; }
+    .countdown { font-size: 32px; font-weight: 500; color: #1a1a1a; }
+    nav { font-size: 13px; color: #888; }
+    nav a { color: #1a1a1a; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Logged out</h1>
+    <p class="notice">You have been logged out. Redirecting to index in…</p>
+    <div class="countdown" id="countdown">3</div>
+    <nav>
+      <a href="index.html">go now →</a>
+    </nav>
+  </div>
+
+  <script>
+    let secs = 3;
+    const el = document.getElementById('countdown');
+
+    const t = setInterval(() => {
+      secs--;
+      el.textContent = secs;
+      if (secs <= 0) {
+        clearInterval(t);
+        window.location.href = 'index.html';
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

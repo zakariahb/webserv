@@ -242,7 +242,23 @@ void Response::serveStaticFile(std::string &filePath) {
         serveError(response);
         return ;
     }
+    if (ctx.getLocation()->getPath() == "/session") {
+        std::cout << GREEN << "SESSION : ==> " << std::endl;
+        std::string cookieHeader = req.getHeader("cookie");
+        if (!cookieHeader.empty()) {
+            std::cout << "cookie header should be added to session table SERVER" << std::endl;
+            if (cookieHeader.find("AAZWS_SESSION=") != std::string::npos) {
+                std::cout << "session found in header and should lookup in the table " << std::endl;
+            }
+        }
+        if (filePath.find("/logout.html") != std::string::npos) {
+            if (cookieHeader.find("AAZWS_SESSION=") != std::string::npos) {
+                std::cout << "should delete session from session table and return empty Set-Cookie" << std::endl;
+            }
+        }
 
+        std::cout << RESET << std::endl;
+    }
     _fileStream = new std::ifstream(filePath.c_str(), std::ios::binary);
     if (!_fileStream->is_open()) {
         delete _fileStream;
