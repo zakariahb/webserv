@@ -161,6 +161,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
     } else {
         time_t start = time(0);
         close(in_fd[0]);
+        std::cout << "hh\n";
         close(out_fd[1]);
         if (method == "POST") {
             std::cout << RED << "POSTING in CGI in process ...." << std::endl;
@@ -168,38 +169,60 @@ void Response::serveCGI(std::string &filePath, std::string method)
             std::ifstream intfile(file.c_str());
             std::string line;
             std::ifstream f(file.c_str(), std::ios::binary);
-std::string body((std::istreambuf_iterator<char>(f)),
+            std::string body((std::istreambuf_iterator<char>(f)),
                   std::istreambuf_iterator<char>());
             std::cout << "body : " << body << std::endl;
-            // if (POLL_IN)
-            // {
                 if (!body.empty()) {
                     write(in_fd[1], body.c_str(), body.length());
                 }
-            // }
         }
         close(in_fd[1]);
         
         std::string out;
         char buffer[4096];
-        ssize_t bytes;
-        // if (POLLOUT) {
-        while ((bytes = read(out_fd[0], buffer, sizeof(buffer))) > 0)
-            out.append(buffer, bytes);
-        // }
-        close(out_fd[0]);
+        // ssize_t bytes;`
         int status;
-        while(1){
-            pid_t res = waitpid(pid, &status, WNOHANG);
-            if (res == pid)
-                break;
-            if (time(0) - start > 5)
-            {
+        fcntl(out_fd[0], F_SETFL, O_NONBLOCK);
+        // while (1)
+        // {
+        //     if (time(0) - start > 5)
+        //     {
+        //         kill(pid, SIGKILL);
+        //         waitpid(pid, &status, 0);
+        //         close(out_fd[0]);
+
+        //     }
+        //     close(out_fd[0]);
+        //     bytes = read(out_fd[0], buffer, sizeof(buffer));
+        //     if(bytes > 0)   
+        //         out.append(buffer, bytes);
+        //     else
+        //         break ;
+
+        // }
+        while (true) {
+            if (time(0) - start > 5) {
                 kill(pid, SIGKILL);
                 waitpid(pid, &status, 0);
+                status_code = 502;
+                std::string response = getErrorPage();
+                serveHeader();
+                serveError(response);
+                return;
+                // timedOut = true;
                 break;
             }
+            ssize_t bytes = read(out_fd[0], buffer, sizeof(buffer));
+            if (bytes > 0)
+                out.append(buffer, bytes);
+            else if (bytes == 0)   // EOF
+                break;
+            else if (errno == EAGAIN)
+                continue;          // no data yet, loop and check timeout again
+            else
+                break;             // real error
         }
+        waitpid(pid, &status, WNOHANG);
         status_code = 200;
         contentLength = out.size();
         contentType = "text/html";
@@ -448,14 +471,14 @@ std::map<int, std::string> Response::statusPair() {
     status.insert(std::pair<int, std::string>(403, "Forbidden"));
     status.insert(std::pair<int, std::string>(404, "Not Found"));
     status.insert(std::pair<int, std::string>(405, "Method Not Allowed"));
-    status.insert(std::pair<int, std::string>(502, "Gateway Timeout"));
     status.insert(std::pair<int, std::string>(411, "Length Required"));
     status.insert(std::pair<int, std::string>(413, "Content Too Large"));
-
+    
     status.insert(std::pair<int, std::string>(500, "Internal Server Error"));
     status.insert(std::pair<int, std::string>(501, "Not Implemented"));
     status.insert(std::pair<int, std::string>(502, "Bad Gateway"));
     status.insert(std::pair<int, std::string>(503, "Service Unavailable"));
+    status.insert(std::pair<int, std::string>(504, "Gateway Timeout"));
     status.insert(std::pair<int, std::string>(505, "HTTP Version Not Supported"));
     return status;
 }
