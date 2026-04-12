@@ -86,6 +86,26 @@ std::string intToString(size_t number)
 }
 
 
+
+int check_content(std::string &str, std::string &ext)
+{
+    std::cout << "ext : " << ext << std::endl;
+    if (ext == ".py")
+    {
+        //python
+    }
+    else 
+    {
+        std::string out = str.substr(str.find("\r\n\r\n") + 4, str.length() - (str.find("\r\n\r\n") + 4));
+        std::ofstream file("ayzki");
+
+        file << out ;
+        return (0);
+    }
+        // php
+
+    return (0);
+}
 void Response::serveCGI(std::string &filePath, std::string method)
 {
     std::vector<std::string> env;
@@ -137,6 +157,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
         serveError(response);
         return;
     }
+    fcntl(out_fd[0], F_SETFL, O_NONBLOCK);
     pid_t pid = fork();
     if (pid == -1)
     {
@@ -171,7 +192,6 @@ void Response::serveCGI(std::string &filePath, std::string method)
             std::ifstream f(file.c_str(), std::ios::binary);
             std::string body((std::istreambuf_iterator<char>(f)),
                   std::istreambuf_iterator<char>());
-            std::cout << "body : " << body << std::endl;
                 if (!body.empty()) {
                     write(in_fd[1], body.c_str(), body.length());
                 }
@@ -180,49 +200,26 @@ void Response::serveCGI(std::string &filePath, std::string method)
         
         std::string out;
         char buffer[4096];
-        // ssize_t bytes;`
         int status;
-        fcntl(out_fd[0], F_SETFL, O_NONBLOCK);
-        // while (1)
-        // {
-        //     if (time(0) - start > 5)
-        //     {
-        //         kill(pid, SIGKILL);
-        //         waitpid(pid, &status, 0);
-        //         close(out_fd[0]);
-
-        //     }
-        //     close(out_fd[0]);
-        //     bytes = read(out_fd[0], buffer, sizeof(buffer));
-        //     if(bytes > 0)   
-        //         out.append(buffer, bytes);
-        //     else
-        //         break ;
-
-        // }
         while (true) {
             if (time(0) - start > 5) {
                 kill(pid, SIGKILL);
                 waitpid(pid, &status, 0);
-                status_code = 502;
+                status_code = 504;
                 std::string response = getErrorPage();
                 serveHeader();
                 serveError(response);
                 return;
-                // timedOut = true;
-                break;
             }
             ssize_t bytes = read(out_fd[0], buffer, sizeof(buffer));
             if (bytes > 0)
                 out.append(buffer, bytes);
-            else if (bytes == 0)   // EOF
+            else if (bytes == 0)
                 break;
-            else if (errno == EAGAIN)
-                continue;          // no data yet, loop and check timeout again
-            else
-                break;             // real error
         }
+        close(out_fd[0]);
         waitpid(pid, &status, WNOHANG);
+        // check_content(out, ext);
         status_code = 200;
         contentLength = out.size();
         contentType = "text/html";
