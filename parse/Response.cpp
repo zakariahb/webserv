@@ -152,7 +152,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
         
         close(in_fd[0]); close(in_fd[1]);
         close(out_fd[0]); close(out_fd[1]);
-        execve(args[0], args, envp.data());
+        execve(args[0], args, &envp[0]);
         status_code = 502;
         std::string response = getErrorPage();
         serveHeader();
@@ -456,6 +456,7 @@ std::map<int, std::string> Response::statusPair() {
     status.insert(std::pair<int, std::string>(501, "Not Implemented"));
     status.insert(std::pair<int, std::string>(502, "Bad Gateway"));
     status.insert(std::pair<int, std::string>(503, "Service Unavailable"));
+    status.insert(std::pair<int, std::string>(504, "Gateway Timeout"));
     status.insert(std::pair<int, std::string>(505, "HTTP Version Not Supported"));
     return status;
 }
