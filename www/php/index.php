@@ -32,8 +32,8 @@ else if ($_SERVER['REQUEST_METHOD'] == "GET") {
     echo "- age : " . ($_GET['age'] ?? '') . "<br /><br />";
 }
 
-for($i=0; $i < 7; $i++)
-    sleep(1);
+// for($i=0; $i < 7; $i++)
+//     sleep(1);
 ?>
 
 <hr>

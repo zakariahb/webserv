@@ -86,7 +86,35 @@ std::string intToString(size_t number)
 }
 
 
+// Helper function to trim whitespace (since C++98 lacks a built-in trim)
+std::string ttrim(const std::string& s) {
+    std::string whitespace = " \t\r\n";
+    size_t first = s.find_first_not_of(whitespace);
+    if (first == std::string::npos) return "";
+    size_t last = s.find_last_not_of(whitespace);
+    return s.substr(first, (last - first + 1));
+}
 
+std::map<std::string, std::string> parseHeaders(const std::string& raw) {
+    std::map<std::string, std::string> headers;
+    std::istringstream stream(raw);
+    std::string line;
+
+    // Read line by line
+    while (std::getline(stream, line)) {
+        size_t colonPos = line.find(':');
+        
+        if (colonPos != std::string::npos) {
+            // Extract key and value based on the first colon position
+            std::string key = line.substr(0, colonPos);
+            std::string value = line.substr(colonPos + 1);
+
+            // Trim and insert into map
+            headers[ttrim(key)] = ttrim(value);
+        }
+    }
+    return headers;
+}
 int check_content(std::string &str, std::string &ext)
 {
     std::cout << "ext : " << ext << std::endl;
@@ -96,6 +124,16 @@ int check_content(std::string &str, std::string &ext)
     }
     else 
     {
+        std::string ba = str.substr(0, str.find("\r\n\r\n"));
+        std::map<std::string, std::string>  map = parseHeaders(ba);
+        std::cout << "str : " << ba << std::endl;
+        std::map<std::string, std::string>::iterator it;
+        for (it = map.begin(); it != map.end(); ++it) {
+            std::cout << "Key: [" << it->first << "] | Value: [" << it->second << "]" << std::endl;
+    }
+
+
+        std::cout << GREEN "hhh\n" RESET;
         std::string out = str.substr(str.find("\r\n\r\n") + 4, str.length() - (str.find("\r\n\r\n") + 4));
         std::ofstream file("ayzki");
 
@@ -125,15 +163,11 @@ void Response::serveCGI(std::string &filePath, std::string method)
     env.push_back("SCRIPT_NAME=" + req.getPath());
     env.push_back("PATH_INFO=");
     if (!req.getHeader("cookie").empty())
-    {
-        std::cout << MAGENTA << "YES COOKIE EXISSSSSST " << req.getHeader("cookie") << std::endl;
         env.push_back("HTTP_COOKIE=" + req.getHeader("cookie"));
-    }
     
     env.push_back("REDIRECT_STATUS=200");
 
     std::cout << req.getPath() << std::endl;
-    std::cout << filePath << std::endl;
     std::vector<char *> envp;
     std::vector<std::string>::iterator it = env.begin();
     envp.reserve(env.size() + 1);
@@ -150,7 +184,8 @@ void Response::serveCGI(std::string &filePath, std::string method)
 
     int in_fd[2];
     int out_fd[2];
-    if (pipe(in_fd) == -1 || pipe(out_fd) == -1) {
+    if (pipe(in_fd) == -1 || pipe(out_fd) == -1)
+    {
         status_code = 502;
         std::string response = getErrorPage();
         serveHeader();
@@ -182,10 +217,8 @@ void Response::serveCGI(std::string &filePath, std::string method)
     } else {
         time_t start = time(0);
         close(in_fd[0]);
-        std::cout << "hh\n";
         close(out_fd[1]);
         if (method == "POST") {
-            std::cout << RED << "POSTING in CGI in process ...." << std::endl;
             std::string file = req.getBodyPath();
             std::ifstream intfile(file.c_str());
             std::string line;
@@ -219,7 +252,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
         }
         close(out_fd[0]);
         waitpid(pid, &status, WNOHANG);
-        // check_content(out, ext);
+        check_content(out, ext);
         status_code = 200;
         contentLength = out.size();
         contentType = "text/html";
