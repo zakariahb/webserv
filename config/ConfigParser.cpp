@@ -94,6 +94,7 @@ static std::map<int, std::pair<bool, std::string> > getDefaultErrorPages() {
     m[501] = std::pair<bool, std::string>(false, "<html><head><title>501 Not Implemented</title></head><body><center><h1>501 Not Implemented</h1></center><hr><center>webserv/1.0</center></body></html>");
     m[502] = std::pair<bool, std::string>(false, "<html><head><title>502 Bad Gateway</title></head><body><center><h1>502 Bad Gateway</h1></center><hr><center>webserv/1.0</center></body></html>");
     m[503] = std::pair<bool, std::string>(false, "<html><head><title>503 Service Unavailable</title></head><body><center><h1>503 Service Unavailable</h1></center><hr><center>webserv/1.0</center></body></html>");
+    m[504] = std::pair<bool, std::string>(false, "<html><head><title>504 Gateway Timeout</title></head><body><center><h1>504 Gateway Timeout</h1></center><hr><center>webserv/1.0</center></body></html>");
     m[505] = std::pair<bool, std::string>(false, "<html><head><title>505 HTTP Version Not Supported</title></head><body><center><h1>505 HTTP Version Not Supported</h1></center><hr><center>webserv/1.0</center></body></html>");
     return m;
 }
