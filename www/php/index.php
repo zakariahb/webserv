@@ -19,9 +19,9 @@ if (isset($_SERVER['PATH_INFO'])) {
     echo "PATH_INFO: not set<br /><br />";
 }
 
-for ($i = 0; $i < 5; $i++) {
-    sleep(1);
-}
+// for ($i = 0; $i < 5; $i++) {
+//     sleep(1);
+// }
 
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
     echo "POST data is : <br />";
@@ -36,9 +36,10 @@ else if ($_SERVER['REQUEST_METHOD'] == "GET") {
     echo "- age : " . ($_GET['age'] ?? '') . "<br /><br />";
 }
 
-for($i=0; $i < 7; $i++)
-    sleep(1);
+// for($i=0; $i < 7; $i++)
+//     sleep(1);
 ?>
+
 
 <hr>
 

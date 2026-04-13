@@ -87,25 +87,33 @@ std::string intToString(size_t number)
 
 
 
-int check_content(std::string &str, std::string &ext)
-{
-    std::cout << "ext : " << ext << std::endl;
-    if (ext == ".py")
-    {
-        //python
-    }
-    else 
-    {
-        std::string out = str.substr(str.find("\r\n\r\n") + 4, str.length() - (str.find("\r\n\r\n") + 4));
-        std::ofstream file("ayzki");
 
-        file << out ;
-        return (0);
-    }
-        // php
-
-    return (0);
+std::string trimBoyhEnds(const std::string& s) {
+    std::string whitespace = " \t\r\n";
+    size_t first = s.find_first_not_of(whitespace);
+    if (first == std::string::npos) return "";
+    size_t last = s.find_last_not_of(whitespace);
+    return s.substr(first, (last - first + 1));
 }
+
+std::map<std::string, std::string> parseHeaders(const std::string& raw) {
+    std::map<std::string, std::string> headers;
+    std::istringstream stream(raw);
+    std::string line;
+
+    while (std::getline(stream, line)) {
+        size_t colonPos = line.find(':');
+        
+        if (colonPos != std::string::npos) {
+            std::string key = line.substr(0, colonPos);
+            std::string value = line.substr(colonPos + 1);
+
+            headers[trimBoyhEnds(key)] = trimBoyhEnds(value);
+        }
+    }
+    return headers;
+}
+
 void Response::serveCGI(std::string &filePath, std::string method)
 {
     std::vector<std::string> env;
@@ -118,22 +126,13 @@ void Response::serveCGI(std::string &filePath, std::string method)
     env.push_back("REQUEST_METHOD=" + method);
     env.push_back("SERVER_PROTOCOL=HTTP/1.0");
     env.push_back("GATEWAY_INTERFACE=CGI/1.1");
-    std::cout << YELLOW << " filePath " << filePath << std::endl;
-    std::cout << YELLOW << " fileToServe " << fileToServe << std::endl;
-    std::cout << YELLOW << " req.getPath() " << req.getPath() << std::endl;
-    env.push_back("SCRIPT_FILENAME=" + fileToServe);
+    env.push_back("SCRIPT_FILENAME=" + filePath);
     env.push_back("SCRIPT_NAME=" + req.getPath());
     env.push_back("PATH_INFO=");
     if (!req.getHeader("cookie").empty())
-    {
-        std::cout << MAGENTA << "YES COOKIE EXISSSSSST " << req.getHeader("cookie") << std::endl;
-        env.push_back("HTTP_COOKIE=" + req.getHeader("cookie"));
-    }
-    
+        env.push_back("HTTP_COOKIE=" + req.getHeader("cookie"));    
     env.push_back("REDIRECT_STATUS=200");
 
-    std::cout << req.getPath() << std::endl;
-    std::cout << filePath << std::endl;
     std::vector<char *> envp;
     std::vector<std::string>::iterator it = env.begin();
     envp.reserve(env.size() + 1);
@@ -150,7 +149,8 @@ void Response::serveCGI(std::string &filePath, std::string method)
 
     int in_fd[2];
     int out_fd[2];
-    if (pipe(in_fd) == -1 || pipe(out_fd) == -1) {
+    if (pipe(in_fd) == -1 || pipe(out_fd) == -1)
+    {
         status_code = 502;
         std::string response = getErrorPage();
         serveHeader();
@@ -180,53 +180,24 @@ void Response::serveCGI(std::string &filePath, std::string method)
         serveError(response);
         exit(1); 
     } else {
-        std::cout << GREEN "hh\n";
         time_t start = time(0);
         close(in_fd[0]);
-        std::cout << "hh\n";
         close(out_fd[1]);
         if (method == "POST") {
-            std::cout << RED << "POSTING in CGI in process ...." << std::endl;
             std::string file = req.getBodyPath();
             std::ifstream intfile(file.c_str());
             std::string line;
-            std::string body;
-            while (std::getline(intfile, line, '\n'))
-            body += line += '\n';
-            std::cout << "body : " << body << std::endl;
-            if (!body.empty()) {
-                write(in_fd[1], body.c_str(), body.length());
-            }
+            std::ifstream f(file.c_str(), std::ios::binary);
+            std::string body((std::istreambuf_iterator<char>(f)),
+                  std::istreambuf_iterator<char>());
+                if (!body.empty()) {
+                    write(in_fd[1], body.c_str(), body.length());
+                }
         }
-        int status;
-         if (time(0) - start > 5)
-        {
-            std::cout << " timed out ............ " << std::endl;
-            kill(pid, SIGKILL);
-            waitpid(pid, &status, 0);
-            return;
-            // break;
-        }
-
         close(in_fd[1]);
         
         std::string out;
         char buffer[4096];
-        ssize_t bytes;
-        // if (POLLOUT) {
-        while ((bytes = read(out_fd[0], buffer, sizeof(buffer))) > 0)
-            out.append(buffer, bytes);
-        std::ofstream file("zakaria-cgi");
-
-        file << out;
-        std::cout << GREEN "out : " << out << std::endl;
-        close(out_fd[0]);
-        std::cout << " waiting ............ " << std::endl;
-        while(1){
-            std::cout << " waiting ............ " << std::endl;
-            pid_t res = waitpid(pid, &status, WNOHANG);
-            if (res == pid)
-                break;
         int status;
         while (true) {
             if (time(0) - start > 5) {
@@ -246,15 +217,11 @@ void Response::serveCGI(std::string &filePath, std::string method)
         }
         close(out_fd[0]);
         waitpid(pid, &status, WNOHANG);
-        // check_content(out, ext);
-        status_code = 200;
-        contentLength = out.size();
-        contentType = "text/html";
-        serveHeader();
-        wbuff.insert(wbuff.end(), out.begin(), out.end());
+        serveHeaderCGI(out);
+        return ;
     }
 }
-}
+
 void Response::serveStaticFile(std::string &filePath) {
     if (access(filePath.c_str(), F_OK) != 0) {
         status_code = 404;
@@ -523,8 +490,30 @@ std::map<int, std::string> Response::statusPair() {
     return status;
 }
 
-// void Response::serveHeaderCGI() { 
-// }
+void Response::serveHeaderCGI(std::string &str) {
+    std::cout << "ext : " << ext << std::endl;
+    if (ext == ".py")
+    {
+        status_code = 200;
+        contentLength = str.size();
+        contentType = "text/html";
+        serveHeader();
+        wbuff.insert(wbuff.end(), str.begin(), str.end());
+    }
+    else 
+    {
+        std::string ba = str.substr(0, str.find("\r\n\r\n"));
+        std::map<std::string, std::string>  headers = parseHeaders(ba);
+
+
+        std::string out = str.substr(str.find("\r\n\r\n") + 4, str.length() - (str.find("\r\n\r\n") + 4));
+
+        status_code = 200;
+        contentLength = out.size();
+        serveHeader();
+        wbuff.insert(wbuff.end(), out.begin(), out.end());
+    }
+}
 
 void Response::serveHeader() {
     

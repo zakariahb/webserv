@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Response.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aessaadi <aessaadi@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 15:53:20 by aessaadi          #+#    #+#             */
-/*   Updated: 2026/04/12 19:33:17 by aessaadi         ###   ########.fr       */
+/*   Updated: 2026/04/13 10:12:35 by zalaksya         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,16 +41,15 @@ class Response {
     void servePost(std::string &filePath);
     void serveDelete(std::string &filePath);
     void serveHeader();
+    void serveHeaderCGI(std::string &str);
     void serveError(const std::string &response);
     void serveStaticFile(std::string &filePath);
     void serveCGI(std::string &filePath, std::string method);
     void serveFolder(std::string &filePath);
     void setContentLength(std::string &path);
     std::string getErrorPage();
-    // std::string getContent() const;
     int getStatusCode() const;
     std::string getMimeType(const std::string& path);
-    const Request getReq() const;
     bool hasFilePending() const;
     void streamNextChunk();
     void deleteFile(const std::string &filePath);
