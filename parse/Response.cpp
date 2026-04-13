@@ -86,6 +86,26 @@ std::string intToString(size_t number)
 }
 
 
+
+int check_content(std::string &str, std::string &ext)
+{
+    std::cout << "ext : " << ext << std::endl;
+    if (ext == ".py")
+    {
+        //python
+    }
+    else 
+    {
+        std::string out = str.substr(str.find("\r\n\r\n") + 4, str.length() - (str.find("\r\n\r\n") + 4));
+        std::ofstream file("ayzki");
+
+        file << out ;
+        return (0);
+    }
+        // php
+
+    return (0);
+}
 void Response::serveCGI(std::string &filePath, std::string method)
 {
     std::vector<std::string> env;
@@ -137,6 +157,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
         serveError(response);
         return;
     }
+    fcntl(out_fd[0], F_SETFL, O_NONBLOCK);
     pid_t pid = fork();
     if (pid == -1)
     {
@@ -162,6 +183,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
         std::cout << GREEN "hh\n";
         time_t start = time(0);
         close(in_fd[0]);
+        std::cout << "hh\n";
         close(out_fd[1]);
         if (method == "POST") {
             std::cout << RED << "POSTING in CGI in process ...." << std::endl;
@@ -205,14 +227,26 @@ void Response::serveCGI(std::string &filePath, std::string method)
             pid_t res = waitpid(pid, &status, WNOHANG);
             if (res == pid)
                 break;
-            if (time(0) - start >= 5)
-            {
-                std::cout << " timed out ............ " << std::endl;
+        int status;
+        while (true) {
+            if (time(0) - start > 5) {
                 kill(pid, SIGKILL);
                 waitpid(pid, &status, 0);
-                break;
+                status_code = 504;
+                std::string response = getErrorPage();
+                serveHeader();
+                serveError(response);
+                return;
             }
+            ssize_t bytes = read(out_fd[0], buffer, sizeof(buffer));
+            if (bytes > 0)
+                out.append(buffer, bytes);
+            else if (bytes == 0)
+                break;
         }
+        close(out_fd[0]);
+        waitpid(pid, &status, WNOHANG);
+        // check_content(out, ext);
         status_code = 200;
         contentLength = out.size();
         contentType = "text/html";
@@ -220,7 +254,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
         wbuff.insert(wbuff.end(), out.begin(), out.end());
     }
 }
-
+}
 void Response::serveStaticFile(std::string &filePath) {
     if (access(filePath.c_str(), F_OK) != 0) {
         status_code = 404;
@@ -235,7 +269,23 @@ void Response::serveStaticFile(std::string &filePath) {
         serveError(response);
         return ;
     }
+    if (ctx.getLocation()->getPath() == "/session") {
+        std::cout << GREEN << "SESSION : ==> " << std::endl;
+        std::string cookieHeader = req.getHeader("cookie");
+        if (!cookieHeader.empty()) {
+            std::cout << "cookie header should be added to session table SERVER" << std::endl;
+            if (cookieHeader.find("AAZWS_SESSION=") != std::string::npos) {
+                std::cout << "session found in header and should lookup in the table " << std::endl;
+            }
+        }
+        if (filePath.find("/logout.html") != std::string::npos) {
+            if (cookieHeader.find("AAZWS_SESSION=") != std::string::npos) {
+                std::cout << "should delete session from session table and return empty Set-Cookie" << std::endl;
+            }
+        }
 
+        std::cout << RESET << std::endl;
+    }
     _fileStream = new std::ifstream(filePath.c_str(), std::ios::binary);
     if (!_fileStream->is_open()) {
         delete _fileStream;
@@ -461,14 +511,14 @@ std::map<int, std::string> Response::statusPair() {
     status.insert(std::pair<int, std::string>(403, "Forbidden"));
     status.insert(std::pair<int, std::string>(404, "Not Found"));
     status.insert(std::pair<int, std::string>(405, "Method Not Allowed"));
-    status.insert(std::pair<int, std::string>(502, "Gateway Timeout"));
     status.insert(std::pair<int, std::string>(411, "Length Required"));
     status.insert(std::pair<int, std::string>(413, "Content Too Large"));
-
+    
     status.insert(std::pair<int, std::string>(500, "Internal Server Error"));
     status.insert(std::pair<int, std::string>(501, "Not Implemented"));
     status.insert(std::pair<int, std::string>(502, "Bad Gateway"));
     status.insert(std::pair<int, std::string>(503, "Service Unavailable"));
+    status.insert(std::pair<int, std::string>(504, "Gateway Timeout"));
     status.insert(std::pair<int, std::string>(505, "HTTP Version Not Supported"));
     return status;
 }

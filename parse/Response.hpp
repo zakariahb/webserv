@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Response.hpp                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zalaksya <zalaksya@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aessaadi <aessaadi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 15:53:20 by aessaadi          #+#    #+#             */
-/*   Updated: 2026/04/10 10:41:19 by zalaksya         ###   ########.fr       */
+/*   Updated: 2026/04/12 19:33:17 by aessaadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,7 @@ class Response {
     std::ifstream* _fileStream;
     size_t _fileRemaining;
     std::string ext;
+    std::map<std::string, std::string> additionalHeaders;
   public:
     Response(Request &req, ClientContext& ctx, std::vector<char> &wbuff);
     static std::map<int, std::string> statusPair();
