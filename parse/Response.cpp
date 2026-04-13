@@ -78,22 +78,12 @@ void Response::serveGet(std::string &filePath) {
     else
         serveStaticFile(filePath);
 }
+
 std::string intToString(size_t number)
 {
     std::stringstream ss;
     ss << number;
     return ss.str();
-}
-
-
-
-
-std::string trimBoyhEnds(const std::string& s) {
-    std::string whitespace = " \t\r\n";
-    size_t first = s.find_first_not_of(whitespace);
-    if (first == std::string::npos) return "";
-    size_t last = s.find_last_not_of(whitespace);
-    return s.substr(first, (last - first + 1));
 }
 
 std::map<std::string, std::string> parseHeaders(const std::string& raw) {
@@ -105,10 +95,7 @@ std::map<std::string, std::string> parseHeaders(const std::string& raw) {
         size_t colonPos = line.find(':');
         
         if (colonPos != std::string::npos) {
-            std::string key = line.substr(0, colonPos);
-            std::string value = line.substr(colonPos + 1);
-
-            headers[trimBoyhEnds(key)] = trimBoyhEnds(value);
+            headers.insert(Request::splitLine(line));
         }
     }
     return headers;
@@ -119,7 +106,6 @@ void Response::serveCGI(std::string &filePath, std::string method)
     std::vector<std::string> env;
 
     std::string length = intToString(ctx.getContentLength());
-    std::cout << YELLOW << "cl: " << ctx.getContentLength() << std::endl;
     env.push_back("CONTENT_LENGTH=" + length);
     env.push_back("CONTENT_TYPE=" + req.getHeader("content-type"));
     env.push_back("QUERY_STRING=" + req.getQuery());
@@ -217,7 +203,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
         }
         close(out_fd[0]);
         waitpid(pid, &status, WNOHANG);
-        serveHeaderCGI(out);
+        serveResponseCGI(out);
         return ;
     }
 }
@@ -490,7 +476,7 @@ std::map<int, std::string> Response::statusPair() {
     return status;
 }
 
-void Response::serveHeaderCGI(std::string &str) {
+void Response::serveResponseCGI(std::string &str) {
     std::cout << "ext : " << ext << std::endl;
     if (ext == ".py")
     {
@@ -506,18 +492,12 @@ void Response::serveHeaderCGI(std::string &str) {
         std::tm* tm_struct = std::gmtime(&t);
         
         std::string ba = str.substr(0, str.find("\r\n\r\n"));
+        std::cout << "ext2 : " << ext << std::endl;
         std::string out = str.substr(str.find("\r\n\r\n") + 4, str.length() - (str.find("\r\n\r\n") + 4));
+        std::cout << "ext3 : " << ext << std::endl;
         std::map<std::string, std::string>  headers = parseHeaders(ba);
         
-        // std::map<std::string, std::string>::iterator it = headers.find("Set-Cookie");
-        // if (it == headers.end())
-        //     std::cout << "9awadnaha\n";
-        // else
-        //     std::cout << "cookie : " << (*it).second;
-
-        for (auto& val : headers)
-            std::cout << "first : " << val.first << " second : " << val.second << std::endl;
-
+        
 
         status_code = 200;
         char buffer[128];
@@ -527,22 +507,36 @@ void Response::serveHeaderCGI(std::string &str) {
         content << "HTTP/1.0 " << status_code << " " << statusPair()[status_code] << "\r\n";
         content << "Server: WebServ/42\r\n";
         content << "Date: " << dt << "\r\n";
-        content << "Content-Type: " << headers["Content-type"] << "\r\n";
         content << "Content-Length: " << out.size() << "\r\n";
-        content <<  "Cache-Control: " <<  headers["Cache-Control"] << std::endl;
-        content <<  "Expires: " <<  headers["Expires"] << std::endl;
-        content <<  "Pragma: " <<  headers["Pragma"] << std::endl;
-        content <<  "Set-Cookie: " <<  headers["Set-Cookie"] << std::endl;
-        if (status_code != 400 && ctx.getLocation() && ctx.getLocation()->isRedirect())
-            content << "Location: " << ctx.getLocation()->getRedirect().second << "\r\n";
+        std::map<std::string, std::string>::iterator headerContentType = headers.find("content-type");
+        if (headerContentType != headers.end()) {
+            contentType = headers["content-type"];
+            headers.erase("content-type");
+        }
+        else
+            contentType = "text/html";
+        content << "Content-Type: " << contentType << "\r\n";
+        for (std::map<std::string, std::string>::iterator it = headers.begin(); it != headers.end(); it++) {
+            std::cout << "[" << it->first << "] : [" << it->second << "]" << std::endl;
+            content << it->first << ": " << it->second << "\r\n";
+        }
         content << "Connection: close\r\n\r\n";
+
+        
+        // content << "Cache-Control: " <<  headers["cache-control"] << std::endl;
+        // content << "Expires: " <<  headers["Expires"] << std::endl;
+        // content << "Pragma: " <<  headers["Pragma"] << std::endl;
+        // content << "Set-Cookie: " <<  headers["Set-Cookie"] << std::endl;
+        // if (status_code != 400 && ctx.getLocation() && ctx.getLocation()->isRedirect())
+        //     content << "Location: " << ctx.getLocation()->getRedirect().second << "\r\n";
+        
         std::string res = content.str();
         wbuff.insert(wbuff.end(), res.begin(), res.end());
         wbuff.insert(wbuff.end(), out.begin(), out.end());
+        
+        // std::ofstream file("zakaria");
 
-        std::ofstream file("zakaria");
-
-        file << wbuff.data();
+        // file << wbuff.data();
     }
 }
 
