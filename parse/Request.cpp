@@ -203,24 +203,24 @@ void Request::parseFileBody() {
         parsingState = State::DONE;
         return ;
     }
-    std::cout << "start parseFileBody " << contentLength << std::endl;
+    // std::cout << "start parseFileBody " << contentLength << std::endl;
     size_t toWrite = std::min(buffer.size(), contentLength);
 
-    std::ofstream ofs(tmpBodyFile.c_str(), std::ios::binary | std::ios::app);
+    std::ofstream ofs(tmpBodyFile.c_str(), std::ios::binary | std::ios::app | std::ios::out);
     if (!ofs) {
         setError(500);
         return;
     }
-    std::cout << YELLOW << "writing data: " << std::endl;
+    // std::cout << YELLOW << "writing data: " << std::endl;
 
-    std::cout << std::string(buffer.data(), toWrite) << std::endl;
+    // std::cout << std::string(buffer.data(), toWrite) << std::endl;
 
     ofs.write(buffer.data(), toWrite);
-    std::cout << "end writing data" << RESET << std::endl;
+    // std::cout << "end writing data" << RESET << std::endl;
     ofs.close();
-        contentLength -= toWrite;
+    contentLength -= toWrite;
     buffer.erase(buffer.begin(), buffer.begin() + toWrite);
-    std::cout << "end parseFileBody " << contentLength << std::endl;
+    // std::cout << "end parseFileBody Written " << toWrite << " bytes, remaining: " << contentLength << std::endl;
 
     if (contentLength == 0)
         parsingState = State::DONE;

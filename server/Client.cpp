@@ -31,10 +31,12 @@ std::vector<char> &Client::getWriteBuffer()
 
 int Client::recvData()
 {
-    char buffer[4096];
+    char buffer[256000];
     int bytesRead = recv(_clientFd, buffer, sizeof(buffer), 0);
-    if (bytesRead > 0 && buffer[bytesRead - 1] == EOT) // EOT (4)
-        req.setError(400);
+    // if (bytesRead > 0 && buffer[bytesRead - 1] == (char)EOT) { // EOT (4) 
+    //     std::cout << "oups bytesRead " << bytesRead << std::endl;
+    //     req.setError(400);
+    // }
     if (bytesRead > 0) {
         if (!req.isComplete() && !req.hasFailed()) {
             req.feedData(buffer, bytesRead);
