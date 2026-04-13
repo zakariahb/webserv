@@ -502,16 +502,47 @@ void Response::serveHeaderCGI(std::string &str) {
     }
     else 
     {
+        std::time_t t = std::time(NULL);
+        std::tm* tm_struct = std::gmtime(&t);
+        
         std::string ba = str.substr(0, str.find("\r\n\r\n"));
-        std::map<std::string, std::string>  headers = parseHeaders(ba);
-
-
         std::string out = str.substr(str.find("\r\n\r\n") + 4, str.length() - (str.find("\r\n\r\n") + 4));
+        std::map<std::string, std::string>  headers = parseHeaders(ba);
+        
+        // std::map<std::string, std::string>::iterator it = headers.find("Set-Cookie");
+        // if (it == headers.end())
+        //     std::cout << "9awadnaha\n";
+        // else
+        //     std::cout << "cookie : " << (*it).second;
+
+        for (auto& val : headers)
+            std::cout << "first : " << val.first << " second : " << val.second << std::endl;
+
 
         status_code = 200;
-        contentLength = out.size();
-        serveHeader();
+        char buffer[128];
+        std::strftime(buffer, sizeof(buffer), "%a, %d %b %Y %H:%M:%S GMT", tm_struct);
+        std::string dt(buffer);
+        std::stringstream content;
+        content << "HTTP/1.0 " << status_code << " " << statusPair()[status_code] << "\r\n";
+        content << "Server: WebServ/42\r\n";
+        content << "Date: " << dt << "\r\n";
+        content << "Content-Type: " << headers["Content-type"] << "\r\n";
+        content << "Content-Length: " << out.size() << "\r\n";
+        content <<  "Cache-Control: " <<  headers["Cache-Control"] << std::endl;
+        content <<  "Expires: " <<  headers["Expires"] << std::endl;
+        content <<  "Pragma: " <<  headers["Pragma"] << std::endl;
+        content <<  "Set-Cookie: " <<  headers["Set-Cookie"] << std::endl;
+        if (status_code != 400 && ctx.getLocation() && ctx.getLocation()->isRedirect())
+            content << "Location: " << ctx.getLocation()->getRedirect().second << "\r\n";
+        content << "Connection: close\r\n\r\n";
+        std::string res = content.str();
+        wbuff.insert(wbuff.end(), res.begin(), res.end());
         wbuff.insert(wbuff.end(), out.begin(), out.end());
+
+        std::ofstream file("zakaria");
+
+        file << wbuff.data();
     }
 }
 
@@ -536,7 +567,7 @@ void Response::serveHeader() {
     wbuff.insert(wbuff.end(), str.begin(), str.end());
 
 }
-
+ 
 void Response::serveError(const std::string &response) {
     if (!response.empty())
         wbuff.insert(wbuff.end(), response.begin(), response.end());
