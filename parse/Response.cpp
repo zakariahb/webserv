@@ -152,13 +152,14 @@ void Response::serveCGI(std::string &filePath, std::string method)
         
         close(in_fd[0]); close(in_fd[1]);
         close(out_fd[0]); close(out_fd[1]);
-        execve(args[0], args, envp.data());
+        execve(args[0], args, &envp[0]);
         status_code = 502;
         std::string response = getErrorPage();
         serveHeader();
         serveError(response);
         exit(1); 
     } else {
+        std::cout << GREEN "hh\n";
         time_t start = time(0);
         close(in_fd[0]);
         close(out_fd[1]);
@@ -167,17 +168,24 @@ void Response::serveCGI(std::string &filePath, std::string method)
             std::string file = req.getBodyPath();
             std::ifstream intfile(file.c_str());
             std::string line;
-            std::ifstream f(file.c_str(), std::ios::binary);
-std::string body((std::istreambuf_iterator<char>(f)),
-                  std::istreambuf_iterator<char>());
+            std::string body;
+            while (std::getline(intfile, line, '\n'))
+            body += line += '\n';
             std::cout << "body : " << body << std::endl;
-            // if (POLL_IN)
-            // {
-                if (!body.empty()) {
-                    write(in_fd[1], body.c_str(), body.length());
-                }
-            // }
+            if (!body.empty()) {
+                write(in_fd[1], body.c_str(), body.length());
+            }
         }
+        int status;
+         if (time(0) - start > 5)
+        {
+            std::cout << " timed out ............ " << std::endl;
+            kill(pid, SIGKILL);
+            waitpid(pid, &status, 0);
+            return;
+            // break;
+        }
+
         close(in_fd[1]);
         
         std::string out;
@@ -186,15 +194,20 @@ std::string body((std::istreambuf_iterator<char>(f)),
         // if (POLLOUT) {
         while ((bytes = read(out_fd[0], buffer, sizeof(buffer))) > 0)
             out.append(buffer, bytes);
-        // }
+        std::ofstream file("zakaria-cgi");
+
+        file << out;
+        std::cout << GREEN "out : " << out << std::endl;
         close(out_fd[0]);
-        int status;
+        std::cout << " waiting ............ " << std::endl;
         while(1){
+            std::cout << " waiting ............ " << std::endl;
             pid_t res = waitpid(pid, &status, WNOHANG);
             if (res == pid)
                 break;
-            if (time(0) - start > 5)
+            if (time(0) - start >= 5)
             {
+                std::cout << " timed out ............ " << std::endl;
                 kill(pid, SIGKILL);
                 waitpid(pid, &status, 0);
                 break;

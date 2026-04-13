@@ -19,6 +19,10 @@ if (isset($_SERVER['PATH_INFO'])) {
     echo "PATH_INFO: not set<br /><br />";
 }
 
+for ($i = 0; $i < 5; $i++) {
+    sleep(1);
+}
+
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
     echo "POST data is : <br />";
     echo "- first_name : " . ($_POST['first_name'] ?? '') . "<br />";
