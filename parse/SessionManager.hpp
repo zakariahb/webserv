@@ -3,15 +3,20 @@
 
 #include "../webserv.hpp"
 
+typedef std::map<std::string, std::string> t_session;
+
 class SessionManager {
 private:
-    std::map<std::string, std::map<std::string, std::string> > _sessions;
+    std::map<std::string, t_session > _sessions;
 public:
     SessionManager();
     ~SessionManager();
-    std::map<std::string, std::string> getSession(std::string key);
-    void addSession(std::string key, std::map<std::string, std::string> value);
-    void removeSession(std::string key);
+    t_session* getSession(const std::string &sessionId);
+    void removeSession(const std::string &sessionId);
+    std::string addSession(t_session session);
+    void printSessions();
+    static t_session parseCookies(const std::string& header);
+    static std::string generateSessionId();
 
 };
 

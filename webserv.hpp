@@ -134,6 +134,7 @@ class Response;
 
 
 
+#include "parse/SessionManager.hpp"
 #include "parse/ClientContext.hpp"
 #include "parse/Request.hpp"
 #include "parse/Response.hpp"
@@ -144,7 +145,6 @@ class Response;
 #include "config/ConfigParser.hpp"
 #include "server/Client.hpp"
 #include "server/ServerManager.hpp"
-#include "parse/SessionManager.hpp"
 
 std::string joinPath(const std::string &base, const std::string &path);
 

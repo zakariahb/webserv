@@ -1,6 +1,6 @@
 #include "../webserv.hpp"
 
-ClientContext::ClientContext(const std::vector<ServerConfig>& configs): config(&configs[0]), location(NULL), resolvedPath(""), isMethodAllowed(false), completed(false), hasContentLength(false), contentLength(0) {}
+ClientContext::ClientContext(std::vector<ServerConfig>& configs): config(&configs[0]), location(NULL), resolvedPath(""), isMethodAllowed(false), completed(false), hasContentLength(false), contentLength(0) {}
 
 ClientContext::ClientContext(const ClientContext &o) {
     (void)o;
@@ -82,7 +82,7 @@ void ClientContext::resolve(Request &req) {
     completed = true;
 }
 
-const ServerConfig* ClientContext::getConfig() const { return config; }
+ServerConfig* ClientContext::getConfig() const { return config; }
 const Location* ClientContext::getLocation() const { return location; }
 const std::string& ClientContext::getResolvedPath() const { return resolvedPath; }
 

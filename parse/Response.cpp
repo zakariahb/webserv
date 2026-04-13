@@ -1,7 +1,7 @@
 #include "../webserv.hpp"
 
 Response::Response(Request &req, ClientContext &ctx, std::vector<char> &wbuff)
-    : status_code(200), contentType(""), contentLength(0), req(req), ctx(ctx), wbuff(wbuff), fileToServe(""), isDir(false), isCGI(false), _fileStream(NULL), _fileRemaining(0) {
+    : status_code(200), contentType(""), contentLength(0), req(req), ctx(ctx), wbuff(wbuff), fileToServe(""), isDir(false), isCGI(false), _fileStream(NULL), _fileRemaining(0), _setCookieHeader("") {
     if (this->req.isComplete())
         std::cout << std::endl;
 }
@@ -25,7 +25,7 @@ void Response::serve(){
         wbuff.insert(wbuff.end(), response.begin(), response.end());
         return ;
     }
-    req.showData();
+    // req.showData();
     if (req.getMethod() == Method::GET_)
         serveGet(fileToServe);
     else if (req.getMethod() == Method::POST_)
@@ -208,6 +208,98 @@ void Response::serveCGI(std::string &filePath, std::string method)
     }
 }
 
+void Response::serveSessionExample(std::string &filePath) {
+    req.showData();
+    std::string cookieHeader = req.getHeader("cookie");
+
+    if (filePath.find("/index.html") != std::string::npos) {
+
+        t_session browserCookies;
+        if (!cookieHeader.empty())
+            browserCookies = SessionManager::parseCookies(cookieHeader);
+
+        t_session sessionData;
+        for (t_session::iterator it = browserCookies.begin(); it != browserCookies.end(); ++it) {
+            if (it->first != "AAZWS_SESSION")
+                sessionData[it->first] = it->second;
+        }
+
+        std::string sessionId;
+        t_session::iterator aazws = browserCookies.find("AAZWS_SESSION");
+        if (aazws != browserCookies.end() && ctx.getConfig()->getSessionManager().getSession(aazws->second) != NULL) {
+            sessionId = aazws->second;
+            *ctx.getConfig()->getSessionManager().getSession(sessionId) = sessionData;
+        }
+        std::cout << "sessionId " << sessionId << std::endl;
+        if (sessionId.empty())
+            sessionId = ctx.getConfig()->getSessionManager().addSession(sessionData);
+        
+        std::cout << "sessionId2 " << sessionId << std::endl;
+
+        _setCookieHeader = "AAZWS_SESSION=" + sessionId + "; Path=/;";
+
+        std::ifstream tmpIfs(filePath.c_str());
+        if (!tmpIfs.is_open()) {
+            status_code = 500;
+            std::string errResp = getErrorPage();
+            serveHeader();
+            serveError(errResp);
+            return;
+        }
+        ctx.getConfig()->getSessionManager().printSessions();
+        std::stringstream ss;
+        ss << tmpIfs.rdbuf();
+        std::string response = ss.str();
+
+        std::string sessionHtml;
+        t_session *uSession = ctx.getConfig()->getSessionManager().getSession(sessionId);
+        if (uSession != NULL && !uSession->empty()) {
+            for (t_session::iterator it = uSession->begin(); it != uSession->end(); ++it)
+                sessionHtml += "<tr><td>" + it->first + "</td><td>" + it->second + "</td></tr>";
+        } else {
+            sessionHtml = "<tr><td colspan=\"2\" class=\"empty\">No active session.</td></tr>";
+        }
+
+        size_t pos = response.find("{{ SESSIONS_FROM_SERVER }}");
+        if (pos != std::string::npos)
+            response.replace(pos, 26, sessionHtml);
+
+        contentLength = response.size();
+        contentType = "text/html";
+        serveHeader();
+        wbuff.insert(wbuff.end(), response.begin(), response.end());
+        return;
+    }
+
+    if (filePath.find("/logout.html") != std::string::npos) {
+        if (!cookieHeader.empty()) {
+            t_session gotCookies = SessionManager::parseCookies(cookieHeader);
+            t_session::iterator it = gotCookies.find("AAZWS_SESSION");
+            if (it != gotCookies.end()) {
+                ctx.getConfig()->getSessionManager().removeSession(it->second);
+                _setCookieHeader = "AAZWS_SESSION=; Path=/; Max-Age=0; HttpOnly";
+            }
+        }
+    }
+
+    _fileStream = new std::ifstream(filePath.c_str(), std::ios::binary);
+    if (!_fileStream->is_open()) {
+        delete _fileStream;
+        _fileStream = NULL;
+        status_code = 500;
+        std::string errResp = getErrorPage();
+        serveHeader();
+        serveError(errResp);
+        return;
+    }
+    _fileStream->seekg(0, std::ios::end);
+    contentLength = _fileStream->tellg();
+    _fileStream->seekg(0, std::ios::beg);
+    contentType = getMimeType(filePath);
+    _fileRemaining = contentLength;
+    serveHeader();
+}
+
 void Response::serveStaticFile(std::string &filePath) {
     if (access(filePath.c_str(), F_OK) != 0) {
         status_code = 404;
@@ -223,21 +315,8 @@ void Response::serveStaticFile(std::string &filePath) {
         return ;
     }
     if (ctx.getLocation()->getPath() == "/session") {
-        std::cout << GREEN << "SESSION : ==> " << std::endl;
-        std::string cookieHeader = req.getHeader("cookie");
-        if (!cookieHeader.empty()) {
-            std::cout << "cookie header should be added to session table SERVER" << std::endl;
-            if (cookieHeader.find("AAZWS_SESSION=") != std::string::npos) {
-                std::cout << "session found in header and should lookup in the table " << std::endl;
-            }
-        }
-        if (filePath.find("/logout.html") != std::string::npos) {
-            if (cookieHeader.find("AAZWS_SESSION=") != std::string::npos) {
-                std::cout << "should delete session from session table and return empty Set-Cookie" << std::endl;
-            }
-        }
-
-        std::cout << RESET << std::endl;
+        serveSessionExample(filePath);
+        return ;
     }
     _fileStream = new std::ifstream(filePath.c_str(), std::ios::binary);
     if (!_fileStream->is_open()) {
@@ -256,6 +335,7 @@ void Response::serveStaticFile(std::string &filePath) {
     _fileRemaining = contentLength;
     serveHeader();
 }
+
 void Response::serveFolder(std::string &filePath) {
     std::string list;
 
@@ -556,6 +636,8 @@ void Response::serveHeader() {
     content << "Content-Length: " << contentLength << "\r\n";
     if (status_code != 400 && ctx.getLocation() && ctx.getLocation()->isRedirect())
         content << "Location: " << ctx.getLocation()->getRedirect().second << "\r\n";
+    if (!_setCookieHeader.empty())
+        content << "Set-Cookie: " << _setCookieHeader << "\r\n";
     content << "Connection: close\r\n\r\n";
     std::string str = content.str();
     wbuff.insert(wbuff.end(), str.begin(), str.end());

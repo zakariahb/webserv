@@ -5,7 +5,7 @@
 
 class ClientContext {
     private:
-        const ServerConfig *config;
+        ServerConfig *config;
         const Location *location;
         std::string resolvedPath;
         bool isMethodAllowed;
@@ -14,12 +14,12 @@ class ClientContext {
         std::map<std::string , std::string> info;
         size_t contentLength;
     public:
-        ClientContext(const std::vector<ServerConfig>& configs);
+        ClientContext(std::vector<ServerConfig>& configs);
         ClientContext(const ClientContext &o);
         ClientContext& operator=(const ClientContext &o);
         ~ClientContext();
         void resolve(Request &req);
-        const ServerConfig* getConfig() const;
+        ServerConfig* getConfig() const;
         const Location* getLocation() const;
         const std::string& getResolvedPath() const;
         bool getIsMethodAllowed() const;

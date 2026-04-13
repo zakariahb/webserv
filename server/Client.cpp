@@ -1,7 +1,7 @@
 #include "../webserv.hpp"
 
 Client::Client(int fd, const std::vector<ServerConfig> &configs) 
-    : _clientFd(fd), _configs(configs), _status(REQUEST_INCOMPLETE), _isResponseReady(false), req(), ctx(configs), res(req, ctx, _writeBuffer)
+    : _clientFd(fd), _configs(configs), _status(REQUEST_INCOMPLETE), _isResponseReady(false), req(), ctx(_configs), res(req, ctx, _writeBuffer)
 {
 }
 

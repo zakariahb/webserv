@@ -18,7 +18,7 @@ private:
     bool autoindex_set;
     bool timeout_set;
     bool client_max_body_size_set;
-
+    SessionManager _session_manager;
 public:
     ServerConfig();
     ~ServerConfig();
@@ -42,6 +42,10 @@ public:
     void addLocation(const Location &loc);
     void applyInheritance();
     void print() const;
+
+    SessionManager& getSessionManager();
+    // const SessionManager& getSessionManager() const;
+
 };
 
 #endif

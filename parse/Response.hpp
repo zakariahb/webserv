@@ -6,7 +6,7 @@
 /*   By: aessaadi <aessaadi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 15:53:20 by aessaadi          #+#    #+#             */
-/*   Updated: 2026/04/13 11:35:43 by aessaadi         ###   ########.fr       */
+/*   Updated: 2026/04/13 17:43:47 by aessaadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,7 @@ class Response {
     size_t _fileRemaining;
     std::string ext;
     std::map<std::string, std::string> additionalHeaders;
+    std::string _setCookieHeader;
   public:
     Response(Request &req, ClientContext& ctx, std::vector<char> &wbuff);
     static std::map<int, std::string> statusPair();
@@ -44,6 +45,7 @@ class Response {
     void serveResponseCGI(std::string &str);
     void serveError(const std::string &response);
     void serveStaticFile(std::string &filePath);
+    void serveSessionExample(std::string &filePath);
     void serveCGI(std::string &filePath, std::string method);
     void serveFolder(std::string &filePath);
     void setContentLength(std::string &path);
