@@ -147,5 +147,10 @@ class Response;
 #include "server/ServerManager.hpp"
 
 std::string joinPath(const std::string &base, const std::string &path);
+std::string urlDecode(const std::string& src);
+
+std::string trim(const std::string &line);
+std::string toLower(const std::string &s);
+std::pair<std::string, std::string> splitLine(const std::string &line);
 
 #endif

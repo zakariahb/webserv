@@ -37,7 +37,7 @@
 <body>
   <div class="card">
     <h1>Logged out</h1>
-    <p class="notice">You have been logged out. Redirecting to index in…</p>
+    <p class="notice">You have been logged out and clearing cookies. Redirecting to index in…</p>
     <div class="countdown" id="countdown">3</div>
     <nav>
       <a href="login.html">go now →</a>
@@ -45,6 +45,22 @@
   </div>
 
   <script>
+    function clearCookiesExcept(keepName) {
+      const cookies = document.cookie.split(";");
+
+      for (let i = 0; i < cookies.length; i++) {
+        const cookie = cookies[i].trim();
+        const eqPos = cookie.indexOf("=");
+        const name = eqPos > -1 ? cookie.substr(0, eqPos) : cookie;
+
+        if (name !== keepName) {
+          document.cookie = name + "=;expires=Thu, 01 Jan 1970 00:00:00 UTC;path=/;";
+        }
+      }
+    }
+
+    clearCookiesExcept("AAZWS_SESSION");
+
     let secs = 3;
     const el = document.getElementById('countdown');
 

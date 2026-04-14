@@ -6,7 +6,7 @@
 /*   By: aessaadi <aessaadi@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/28 15:53:20 by aessaadi          #+#    #+#             */
-/*   Updated: 2026/04/13 17:43:47 by aessaadi         ###   ########.fr       */
+/*   Updated: 2026/04/14 18:49:38 by aessaadi         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ class Response {
     size_t _fileRemaining;
     std::string ext;
     std::map<std::string, std::string> additionalHeaders;
-    std::string _setCookieHeader;
+    std::string _additionalHeaders;
   public:
     Response(Request &req, ClientContext& ctx, std::vector<char> &wbuff);
     static std::map<int, std::string> statusPair();

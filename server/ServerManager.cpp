@@ -1,18 +1,5 @@
 #include "../webserv.hpp"
 
-std::string joinPath(const std::string &base,
-                            const std::string &path) {
-    if (path.empty())
-        return "";
-    if (path[0] == '/')
-        return path;
-    if (base.empty())
-        return path;
-    if (base[base.size() - 1] == '/')
-        return base + path;
-    return base + "/" + path;
-}
-
 ServerManager::ServerManager(const std::vector<ServerConfig> &configs)
     : _serverConfigs(configs) {
     for (size_t i = 0; i < _serverConfigs.size(); ++i) {

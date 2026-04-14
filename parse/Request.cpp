@@ -12,40 +12,6 @@ size_t Request::getContentLength() const {
     return contentLength;
 }
 
-std::string Request::trim(const std::string &line)
-{
-    size_t start = 0;
-    while (start < line.size() && std::isspace(static_cast<unsigned char>(line[start])))
-        start++;
-    size_t end = line.size();
-    while (end > start && std::isspace(static_cast<unsigned char>(line[end - 1])))
-        end--;
-    return line.substr(start, end - start);
-}
-
-std::string Request::toLower(const std::string &s)
-{
-    std::string res = s;
-    for (size_t i = 0; i < res.size(); ++i)
-        res[i] = std::tolower(static_cast<unsigned char>(res[i]));
-    return res;
-}
-
-std::pair<std::string, std::string> Request::splitLine(const std::string &line) {
-    size_t pos = line.find(":");
-    if (pos != std::string::npos) {
-        std::string key = Request::trim(line.substr(0, pos));
-        std::string value = Request::trim(line.substr(pos + 1));
-        key = Request::toLower(key);
-        return std::make_pair(
-                key,
-                value
-        );
-    }
-        
-    return std::make_pair("","");
-}
-
 Request::Request()
     : parsingState(State::REQLINE), method(Method::NONE_), uri(""), httpVersion(""), path(""), 
     query(""), body(""), buffer(), contentLength(0), errorCode(0), tmpBodyFile("") {
@@ -254,7 +220,7 @@ void Request::parseHeaders(const std::string &str) {
             break ;
         }
         // std::cout << "our line is " << line << std::endl;
-        headers.insert(Request::splitLine(line));
+        headers.insert(splitLine(line));
 
         pos = lineEnd + 2;
     }
@@ -293,6 +259,7 @@ void Request::parseRequestLine(std::string &line) {
     }
     // if (uri.size() > 1)
     //     uri = uri.substr(0, uri.find_last_of('/'));
+    uri = urlDecode(uri);
     std::cout << "uri is [" << uri << "]" << std::endl;
     size_t qpos = uri.find("?");
     if (qpos != std::string::npos) {

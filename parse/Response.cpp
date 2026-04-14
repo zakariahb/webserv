@@ -1,7 +1,7 @@
 #include "../webserv.hpp"
 
 Response::Response(Request &req, ClientContext &ctx, std::vector<char> &wbuff)
-    : status_code(200), contentType(""), contentLength(0), req(req), ctx(ctx), wbuff(wbuff), fileToServe(""), isDir(false), isCGI(false), _fileStream(NULL), _fileRemaining(0), _setCookieHeader("") {
+    : status_code(200), contentType(""), contentLength(0), req(req), ctx(ctx), wbuff(wbuff), fileToServe(""), isDir(false), isCGI(false), _fileStream(NULL), _fileRemaining(0), _additionalHeaders("") {
     if (this->req.isComplete())
         std::cout << std::endl;
 }
@@ -95,7 +95,7 @@ std::map<std::string, std::string> parseHeaders(const std::string& raw) {
         size_t colonPos = line.find(':');
         
         if (colonPos != std::string::npos) {
-            headers.insert(Request::splitLine(line));
+            headers.insert(splitLine(line));
         }
     }
     return headers;
@@ -229,7 +229,7 @@ void Response::serveSessionExample(std::string &filePath) {
         t_session::iterator aazws = browserCookies.find("AAZWS_SESSION");
         if (aazws != browserCookies.end() && ctx.getSessionManager()->getSession(aazws->second) != NULL) {
             sessionId = aazws->second;
-            *ctx.getSessionManager()->getSession(sessionId) = sessionData;
+            // *ctx.getSessionManager()->getSession(sessionId) = sessionData;
         }
         std::cout << "sessionId " << sessionId << std::endl;
         if (sessionId.empty())
@@ -237,7 +237,7 @@ void Response::serveSessionExample(std::string &filePath) {
         
         std::cout << "sessionId2 " << sessionId << std::endl;
 
-        _setCookieHeader = "AAZWS_SESSION=" + sessionId + "; Path=/;";
+        _additionalHeaders = "Set-Cookie: AAZWS_SESSION=" + sessionId + "; Path=/;";
 
         std::ifstream tmpIfs(filePath.c_str());
         if (!tmpIfs.is_open()) {
@@ -255,7 +255,7 @@ void Response::serveSessionExample(std::string &filePath) {
         t_session *uSession = ctx.getSessionManager()->getSession(sessionId);
         if (uSession != NULL && !uSession->empty()) {
             for (t_session::iterator it = uSession->begin(); it != uSession->end(); ++it)
-                sessionHtml += "<tr><td>" + it->first + "</td><td>" + it->second + "</td></tr>";
+                sessionHtml += "<tr><td>" + it->first + "</td><td>" + urlDecode(it->second) + "</td></tr>";
         } else {
             sessionHtml = "<tr><td colspan=\"2\" class=\"empty\">No active session.</td></tr>";
         }
@@ -280,10 +280,19 @@ void Response::serveSessionExample(std::string &filePath) {
             t_session::iterator it = gotCookies.find("AAZWS_SESSION");
             if (it != gotCookies.end()) {
                 ctx.getSessionManager()->removeSession(it->second);
-                _setCookieHeader = "AAZWS_SESSION=; Path=/; Max-Age=0; HttpOnly";
+                _additionalHeaders = "Set-Cookie: AAZWS_SESSION=; Path=/; Max-Age=0; HttpOnly";
             }
         }
     }
+
+    // if (filePath.find("/login.html") != std::string::npos) {
+    //     if (!cookieHeader.empty()) {
+    //         t_session gotCookies = SessionManager::parseCookies(cookieHeader);
+    //         t_session::iterator it = gotCookies.find("AAZWS_SESSION");
+    //         if (it != gotCookies.end())
+    //             _additionalHeaders = "Set-Cookie: AAZWS_SESSION=" + it->second + "; Path=/;";
+    //     }
+    // }
 
     _fileStream = new std::ifstream(filePath.c_str(), std::ios::binary);
     if (!_fileStream->is_open()) {
@@ -639,8 +648,8 @@ void Response::serveHeader() {
     content << "Content-Length: " << contentLength << "\r\n";
     if (status_code != 400 && ctx.getLocation() && ctx.getLocation()->isRedirect())
         content << "Location: " << ctx.getLocation()->getRedirect().second << "\r\n";
-    if (!_setCookieHeader.empty())
-        content << "Set-Cookie: " << _setCookieHeader << "\r\n";
+    if (!_additionalHeaders.empty())
+        content << _additionalHeaders << "\r\n";
     content << "Connection: close\r\n\r\n";
     std::string str = content.str();
     wbuff.insert(wbuff.end(), str.begin(), str.end());
