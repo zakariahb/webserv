@@ -226,13 +226,13 @@ void Response::serveSessionExample(std::string &filePath) {
 
         std::string sessionId;
         t_session::iterator aazws = browserCookies.find("AAZWS_SESSION");
-        if (aazws != browserCookies.end() && ctx.getConfig()->getSessionManager().getSession(aazws->second) != NULL) {
+        if (aazws != browserCookies.end() && ctx.getSessionManager()->getSession(aazws->second) != NULL) {
             sessionId = aazws->second;
-            *ctx.getConfig()->getSessionManager().getSession(sessionId) = sessionData;
+            *ctx.getSessionManager()->getSession(sessionId) = sessionData;
         }
         std::cout << "sessionId " << sessionId << std::endl;
         if (sessionId.empty())
-            sessionId = ctx.getConfig()->getSessionManager().addSession(sessionData);
+            sessionId = ctx.getSessionManager()->addSession(sessionData);
         
         std::cout << "sessionId2 " << sessionId << std::endl;
 
@@ -246,13 +246,13 @@ void Response::serveSessionExample(std::string &filePath) {
             serveError(errResp);
             return;
         }
-        ctx.getConfig()->getSessionManager().printSessions();
+        ctx.getSessionManager()->printSessions();
         std::stringstream ss;
         ss << tmpIfs.rdbuf();
         std::string response = ss.str();
 
         std::string sessionHtml;
-        t_session *uSession = ctx.getConfig()->getSessionManager().getSession(sessionId);
+        t_session *uSession = ctx.getSessionManager()->getSession(sessionId);
         if (uSession != NULL && !uSession->empty()) {
             for (t_session::iterator it = uSession->begin(); it != uSession->end(); ++it)
                 sessionHtml += "<tr><td>" + it->first + "</td><td>" + it->second + "</td></tr>";
@@ -276,7 +276,7 @@ void Response::serveSessionExample(std::string &filePath) {
             t_session gotCookies = SessionManager::parseCookies(cookieHeader);
             t_session::iterator it = gotCookies.find("AAZWS_SESSION");
             if (it != gotCookies.end()) {
-                ctx.getConfig()->getSessionManager().removeSession(it->second);
+                ctx.getSessionManager()->removeSession(it->second);
                 _setCookieHeader = "AAZWS_SESSION=; Path=/; Max-Age=0; HttpOnly";
             }
         }

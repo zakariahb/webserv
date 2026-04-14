@@ -1,6 +1,8 @@
 #include "../webserv.hpp"
 
-ClientContext::ClientContext(std::vector<ServerConfig>& configs): config(&configs[0]), location(NULL), resolvedPath(""), isMethodAllowed(false), completed(false), hasContentLength(false), contentLength(0) {}
+ClientContext::ClientContext(ServerConfig &configs): config(&configs), location(NULL), resolvedPath(""), isMethodAllowed(false), completed(false), hasContentLength(false), contentLength(0) {
+    session_manager = &getConfig()->getSessionManager();
+}
 
 ClientContext::ClientContext(const ClientContext &o) {
     (void)o;
@@ -89,3 +91,5 @@ const std::string& ClientContext::getResolvedPath() const { return resolvedPath;
 bool ClientContext::getIsMethodAllowed() const { return isMethodAllowed; }
 bool ClientContext::getHasContentLength() const { return hasContentLength; }
 size_t ClientContext::getContentLength() const { return contentLength; }
+
+SessionManager* ClientContext::getSessionManager() { return session_manager; }

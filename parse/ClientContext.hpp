@@ -13,8 +13,9 @@ class ClientContext {
         bool hasContentLength;
         std::map<std::string , std::string> info;
         size_t contentLength;
+        SessionManager *session_manager;
     public:
-        ClientContext(std::vector<ServerConfig>& configs);
+        ClientContext(ServerConfig& configs);
         ClientContext(const ClientContext &o);
         ClientContext& operator=(const ClientContext &o);
         ~ClientContext();
@@ -27,6 +28,8 @@ class ClientContext {
         bool getHasContentLength() const;
         void setInfo(std::pair<std::string, std::string> pair);
         std::map<std::string , std::string>  getInfo();
+        
+        SessionManager* getSessionManager();
 
 
 };
