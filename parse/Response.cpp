@@ -210,6 +210,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
 
 void Response::serveSessionExample(std::string &filePath) {
     req.showData();
+    std::cout << YELLOW << "session_manager address ===>" << ctx.getSessionManager() << RESET << std::endl;
     std::string cookieHeader = req.getHeader("cookie");
 
     if (filePath.find("/index.html") != std::string::npos) {
@@ -246,7 +247,6 @@ void Response::serveSessionExample(std::string &filePath) {
             serveError(errResp);
             return;
         }
-        ctx.getSessionManager()->printSessions();
         std::stringstream ss;
         ss << tmpIfs.rdbuf();
         std::string response = ss.str();
@@ -259,6 +259,9 @@ void Response::serveSessionExample(std::string &filePath) {
         } else {
             sessionHtml = "<tr><td colspan=\"2\" class=\"empty\">No active session.</td></tr>";
         }
+
+
+        ctx.getSessionManager()->printSessions();
 
         size_t pos = response.find("{{ SESSIONS_FROM_SERVER }}");
         if (pos != std::string::npos)

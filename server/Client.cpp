@@ -1,7 +1,7 @@
 #include "../webserv.hpp"
 
-Client::Client(int fd, const std::vector<ServerConfig> &configs) 
-    : _clientFd(fd), _configs(configs), _status(REQUEST_INCOMPLETE), _isResponseReady(false), req(), ctx(getConfig()), res(req, ctx, _writeBuffer)
+Client::Client(int fd, std::vector<ServerConfig> &configs) 
+    : _clientFd(fd), _configs(configs), _status(REQUEST_INCOMPLETE), _isResponseReady(false), req(), ctx(configs[0]), res(req, ctx, _writeBuffer)
 {
 }
 
@@ -166,6 +166,7 @@ const ServerConfig &Client::getConfig() const
 
 ServerConfig &Client::getConfig()
 {
+    std::cout  << GREEN "server manager address " << &_configs[0].getSessionManager() << std::endl;
     return _configs[0];
 }
 

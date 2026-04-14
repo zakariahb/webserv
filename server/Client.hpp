@@ -17,7 +17,7 @@ private:
     Response res;
 
 public:
-    Client(int fd, const std::vector<ServerConfig> &configs);
+    Client(int fd, std::vector<ServerConfig> &configs);
     ~Client();
 
     int getFd() const;
