@@ -24,6 +24,32 @@ void ClientContext::setInfo(std::pair<std::string, std::string> pair)
 {
     info.insert(pair);
 }
+
+std::string normalizePath(const std::string& path, bool& escaped) {
+    std::vector<std::string> segments;
+    escaped = false;
+    std::istringstream ss(path);
+    std::string segment;
+
+    while (std::getline(ss, segment, '/')) {
+        if (segment == "..") {
+            if (!segments.empty())
+                segments.pop_back();
+            else
+                escaped = true; // tried to go above root
+        } else if (!segment.empty() && segment != ".") {
+            segments.push_back(segment);
+        }
+    }
+
+    std::string result = "/";
+    for (size_t i = 0; i < segments.size(); ++i) {
+        if (i > 0) result += "/";
+        result += segments[i];
+    }
+    return result;
+}
+
 void ClientContext::resolve(Request &req) {
     // Step 2: Find matching location
     // std::cout << "resolving location ..." << std::endl;
@@ -48,12 +74,20 @@ void ClientContext::resolve(Request &req) {
         return ;
     // Step 3: Resolve file path
     if (location) {
-        // location->print();
+        
+        bool escaped = false;
+        std::string normalized = normalizePath(req.getPath(), escaped);
+        std::cout << YELLOW "normalized path: " << normalized << std::endl;
+        if (escaped) {
+            resolvedPath = "";
+            return ;
+        }
+
         std::string relative = path.substr(location->getPath().size());
         if (relative.empty() || relative[0] != '/')
             relative = "/" + relative;
         resolvedPath = location->getRoot() + relative;
-        // std::cout << "resolving method allowance ..." << std::endl;
+        std::cout << "resolved path: " << resolvedPath << std::endl;
         std::string methods[4];
         methods[0] = "NONE";
         methods[1] = "GET";
@@ -81,6 +115,8 @@ void ClientContext::resolve(Request &req) {
             req.setContentLength(contentLength);
         }
     }
+
+
     completed = true;
 }
 

@@ -52,6 +52,9 @@ int Client::recvData()
             if (!ctx.getLocation()) {
                 req.setError(404);
                 std::cout << "not found error " << std::endl;
+            } else if (ctx.getResolvedPath().empty()) {
+                req.setError(400);
+                std::cout << "bad request error " << std::endl;
             } else if (!ctx.getIsMethodAllowed()) {
                 req.setError(405);
                 std::cout << "method not allowed error " << std::endl;
