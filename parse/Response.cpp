@@ -815,16 +815,15 @@ std::string getName()
 }
 void fill_map(std::string &line, bool &flag, std::map<std::string, std::string> &map)
 {
-    if (line.empty()){
-        flag = true;
-        return ;
-    }
+    (void)flag;
     std::pair<std::string , std::string> pair;
 
+    std::cout << "line : " << line << std::endl;
     std::stringstream ss(line);
     std::string str;
     while (std::getline(ss, str, ';'))
     {
+        std::cout << "loop\n";
         if (str.find(':') != std::string::npos)
         {
             pair.first = str.substr(0, str.find(':'));
@@ -842,44 +841,63 @@ void fill_map(std::string &line, bool &flag, std::map<std::string, std::string> 
         map.insert(pair);
     }
 }
-int execute(std::map<std::string, std::string> &map, std::string &value, ClientContext &ctx)
-{
-    std::string path = ctx.getLocation()->getUploadPath();
-    if (map.find("filename") != map.end())
-    {
-        std::ofstream infile((path + '/'+ map["filename"]).c_str());
-        infile << value;
-        infile.close();
+// int execute(std::map<std::string, std::string> &map, std::string &value, ClientContext &ctx)
+// {
+//     std::string path = ctx.getLocation()->getUploadPath();
+//     if (map.find("filename") != map.end())
+//     {
+//         std::ofstream infile((path + '/'+ map["filename"]).c_str());
+//         infile << value;
+//         infile.close();
         
-    }
-    else if (map.find("name") != map.end())
-    {
-        std::pair<std::string, std::string> pair;
-        pair.first = map.at("name");
-        pair.second = value;
-        ctx.setInfo(pair);
-    }
-    return(0);
-}
-std::string readUntilRN(std::ifstream& file, int flag) {
-    std::string result;
-    char c;
+//     }
+//     else if (map.find("name") != map.end())
+//     {
+//         std::pair<std::string, std::string> pair;
+//         pair.first = map.at("name");
+//         pair.second = value;
+//         ctx.setInfo(pair);
+//     }
+//     return(0);
+// }
 
-    while (file.get(c)) 
-    {
-        if (c == '\r') 
-        {
-            if (file.peek() == '\n') {
-                if (flag)
-                    std::cout << "hhh\n";
-                file.get();
-                break;
-            }
-        }
-        result += c;
+
+int execute(std::map<std::string, std::string> &map, std::string &value, ClientContext &ctx) {
+    std::string path = ctx.getLocation()->getUploadPath();
+    std::cout << "ayayay\n";
+    if (map.find("filename") != map.end()) {
+        std::string fullPath = path + "/" + map["filename"];
+        // Open in binary mode
+        std::ofstream outfile(fullPath.c_str(), std::ios::out | std::ios::binary);
+        if (!outfile.is_open()) return 1;
+
+        // Use write() for binary data instead of <<
+        outfile.write(value.data(), value.size());
+        outfile.close();
+    } else if (map.find("name") != map.end()) {
+        ctx.setInfo(std::make_pair(map["name"], value));
     }
-    return result;
+    return 0;
 }
+
+// std::string readUntilRN(std::ifstream& file, int flag) {
+//     (void)flag;
+//     std::string result;
+//     char c;
+
+//     while (file.get(c)) 
+//     {
+//         if (c == '\r') 
+//         {
+//             if (file.peek() == '\n') {
+//                 file.get();
+//                 break;
+//             }
+//         }
+//         result += c;
+//     }
+//     return result;
+// }
 // std::string readValue(std::ifstream& file, int flag) {
 //     std::string result;
 //     char c;
@@ -897,44 +915,106 @@ std::string readUntilRN(std::ifstream& file, int flag) {
 //     }
 //     return result;
 // }
-int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &ctx)
-{
+// int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &ctx)
+// {
 
-    bool flag = false;
+//     bool flag = false;
+//     std::string line;
+//     std::string value = "";
+//     std::map<std::string , std::string> map;
+//     // line = readUntilRN(body, flag);
+//     std::string end = boundary;
+//     end = end.erase(end.length() - 1);
+//     end += "--\r";
+//     std::getline(body, line, '\n');
+//     while (std::getline(body, line, '\n'))
+//     { 
+//         // line = readUntilRN(body, flag);
+//         if (line == end){
+
+//             execute(map, value, ctx);
+//             break;
+//         }
+//         if (line == boundary)
+//         {
+//             execute(map, value, ctx);
+//             flag = false;
+//             map.clear();
+//             value.clear();
+//             continue;
+//         }
+//         if (flag)
+//         {
+            
+//             value += line;
+//             continue;
+//         }
+//         fill_map(line, flag, map);
+//     }
+//     return (0);
+// }
+
+int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &ctx) {
     std::string line;
-    std::string value = "";
-    std::map<std::string , std::string> map;
-    line = readUntilRN(body, flag);
-    std::string end = boundary;
-    end += "--";
-    while (!body.eof())
-    { 
-        line = readUntilRN(body, flag);
-        if (line == end){
+    std::map<std::string, std::string> part_headers;
+    std::string start_boundary = boundary;
+    std::cout << "start_boundary : " << start_boundary << std::endl;
+    std::string end_boundary = boundary + "--";
+    (void)ctx;
+    // 1. Skip the first boundary line
+    if (!std::getline(body, line)) return 1;
+    bool flag = false;
+    while (true) {
+        part_headers.clear();
+        // 2. Read Part Headers until empty line (\r\n\r\n)
+        while (std::getline(body, line) && line != "\r" && !line.empty()) {
+            fill_map(line, flag, part_headers); 
+        }
+        // for(auto& val : part_headers)
+        //     std::cout << "first : " << val.first << " second : " << val.second << std::endl;
+        // return 0;
 
-            execute(map, value, ctx);
+        // 3. Read Part Data (Binary)
+        // We read byte-by-byte or in chunks until we hit the next boundary
+        std::string part_data;
+        char c;
+        while (body.get(c))
+        {
+            part_data += c;
+            // Look-back check for boundary (inefficient but safe for C++98)
+            if (part_data.size() >= start_boundary.size())
+            {
+                // std::cout << "part_data : " << part_data << std::endl;
+                size_t pos = part_data.find(start_boundary);
+                if (pos != std::string::npos)
+                {
+                    std::cout << "ggg\n";
+                    // Found a boundary! 
+                    // The actual data is everything before the boundary and its \r\n
+                    std::string actual_content = part_data.substr(0, pos);
+                    
+                    // Clean up trailing \r\n that belongs to the protocol, not the file
+                    if (actual_content.size() >= 2 && actual_content.substr(actual_content.size()-2) == "\r\n")
+                        actual_content.erase(actual_content.size() - 2);
+                    
+                    execute(part_headers, actual_content, ctx);
+                    
+                    // Check if this was the end boundary
+                    std::string remaining = part_data.substr(pos);
+                    if (remaining.find(end_boundary) != std::string::npos)
+                        return 0;
+                    
+                    break; // Move to next part
+                }
+            }
+        }
+        if (body.eof()) {
+            std::cout << "break\n";
             break;
         }
-        if (line == boundary)
-        {
-            std::cout << "waa\n";
-            execute(map, value, ctx);
-            flag = false;
-            map.clear();
-            value.clear();
-            continue;
-        }
-        if (flag)
-        {
-            
-            value += line;
-            continue;
-        }
-        fill_map(line, flag, map);
     }
-    return (0);
+    return 0;
 }
-
 void parce_text(std::ifstream &body)
 {
     std::string line;
@@ -985,7 +1065,7 @@ void Response::servePost(std::string &filePath)
     }
     std::string boundary;
     std::ifstream in(req.getBodyPath().c_str());
-    std::ifstream on(req.getBodyPath().c_str());
+    
     std::string content = req.getHeader("content-type");
     if (content == "text/plain") {
         parce_text(in);
