@@ -819,7 +819,6 @@ void fill_map(std::string &line, bool &flag, std::map<std::string, std::string> 
         flag = true;
         return ;
     }
-    std::cout<< "ayayay\n";
     std::pair<std::string , std::string> pair;
 
     std::stringstream ss(line);
@@ -848,7 +847,7 @@ int execute(std::map<std::string, std::string> &map, std::string &value, ClientC
     std::string path = ctx.getLocation()->getUploadPath();
     if (map.find("filename") != map.end())
     {
-        std::ofstream infile((path + '/'+ map["filename"] + "_" + getName()).c_str());
+        std::ofstream infile((path + '/'+ map["filename"]).c_str());
         infile << value;
         infile.close();
         
@@ -862,13 +861,17 @@ int execute(std::map<std::string, std::string> &map, std::string &value, ClientC
     }
     return(0);
 }
-std::string readUntilRN(std::ifstream& file) {
+std::string readUntilRN(std::ifstream& file, int flag) {
     std::string result;
     char c;
 
-    while (file.get(c)) {
-        if (c == '\r') {
+    while (file.get(c)) 
+    {
+        if (c == '\r') 
+        {
             if (file.peek() == '\n') {
+                if (flag)
+                    std::cout << "hhh\n";
                 file.get();
                 break;
             }
@@ -877,19 +880,36 @@ std::string readUntilRN(std::ifstream& file) {
     }
     return result;
 }
+// std::string readValue(std::ifstream& file, int flag) {
+//     std::string result;
+//     char c;
+
+//     while (file.get(c)) {
+//         if (c == '\r') {
+//             if(flag)
+//                 std::cout << "hhh\n";
+//             if (file.peek() == '\n') {
+//                 file.get();
+//                 break;
+//             }
+//         }
+//         result += c;
+//     }
+//     return result;
+// }
 int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &ctx)
 {
 
     bool flag = false;
     std::string line;
-    std::string value;
+    std::string value = "";
     std::map<std::string , std::string> map;
-    line = readUntilRN(body);
+    line = readUntilRN(body, flag);
     std::string end = boundary;
     end += "--";
     while (!body.eof())
     { 
-        line = readUntilRN(body);
+        line = readUntilRN(body, flag);
         if (line == end){
 
             execute(map, value, ctx);
@@ -897,6 +917,7 @@ int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &c
         }
         if (line == boundary)
         {
+            std::cout << "waa\n";
             execute(map, value, ctx);
             flag = false;
             map.clear();
@@ -905,6 +926,7 @@ int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &c
         }
         if (flag)
         {
+            
             value += line;
             continue;
         }
