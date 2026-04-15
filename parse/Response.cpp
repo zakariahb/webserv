@@ -798,12 +798,28 @@ std::string trimBothEndsMulti(const std::string &str)
     return str.substr(start, end - start);
 }
 
+void printMap(const std::map<std::string, std::string> &map)
+{
+    for (std::map<std::string, std::string>::const_iterator pair = map.begin(); pair != map.end(); ++pair)
+    {
+        std::cout << pair->first << " : " << pair->second << std::endl;
+    }
+}
+
+std::string getName()
+{
+    time_t timestamp = time(NULL);
+    struct tm datetime = *localtime(&timestamp);
+    std::string name(intToString(datetime.tm_hour) + ':' + intToString(datetime.tm_min) + ':' + intToString(datetime.tm_sec));
+    return name;
+}
 void fill_map(std::string &line, bool &flag, std::map<std::string, std::string> &map)
 {
-    if (line == "\r"){
+    if (line.empty()){
         flag = true;
         return ;
     }
+    std::cout<< "ayayay\n";
     std::pair<std::string , std::string> pair;
 
     std::stringstream ss(line);
@@ -827,27 +843,12 @@ void fill_map(std::string &line, bool &flag, std::map<std::string, std::string> 
         map.insert(pair);
     }
 }
-void printMap(const std::map<std::string, std::string> &map)
-{
-    for (std::map<std::string, std::string>::const_iterator pair = map.begin(); pair != map.end(); ++pair)
-    {
-        std::cout << pair->first << " : " << pair->second << std::endl;
-    }
-}
-
-std::string getName()
-{
-    time_t timestamp = time(NULL);
-    struct tm datetime = *localtime(&timestamp);
-    std::string name(intToString(datetime.tm_hour) + ':' + intToString(datetime.tm_min) + ':' + intToString(datetime.tm_sec));
-    return name;
-}
 int execute(std::map<std::string, std::string> &map, std::string &value, ClientContext &ctx)
 {
     std::string path = ctx.getLocation()->getUploadPath();
     if (map.find("filename") != map.end())
     {
-        std::ofstream infile((path + '/'+ map["filename"]).c_str());
+        std::ofstream infile((path + '/'+ map["filename"] + "_" + getName()).c_str());
         infile << value;
         infile.close();
         
@@ -861,6 +862,21 @@ int execute(std::map<std::string, std::string> &map, std::string &value, ClientC
     }
     return(0);
 }
+std::string readUntilRN(std::ifstream& file) {
+    std::string result;
+    char c;
+
+    while (file.get(c)) {
+        if (c == '\r') {
+            if (file.peek() == '\n') {
+                file.get();
+                break;
+            }
+        }
+        result += c;
+    }
+    return result;
+}
 int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &ctx)
 {
 
@@ -868,22 +884,20 @@ int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &c
     std::string line;
     std::string value;
     std::map<std::string , std::string> map;
-    std::getline(body, line, '\n');
-    
+    line = readUntilRN(body);
     std::string end = boundary;
-    end = end.erase(end.length() - 1);
-    end += "--\r";
-    while (std::getline(body, line, '\n'))
+    end += "--";
+    while (!body.eof())
     { 
+        line = readUntilRN(body);
         if (line == end){
-            if (execute(map, value, ctx))
-                return (1);
+
+            execute(map, value, ctx);
             break;
         }
         if (line == boundary)
         {
-            if (execute(map, value, ctx))
-                return (1);
+            execute(map, value, ctx);
             flag = false;
             map.clear();
             value.clear();
@@ -892,7 +906,6 @@ int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &c
         if (flag)
         {
             value += line;
-            value += '\n';
             continue;
         }
         fill_map(line, flag, map);
@@ -923,7 +936,7 @@ int get_boundary(std::string &content, std::string &boundary)
             boundary = "";
             return (0);
         }
-        boundary = "--" + content.substr(pos + 9) + '\r';
+        boundary = "--" + content.substr(pos + 9);
     }
     else
         boundary = "";
@@ -950,6 +963,7 @@ void Response::servePost(std::string &filePath)
     }
     std::string boundary;
     std::ifstream in(req.getBodyPath().c_str());
+    std::ifstream on(req.getBodyPath().c_str());
     std::string content = req.getHeader("content-type");
     if (content == "text/plain") {
         parce_text(in);
@@ -970,7 +984,7 @@ void Response::servePost(std::string &filePath)
         wbuff.insert(wbuff.end(), response.begin(), response.end());
         return;
     }
-    else if (!get_boundary(content, boundary)) {
+    if (!get_boundary(content, boundary)) {
         if (boundary.empty() || !ctx.getLocation()->isUploadEnabled())
         {
             if (boundary.empty())
