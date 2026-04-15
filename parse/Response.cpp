@@ -954,12 +954,15 @@ int execute(std::map<std::string, std::string> &map, std::string &value, ClientC
 //     return (0);
 // }
 
+
 int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &ctx) {
     std::string line;
     std::map<std::string, std::string> part_headers;
-    std::string start_boundary = boundary;
-    std::cout << "start_boundary : " << start_boundary << std::endl;
-    std::string end_boundary = boundary + "--";
+    std::string start_boundary(boundary.begin(), boundary.end());
+    // std::cout << "start_boundary : " << start_boundary << std::endl;
+    std::string end_boundary(boundary.begin(), boundary.end());
+    end_boundary.push_back('-');
+    end_boundary.push_back('-');
     (void)ctx;
     // 1. Skip the first boundary line
     if (!std::getline(body, line)) return 1;
@@ -976,38 +979,38 @@ int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &c
 
         // 3. Read Part Data (Binary)
         // We read byte-by-byte or in chunks until we hit the next boundary
+        // 3. Read Part Data (Binary)
         std::string part_data;
-        char c;
-        while (body.get(c))
+        const size_t BUFFER_SIZE = 256;
+        char buf[BUFFER_SIZE];
+
+        while (body.read(buf, BUFFER_SIZE) || body.gcount() > 0)
         {
-            part_data += c;
-            // Look-back check for boundary (inefficient but safe for C++98)
-            if (part_data.size() >= start_boundary.size())
+            part_data.append(buf, body.gcount());
+        
+            size_t search_start = part_data.size() > start_boundary.size() + BUFFER_SIZE
+                ? part_data.size() - start_boundary.size() - BUFFER_SIZE
+                : 0;
+        
+            size_t pos = part_data.find(start_boundary, search_start);
+            if (pos != std::string::npos)
             {
-                // std::cout << "part_data : " << part_data << std::endl;
-                size_t pos = part_data.find(start_boundary);
-                if (pos != std::string::npos)
-                {
-                    std::cout << "ggg\n";
-                    // Found a boundary! 
-                    // The actual data is everything before the boundary and its \r\n
-                    std::string actual_content = part_data.substr(0, pos);
-                    
-                    // Clean up trailing \r\n that belongs to the protocol, not the file
-                    if (actual_content.size() >= 2 && actual_content.substr(actual_content.size()-2) == "\r\n")
-                        actual_content.erase(actual_content.size() - 2);
-                    
-                    execute(part_headers, actual_content, ctx);
-                    
-                    // Check if this was the end boundary
-                    std::string remaining = part_data.substr(pos);
-                    if (remaining.find(end_boundary) != std::string::npos)
-                        return 0;
-                    
-                    break; // Move to next part
-                }
+                std::string actual_content = part_data.substr(0, pos);
+            
+                if (actual_content.size() >= 2 &&
+                    actual_content.substr(actual_content.size() - 2) == "\r\n")
+                    actual_content.erase(actual_content.size() - 2);
+            
+                execute(part_headers, actual_content, ctx);
+            
+                std::string remaining = part_data.substr(pos);
+                if (remaining.find(end_boundary) != std::string::npos)
+                    return 0;
+            
+                break;
             }
         }
+        
         if (body.eof()) {
             std::cout << "break\n";
             break;
