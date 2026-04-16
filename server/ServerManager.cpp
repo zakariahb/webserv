@@ -29,7 +29,7 @@ void ServerManager::run() {
         return;
     }
 
-    while (true) {
+    while (!shouldStop) {
         if (poll(&_pollSet[0], _pollSet.size(), -1) < 0)
             break;
 

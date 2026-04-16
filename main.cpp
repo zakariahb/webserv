@@ -1,8 +1,16 @@
 #include "webserv.hpp"
 
+int shouldStop = 0;
+
+void sigHangler(int sig) {
+    (void)sig;
+    shouldStop = 1;
+}
+
 int main(int argc, char **argv)
 {
     signal(SIGPIPE, SIG_IGN);
+    signal(SIGINT, sigHangler);
     std::srand(time(0));
     try
     {

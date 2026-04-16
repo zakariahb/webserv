@@ -1,6 +1,8 @@
 #ifndef WEBSERV_HPP
 #define WEBSERV_HPP
 
+extern int shouldStop;
+
 enum ParseState
 {
     NONE,
