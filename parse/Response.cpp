@@ -134,8 +134,17 @@ void Response::serveCGI(std::string &filePath, std::string method)
 
     int in_fd[2];
     int out_fd[2];
-    if (pipe(in_fd) == -1 || pipe(out_fd) == -1)
+    if (pipe(in_fd) == -1)
     {
+        status_code = 502;
+        std::string response = getErrorPage();
+        serveHeader();
+        serveError(response);
+        return;
+    }
+    if (pipe(out_fd) == -1) {
+        close(in_fd[0]);
+        close(in_fd[1]);
         status_code = 502;
         std::string response = getErrorPage();
         serveHeader();
@@ -146,6 +155,10 @@ void Response::serveCGI(std::string &filePath, std::string method)
     pid_t pid = fork();
     if (pid == -1)
     {
+        close(in_fd[0]);
+        close(in_fd[1]);
+        close(out_fd[0]);
+        close(out_fd[1]);
         status_code = 502;
         std::string response = getErrorPage();
         serveHeader();
@@ -155,9 +168,8 @@ void Response::serveCGI(std::string &filePath, std::string method)
     if (pid == 0) {
         dup2(in_fd[0], STDIN_FILENO);       
         dup2(out_fd[1], STDOUT_FILENO);
-        
-        close(in_fd[0]); close(in_fd[1]);
-        close(out_fd[0]); close(out_fd[1]);
+        for (int i = 3; i < 1024; i++)
+            close(i);
         execve(args[0], args, &envp[0]);
         status_code = 502;
         std::string response = getErrorPage();
@@ -260,7 +272,7 @@ void Response::serveSessionExample(std::string &filePath) {
         }
 
 
-        ctx.getSessionManager()->printSessions();
+        // ctx.getSessionManager()->printSessions();
 
         size_t pos = response.find("{{ SESSIONS_FROM_SERVER }}");
         if (pos != std::string::npos)
@@ -518,27 +530,6 @@ void Response::serveDelete(std::string &filePath) {
     }
 }
 
-/*
-
-// show error >= 400
-status_code = 403;
-std::string response = getErrorPage();
-serveHeader();
-serveError(response);
-return ;
-
-
-
-// build normal response (not error) < 400
-status_code = 201;
-std::string response = buildPlainResponse();
-contentLength = response.size();
-serveHeader();
-wbuff.insert(wbuff.end(), response.begin(), response.end());
-return ;
-
-*/
-
 std::map<int, std::string> Response::statusPair() {
     std::map<int, std::string> status;
 
@@ -645,7 +636,6 @@ std::string Response::getCgiInterpreter() {
     std::map<std::string, std::string>::const_iterator it = m.find(ext);
     if (it == m.end())
         return "";
-    // std::cout << ext << " -> " << it->second << std::endl;
     return it->second;
 }
 
@@ -734,11 +724,6 @@ void Response::streamNextChunk() {
 
 
 
-
-
-
-
-
 /* POST PART */
 
 
@@ -801,26 +786,6 @@ void fill_map(std::string &line, std::map<std::string, std::string> &map)
         map.insert(pair);
     }
 }
-// int execute(std::map<std::string, std::string> &map, std::string &value, ClientContext &ctx)
-// {
-//     std::string path = ctx.getLocation()->getUploadPath();
-//     if (map.find("filename") != map.end())
-//     {
-//         std::ofstream infile((path + '/'+ map["filename"]).c_str());
-//         infile << value;
-//         infile.close();
-        
-//     }
-//     else if (map.find("name") != map.end())
-//     {
-//         std::pair<std::string, std::string> pair;
-//         pair.first = map.at("name");
-//         pair.second = value;
-//         ctx.setInfo(pair);
-//     }
-//     return(0);
-// }
-
 
 
 
@@ -840,10 +805,8 @@ int execute_stream(std::map<std::string, std::string> &map, std::ifstream &body,
 
     const size_t CHUNK = 4096;
 
-    // 🔥 IMPORTANT: full delimiter includes CRLF
     std::string delim = "\r\n" + start_boundary;
 
-    // keep enough bytes to detect boundary even if split
     const size_t GUARD = delim.size() + 4;
 
     std::string window;
@@ -858,18 +821,9 @@ int execute_stream(std::map<std::string, std::string> &map, std::ifstream &body,
 
         size_t pos = window.find(delim);
         if (pos != std::string::npos) {
-            // ✅ content ends BEFORE \r\n
+            // content ends BEFORE \r\n
             std::string content = window.substr(0, pos);
-            // if (content.size() >= 10) {
-            //     std::cout << "LAST 10 BYTES: ";
-            //     for (size_t i = content.size() - 10; i < content.size(); i++) {
-            //         unsigned char c = content[i];
-            //         std::cout << std::hex << (int)c << " ";
-            //     }
-            //     std::cout << std::dec << std::endl;
-            // } else {
-            //     std::cout << "CONTENT TOO SMALL, SIZE=" << content.size() << std::endl;
-            // }
+
             if (is_file) {
                 outfile.write(content.data(), content.size());
                 outfile.close();
@@ -943,109 +897,10 @@ int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &c
         if (result == 2) return 0;
         if (result == 1) return 1;
 
-        // ❌ DO NOT consume anything here anymore
+        // do not consume anything here anymore
     }
     return 0;
 }
-
-
-
-
-
-
-
-// int execute(std::map<std::string, std::string> &map, std::string &value, ClientContext &ctx) {
-//     std::string path = ctx.getLocation()->getUploadPath();
-
-//     if (map.find("filename") != map.end()) {
-//         std::string fullPath = path + "/" + map["filename"];
-//         // Open in binary mode
-//         std::ofstream outfile(fullPath.c_str(), std::ios::out | std::ios::binary);
-//         if (!outfile.is_open()) return 1;
-
-//         // Use write() for binary data instead of <<
-//         outfile.write(value.data(), value.size());
-//         outfile.close();
-//     } else if (map.find("name") != map.end()) {
-//         ctx.setInfo(std::make_pair(map["name"], value));
-//     }
-//     return 0;
-// }
-
-// std::string readUntilRN(std::ifstream& file, int flag) {
-//     (void)flag;
-//     std::string result;
-//     char c;
-
-//     while (file.get(c)) 
-//     {
-//         if (c == '\r') 
-//         {
-//             if (file.peek() == '\n') {
-//                 file.get();
-//                 break;
-//             }
-//         }
-//         result += c;
-//     }
-//     return result;
-// }
-// std::string readValue(std::ifstream& file, int flag) {
-//     std::string result;
-//     char c;
-
-//     while (file.get(c)) {
-//         if (c == '\r') {
-//             if(flag)
-//                 std::cout << "hhh\n";
-//             if (file.peek() == '\n') {
-//                 file.get();
-//                 break;
-//             }
-//         }
-//         result += c;
-//     }
-//     return result;
-// }
-// int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &ctx)
-// {
-
-//     bool flag = false;
-//     std::string line;
-//     std::string value = "";
-//     std::map<std::string , std::string> map;
-//     // line = readUntilRN(body, flag);
-//     std::string end = boundary;
-//     end = end.erase(end.length() - 1);
-//     end += "--\r";
-//     std::getline(body, line, '\n');
-//     while (std::getline(body, line, '\n'))
-//     { 
-//         // line = readUntilRN(body, flag);
-//         if (line == end){
-
-//             execute(map, value, ctx);
-//             break;
-//         }
-//         if (line == boundary)
-//         {
-//             execute(map, value, ctx);
-//             flag = false;
-//             map.clear();
-//             value.clear();
-//             continue;
-//         }
-//         if (flag)
-//         {
-            
-//             value += line;
-//             continue;
-//         }
-//         fill_map(line, flag, map);
-//     }
-//     return (0);
-// }
-
 
 void parce_text(std::ifstream &body)
 {
