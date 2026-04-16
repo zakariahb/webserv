@@ -818,7 +818,7 @@ void fill_map(std::string &line, bool &flag, std::map<std::string, std::string> 
     (void)flag;
     std::pair<std::string , std::string> pair;
 
-    std::cout << "line : " << line << std::endl;
+    // std::cout << "line : " << line << std::endl;
     std::stringstream ss(line);
     std::string str;
     while (std::getline(ss, str, ';'))
@@ -860,6 +860,140 @@ void fill_map(std::string &line, bool &flag, std::map<std::string, std::string> 
 //     }
 //     return(0);
 // }
+
+
+
+
+int execute_stream(std::map<std::string, std::string> &map, std::ifstream &body,
+                   const std::string &start_boundary, const std::string &end_boundary,
+                   ClientContext &ctx)
+{
+    (void)end_boundary;
+    std::string path = ctx.getLocation()->getUploadPath();
+    bool is_file = map.find("filename") != map.end();
+
+    std::ofstream outfile;
+    if (is_file) {
+        std::string fullPath = path + "/" + map["filename"];
+        outfile.open(fullPath.c_str(), std::ios::out | std::ios::binary);
+        if (!outfile.is_open()) return 1;
+    }
+
+    const size_t CHUNK = 4096;
+
+    // 🔥 IMPORTANT: full delimiter includes CRLF
+    std::string delim = "\r\n" + start_boundary;
+
+    // keep enough bytes to detect boundary even if split
+    const size_t GUARD = delim.size() + 4;
+
+    std::string window;
+    std::string field_value;
+
+    while (true) {
+        char buf[CHUNK];
+        body.read(buf, CHUNK);
+        std::streamsize n = body.gcount();
+        if (n > 0)
+            window.append(buf, n);
+
+        size_t pos = window.find(delim);
+        if (pos != std::string::npos) {
+            // ✅ content ends BEFORE \r\n
+            std::string content = window.substr(0, pos);
+            if (content.size() >= 10) {
+                std::cout << "LAST 10 BYTES: ";
+                for (size_t i = content.size() - 10; i < content.size(); i++) {
+                    unsigned char c = content[i];
+                    std::cout << std::hex << (int)c << " ";
+                }
+                std::cout << std::dec << std::endl;
+            } else {
+                std::cout << "CONTENT TOO SMALL, SIZE=" << content.size() << std::endl;
+            }
+            if (is_file) {
+                outfile.write(content.data(), content.size());
+                outfile.close();
+            } else if (map.find("name") != map.end()) {
+                field_value += content;
+                ctx.setInfo(std::make_pair(map["name"], field_value));
+            }
+
+            // move past "\r\n--boundary"
+            size_t i = pos + delim.size();
+
+            // check for end boundary "--"
+            bool is_end = false;
+            if (window.size() >= i + 2 && window.substr(i, 2) == "--") {
+                is_end = true;
+                i += 2;
+            }
+
+            // skip trailing "\r\n"
+            if (window.size() >= i + 2 && window.substr(i, 2) == "\r\n")
+                i += 2;
+
+            // remove everything up to next part
+            window.erase(0, i);
+
+            return is_end ? 2 : 0;
+        }
+
+        // flush safe bytes
+        if (window.size() > GUARD) {
+            size_t safe = window.size() - GUARD;
+
+            // 🔥 never flush if boundary could be inside safe zone
+            size_t possible = window.find("\r\n--", safe > 4 ? safe - 4 : 0);
+            if (possible != std::string::npos && possible < window.size())
+                safe = possible;
+
+            outfile.write(window.data(), safe);
+            window.erase(0, safe);
+        }
+
+        if (body.eof() && n == 0)
+            break;
+    }
+
+    if (is_file)
+        outfile.close();
+
+    return 1;
+}
+
+int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &ctx) {
+    std::string line;
+    std::map<std::string, std::string> part_headers;
+
+    std::string start_boundary = "--" + boundary;
+    std::string end_boundary   = "--" + boundary + "--";
+
+    // skip the first boundary line
+    if (!std::getline(body, line)) return 1;
+
+    bool flag = false;
+    while (true) {
+        part_headers.clear();
+
+        // read headers
+        while (std::getline(body, line) && line != "\r" && !line.empty())
+            fill_map(line, flag, part_headers);
+
+        int result = execute_stream(part_headers, body, start_boundary, end_boundary, ctx);
+
+        if (result == 2) return 0;
+        if (result == 1) return 1;
+
+        // ❌ DO NOT consume anything here anymore
+    }
+    return 0;
+}
+
+
+
+
+
 
 
 int execute(std::map<std::string, std::string> &map, std::string &value, ClientContext &ctx) {
@@ -955,69 +1089,6 @@ int execute(std::map<std::string, std::string> &map, std::string &value, ClientC
 // }
 
 
-int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &ctx) {
-    std::string line;
-    std::map<std::string, std::string> part_headers;
-    std::string start_boundary(boundary.begin(), boundary.end());
-    // std::cout << "start_boundary : " << start_boundary << std::endl;
-    std::string end_boundary(boundary.begin(), boundary.end());
-    end_boundary.push_back('-');
-    end_boundary.push_back('-');
-    (void)ctx;
-    // 1. Skip the first boundary line
-    if (!std::getline(body, line)) return 1;
-    bool flag = false;
-    while (true) {
-        part_headers.clear();
-        // 2. Read Part Headers until empty line (\r\n\r\n)
-        while (std::getline(body, line) && line != "\r" && !line.empty()) {
-            fill_map(line, flag, part_headers); 
-        }
-        // for(auto& val : part_headers)
-        //     std::cout << "first : " << val.first << " second : " << val.second << std::endl;
-        // return 0;
-
-        // 3. Read Part Data (Binary)
-        // We read byte-by-byte or in chunks until we hit the next boundary
-        // 3. Read Part Data (Binary)
-        std::string part_data;
-        const size_t BUFFER_SIZE = 256;
-        char buf[BUFFER_SIZE];
-
-        while (body.read(buf, BUFFER_SIZE) || body.gcount() > 0)
-        {
-            part_data.append(buf, body.gcount());
-        
-            size_t search_start = part_data.size() > start_boundary.size() + BUFFER_SIZE
-                ? part_data.size() - start_boundary.size() - BUFFER_SIZE
-                : 0;
-        
-            size_t pos = part_data.find(start_boundary, search_start);
-            if (pos != std::string::npos)
-            {
-                std::string actual_content = part_data.substr(0, pos);
-            
-                if (actual_content.size() >= 2 &&
-                    actual_content.substr(actual_content.size() - 2) == "\r\n")
-                    actual_content.erase(actual_content.size() - 2);
-            
-                execute(part_headers, actual_content, ctx);
-            
-                std::string remaining = part_data.substr(pos);
-                if (remaining.find(end_boundary) != std::string::npos)
-                    return 0;
-            
-                break;
-            }
-        }
-        
-        if (body.eof()) {
-            std::cout << "break\n";
-            break;
-        }
-    }
-    return 0;
-}
 void parce_text(std::ifstream &body)
 {
     std::string line;

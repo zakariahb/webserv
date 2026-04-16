@@ -18,6 +18,16 @@ static int toInt(const std::string &s, const std::string &err)
     return value;
 }
 
+static size_t toSizeT(const std::string &s, const std::string &err)
+{
+    std::stringstream ss(s);
+    size_t value;
+    char extra;
+    if (!(ss >> value) || (ss >> extra))
+        throw std::runtime_error(err);
+    return value;
+}
+
 static std::string readConfigFile(const std::string &filename)
 {
     std::ifstream file(filename.c_str());
@@ -215,7 +225,7 @@ void parseConfigTokens(const std::vector<Token> &tokens,
                     {
                         if (args.size() != 1)
                             throw std::runtime_error("client_max_body_size takes one argument");
-                        currentServer.setClientMaxBodySize(toInt(args[0], "Invalid body size"));
+                        currentServer.setClientMaxBodySize(toSizeT(args[0], "Invalid body size"));
                     }
                     else if (directive == "listen")
                     {
