@@ -63,3 +63,12 @@ std::pair<std::string, std::string> splitLine(const std::string &line) {
         
     return std::make_pair("","");
 }
+
+std::string getHeaderDate() {
+    std::time_t t = std::time(NULL);
+    std::tm* tm_struct = std::gmtime(&t);
+    char buffer[128];
+    std::strftime(buffer, sizeof(buffer), "%a, %d %b %Y %H:%M:%S GMT", tm_struct);
+
+    return std::string(buffer);
+}

@@ -77,7 +77,7 @@ void ClientContext::resolve(Request &req) {
         
         bool escaped = false;
         std::string normalized = normalizePath(req.getPath(), escaped);
-        std::cout << YELLOW "normalized path: " << normalized << std::endl;
+        // std::cout << YELLOW "normalized path: " << normalized << std::endl;
         if (escaped) {
             resolvedPath = "";
             return ;
@@ -87,7 +87,7 @@ void ClientContext::resolve(Request &req) {
         if (relative.empty() || relative[0] != '/')
             relative = "/" + relative;
         resolvedPath = location->getRoot() + relative;
-        std::cout << "resolved path: " << resolvedPath << std::endl;
+        // std::cout << "resolved path: " << resolvedPath << std::endl;
         std::string methods[4];
         methods[0] = "NONE";
         methods[1] = "GET";
@@ -101,7 +101,7 @@ void ClientContext::resolve(Request &req) {
             }
         }
 
-        std::cout << "method is " << methods[req.getMethod()] << "location " << getLocation()->getPath() << std::endl;
+        // std::cout << "method is " << methods[req.getMethod()] << "location " << getLocation()->getPath() << std::endl;
         if (!isMethodAllowed)
             return ;
     }
@@ -111,7 +111,7 @@ void ClientContext::resolve(Request &req) {
         if (!contentLengthHeader.empty()) {
             hasContentLength = true;
             contentLength = static_cast<size_t>(std::strtoull(contentLengthHeader.c_str(), NULL, 10));
-            std::cout << GREEN << "content-length : h " << contentLengthHeader << " intvlaue " << contentLength <<  std::endl;
+            // std::cout << GREEN << "content-length : h " << contentLengthHeader << " intvlaue " << contentLength <<  std::endl;
             req.setContentLength(contentLength);
         }
     }

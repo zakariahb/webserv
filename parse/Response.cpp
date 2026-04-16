@@ -2,18 +2,17 @@
 
 Response::Response(Request &req, ClientContext &ctx, std::vector<char> &wbuff)
     : status_code(200), contentType(""), contentLength(0), req(req), ctx(ctx), wbuff(wbuff), fileToServe(""), isDir(false), isCGI(false), _fileStream(NULL), _fileRemaining(0), _additionalHeaders("") {
-    if (this->req.isComplete())
-        std::cout << std::endl;
+
 }
 
 void Response::serve(){
     if (req.getErrorCode() != 0) {
         status_code = req.getErrorCode();
-        std::cout << MAGENTA << "serving early error Response ===>" << status_code << RESET << std::endl;
+        // std::cout << MAGENTA << "serving early error Response ===>" << status_code << RESET << std::endl;
         std::string response = getErrorPage();
         serveHeader();
         serveError(response);
-        std::cout << YELLOW << "early error Response done ===>" << status_code << RESET << std::endl;
+        // std::cout << YELLOW << "early error Response done ===>" << status_code << RESET << std::endl;
         return ;
     }
     
@@ -54,7 +53,7 @@ std::string Response::getErrorPage() {
             contentLength = it->second.second.size();
             return it->second.second;
         }
-        std::cout << GREEN "file inteded to be open is " << it->second.second << RESET << std::endl;
+        // std::cout << GREEN "file inteded to be open is " << it->second.second << RESET << std::endl;
         std::string errPagePath = joinPath(ctx.getConfig()->getRoot(), it->second.second);
         std::ifstream errFile(errPagePath.c_str());
         if (!errFile.is_open()) {
@@ -210,7 +209,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
 
 void Response::serveSessionExample(std::string &filePath) {
     req.showData();
-    std::cout << YELLOW << "session_manager address ===>" << ctx.getSessionManager() << RESET << std::endl;
+    // std::cout << YELLOW << "session_manager address ===>" << ctx.getSessionManager() << RESET << std::endl;
     std::string cookieHeader = req.getHeader("cookie");
 
     if (filePath.find("/index.html") != std::string::npos) {
@@ -231,13 +230,13 @@ void Response::serveSessionExample(std::string &filePath) {
             sessionId = aazws->second;
             // *ctx.getSessionManager()->getSession(sessionId) = sessionData;
         }
-        std::cout << "sessionId " << sessionId << std::endl;
+        // std::cout << "sessionId " << sessionId << std::endl;
         if (sessionId.empty())
             sessionId = ctx.getSessionManager()->addSession(sessionData);
         
-        std::cout << "sessionId2 " << sessionId << std::endl;
+        // std::cout << "sessionId2 " << sessionId << std::endl;
 
-        _additionalHeaders = "Set-Cookie: AAZWS_SESSION=" + sessionId + "; Path=/;";
+        _additionalHeaders = "Set-Cookie: AAZWS_SESSION=" + sessionId + "; Path=/;\r\n";
 
         std::ifstream tmpIfs(filePath.c_str());
         if (!tmpIfs.is_open()) {
@@ -280,7 +279,7 @@ void Response::serveSessionExample(std::string &filePath) {
             t_session::iterator it = gotCookies.find("AAZWS_SESSION");
             if (it != gotCookies.end()) {
                 ctx.getSessionManager()->removeSession(it->second);
-                _additionalHeaders = "Set-Cookie: AAZWS_SESSION=; Path=/; Max-Age=0; HttpOnly";
+                _additionalHeaders = "Set-Cookie: AAZWS_SESSION=; Path=/; Max-Age=0; HttpOnly\r\n";
             }
         }
     }
@@ -290,7 +289,7 @@ void Response::serveSessionExample(std::string &filePath) {
     //         t_session gotCookies = SessionManager::parseCookies(cookieHeader);
     //         t_session::iterator it = gotCookies.find("AAZWS_SESSION");
     //         if (it != gotCookies.end())
-    //             _additionalHeaders = "Set-Cookie: AAZWS_SESSION=" + it->second + "; Path=/;";
+    //             _additionalHeaders = "Set-Cookie: AAZWS_SESSION=" + it->second + "; Path=/;" + "\r\n";
     //     }
     // }
 
@@ -569,7 +568,7 @@ std::map<int, std::string> Response::statusPair() {
 }
 
 void Response::serveResponseCGI(std::string &str) {
-    std::cout << "ext : " << ext << std::endl;
+    // std::cout << "ext : " << ext << std::endl;
     if (ext == ".py")
     {
         status_code = 200;
@@ -580,26 +579,11 @@ void Response::serveResponseCGI(std::string &str) {
     }
     else 
     {
-        std::time_t t = std::time(NULL);
-        std::tm* tm_struct = std::gmtime(&t);
-        
         std::string ba = str.substr(0, str.find("\r\n\r\n"));
-        std::cout << "ext2 : " << ext << std::endl;
-        std::string out = str.substr(str.find("\r\n\r\n") + 4, str.length() - (str.find("\r\n\r\n") + 4));
-        std::cout << "ext3 : " << ext << std::endl;
+        std::string cgiOutput = str.substr(str.find("\r\n\r\n") + 4, str.length() - (str.find("\r\n\r\n") + 4));
         std::map<std::string, std::string>  headers = parseHeaders(ba);
         
-        
-
         status_code = 200;
-        char buffer[128];
-        std::strftime(buffer, sizeof(buffer), "%a, %d %b %Y %H:%M:%S GMT", tm_struct);
-        std::string dt(buffer);
-        std::stringstream content;
-        content << "HTTP/1.0 " << status_code << " " << statusPair()[status_code] << "\r\n";
-        content << "Server: WebServ/42\r\n";
-        content << "Date: " << dt << "\r\n";
-        content << "Content-Length: " << out.size() << "\r\n";
         std::map<std::string, std::string>::iterator headerContentType = headers.find("content-type");
         if (headerContentType != headers.end()) {
             contentType = headers["content-type"];
@@ -607,49 +591,30 @@ void Response::serveResponseCGI(std::string &str) {
         }
         else
             contentType = "text/html";
-        content << "Content-Type: " << contentType << "\r\n";
         for (std::map<std::string, std::string>::iterator it = headers.begin(); it != headers.end(); it++) {
-            std::cout << "[" << it->first << "] : [" << it->second << "]" << std::endl;
-            content << it->first << ": " << it->second << "\r\n";
+            // std::cout << "[" << it->first << "] : [" << it->second << "]" << std::endl;
+            _additionalHeaders += it->first + ": " + it->second + "\r\n";
         }
-        content << "Connection: close\r\n\r\n";
+        contentLength = cgiOutput.size();
+        serveHeader();
 
+        wbuff.insert(wbuff.end(), cgiOutput.begin(), cgiOutput.end());
         
-        // content << "Cache-Control: " <<  headers["cache-control"] << std::endl;
-        // content << "Expires: " <<  headers["Expires"] << std::endl;
-        // content << "Pragma: " <<  headers["Pragma"] << std::endl;
-        // content << "Set-Cookie: " <<  headers["Set-Cookie"] << std::endl;
-        // if (status_code != 400 && ctx.getLocation() && ctx.getLocation()->isRedirect())
-        //     content << "Location: " << ctx.getLocation()->getRedirect().second << "\r\n";
-        
-        std::string res = content.str();
-        wbuff.insert(wbuff.end(), res.begin(), res.end());
-        wbuff.insert(wbuff.end(), out.begin(), out.end());
-        
-        // std::ofstream file("zakaria");
-
-        // file << wbuff.data();
     }
 }
 
 void Response::serveHeader() {
     
-    std::time_t t = std::time(NULL);
-    std::tm* tm_struct = std::gmtime(&t);
-
-    char buffer[128];
-    std::strftime(buffer, sizeof(buffer), "%a, %d %b %Y %H:%M:%S GMT", tm_struct);
-    std::string dt(buffer);
     std::stringstream content;
     content << "HTTP/1.0 " << status_code << " " << statusPair()[status_code] << "\r\n";
     content << "Server: WebServ/42\r\n";
-    content << "Date: " << dt << "\r\n";
+    content << "Date: " << getHeaderDate() << "\r\n";
     content << "Content-Type: " << contentType << "\r\n";
     content << "Content-Length: " << contentLength << "\r\n";
     if (status_code != 400 && ctx.getLocation() && ctx.getLocation()->isRedirect())
         content << "Location: " << ctx.getLocation()->getRedirect().second << "\r\n";
     if (!_additionalHeaders.empty())
-        content << _additionalHeaders << "\r\n";
+        content << _additionalHeaders;
     content << "Connection: close\r\n\r\n";
     std::string str = content.str();
     wbuff.insert(wbuff.end(), str.begin(), str.end());
@@ -680,7 +645,7 @@ std::string Response::getCgiInterpreter() {
     std::map<std::string, std::string>::const_iterator it = m.find(ext);
     if (it == m.end())
         return "";
-    std::cout << ext << " -> " << it->second << std::endl;
+    // std::cout << ext << " -> " << it->second << std::endl;
     return it->second;
 }
 
@@ -689,18 +654,16 @@ bool Response::validatePath() {
 
     fileToServe = ctx.getResolvedPath();
 
-    std::cout << "filetoserve: ["  << fileToServe << "] access() = " << stat(fileToServe.c_str(), &sb) << std::endl; 
     if (stat(fileToServe.c_str(), &sb) != 0) {
         status_code = (errno == EACCES || errno == EPERM) ? 403 : 404;
-        std::cout << " stat failed errno " << errno << std::endl;
     }
     else if (S_ISDIR(sb.st_mode)) {
         for (size_t i = 0; i < ctx.getLocation()->getIndex().size(); i++)
         {
-            std::cout << "trying " << (fileToServe + "/" + ctx.getLocation()->getIndex()[i]) << std::endl;
+            // std::cout << "trying " << (fileToServe + "/" + ctx.getLocation()->getIndex()[i]) << std::endl;
             if (stat((fileToServe + "/" + ctx.getLocation()->getIndex()[i]).c_str(), &sb) == 0 && S_ISREG(sb.st_mode)) {
                 fileToServe += "/" + ctx.getLocation()->getIndex()[i];
-                std::cout << GREEN << "Index file to serve is " << fileToServe << RESET << std::endl;
+                // std::cout << GREEN << "Index file to serve is " << fileToServe << RESET << std::endl;
                 isCGI = isCgiFile(fileToServe);
                 return true;
             }
@@ -711,12 +674,12 @@ bool Response::validatePath() {
         } else
             status_code = 404;
     } else if (S_ISREG(sb.st_mode)) {
-        std::cout << " regular file should test for access " << std::endl;
+        // std::cout << " regular file should test for access " << std::endl;
         isCGI = isCgiFile(fileToServe);
         return true;
     } else
         status_code = 403;
-    std::cout << YELLOW "Stats code from validatePath() " << status_code << RESET << std::endl;
+    // std::cout << YELLOW "Stats code from validatePath() " << status_code << RESET << std::endl;
     return false;
 }
 
@@ -813,17 +776,14 @@ std::string getName()
     std::string name(intToString(datetime.tm_hour) + ':' + intToString(datetime.tm_min) + ':' + intToString(datetime.tm_sec));
     return name;
 }
-void fill_map(std::string &line, bool &flag, std::map<std::string, std::string> &map)
+void fill_map(std::string &line, std::map<std::string, std::string> &map)
 {
-    (void)flag;
     std::pair<std::string , std::string> pair;
 
-    // std::cout << "line : " << line << std::endl;
     std::stringstream ss(line);
     std::string str;
     while (std::getline(ss, str, ';'))
     {
-        std::cout << "loop\n";
         if (str.find(':') != std::string::npos)
         {
             pair.first = str.substr(0, str.find(':'));
@@ -865,10 +825,9 @@ void fill_map(std::string &line, bool &flag, std::map<std::string, std::string> 
 
 
 int execute_stream(std::map<std::string, std::string> &map, std::ifstream &body,
-                   const std::string &start_boundary, const std::string &end_boundary,
+                   const std::string &start_boundary,
                    ClientContext &ctx)
 {
-    (void)end_boundary;
     std::string path = ctx.getLocation()->getUploadPath();
     bool is_file = map.find("filename") != map.end();
 
@@ -901,16 +860,16 @@ int execute_stream(std::map<std::string, std::string> &map, std::ifstream &body,
         if (pos != std::string::npos) {
             // ✅ content ends BEFORE \r\n
             std::string content = window.substr(0, pos);
-            if (content.size() >= 10) {
-                std::cout << "LAST 10 BYTES: ";
-                for (size_t i = content.size() - 10; i < content.size(); i++) {
-                    unsigned char c = content[i];
-                    std::cout << std::hex << (int)c << " ";
-                }
-                std::cout << std::dec << std::endl;
-            } else {
-                std::cout << "CONTENT TOO SMALL, SIZE=" << content.size() << std::endl;
-            }
+            // if (content.size() >= 10) {
+            //     std::cout << "LAST 10 BYTES: ";
+            //     for (size_t i = content.size() - 10; i < content.size(); i++) {
+            //         unsigned char c = content[i];
+            //         std::cout << std::hex << (int)c << " ";
+            //     }
+            //     std::cout << std::dec << std::endl;
+            // } else {
+            //     std::cout << "CONTENT TOO SMALL, SIZE=" << content.size() << std::endl;
+            // }
             if (is_file) {
                 outfile.write(content.data(), content.size());
                 outfile.close();
@@ -967,20 +926,19 @@ int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &c
     std::map<std::string, std::string> part_headers;
 
     std::string start_boundary = "--" + boundary;
-    std::string end_boundary   = "--" + boundary + "--";
+    // std::string end_boundary   = "--" + boundary + "--";
 
     // skip the first boundary line
     if (!std::getline(body, line)) return 1;
 
-    bool flag = false;
     while (true) {
         part_headers.clear();
 
         // read headers
         while (std::getline(body, line) && line != "\r" && !line.empty())
-            fill_map(line, flag, part_headers);
+            fill_map(line, part_headers);
 
-        int result = execute_stream(part_headers, body, start_boundary, end_boundary, ctx);
+        int result = execute_stream(part_headers, body, start_boundary, ctx);
 
         if (result == 2) return 0;
         if (result == 1) return 1;
@@ -996,23 +954,23 @@ int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &c
 
 
 
-int execute(std::map<std::string, std::string> &map, std::string &value, ClientContext &ctx) {
-    std::string path = ctx.getLocation()->getUploadPath();
-    std::cout << "ayayay\n";
-    if (map.find("filename") != map.end()) {
-        std::string fullPath = path + "/" + map["filename"];
-        // Open in binary mode
-        std::ofstream outfile(fullPath.c_str(), std::ios::out | std::ios::binary);
-        if (!outfile.is_open()) return 1;
+// int execute(std::map<std::string, std::string> &map, std::string &value, ClientContext &ctx) {
+//     std::string path = ctx.getLocation()->getUploadPath();
 
-        // Use write() for binary data instead of <<
-        outfile.write(value.data(), value.size());
-        outfile.close();
-    } else if (map.find("name") != map.end()) {
-        ctx.setInfo(std::make_pair(map["name"], value));
-    }
-    return 0;
-}
+//     if (map.find("filename") != map.end()) {
+//         std::string fullPath = path + "/" + map["filename"];
+//         // Open in binary mode
+//         std::ofstream outfile(fullPath.c_str(), std::ios::out | std::ios::binary);
+//         if (!outfile.is_open()) return 1;
+
+//         // Use write() for binary data instead of <<
+//         outfile.write(value.data(), value.size());
+//         outfile.close();
+//     } else if (map.find("name") != map.end()) {
+//         ctx.setInfo(std::make_pair(map["name"], value));
+//     }
+//     return 0;
+// }
 
 // std::string readUntilRN(std::ifstream& file, int flag) {
 //     (void)flag;

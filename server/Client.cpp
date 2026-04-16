@@ -42,40 +42,39 @@ int Client::recvData()
             req.feedData(buffer, bytesRead);
         }
         if (req.hasFailed()) {
-            std::cout << "request failed early no need to read more ...." << std::endl;
+            // std::cout << "request failed early no need to read more ...." << std::endl;
             res.serve();
             return 0;
         }
         if (req.headersCompleted()) {
-            std::cout << YELLOW << "headers are completed" << std::endl;
+            // std::cout << YELLOW << "headers are completed" << std::endl;
             ctx.resolve(req);
             if (!ctx.getLocation()) {
                 req.setError(404);
-                std::cout << "not found error " << std::endl;
+                // std::cout << "not found error " << std::endl;
             } else if (ctx.getResolvedPath().empty()) {
                 req.setError(400);
-                std::cout << "bad request error " << std::endl;
+                // std::cout << "bad request error " << std::endl;
             } else if (!ctx.getIsMethodAllowed()) {
                 req.setError(405);
-                std::cout << "method not allowed error " << std::endl;
+                // std::cout << "method not allowed error " << std::endl;
             } else if (req.getMethod() == Method::POST_ && !ctx.getHasContentLength()) {
                 req.setError(411);
-                std::cout << "length required error " << ctx.getHasContentLength() << std::endl;
+                // std::cout << "length required error " << ctx.getHasContentLength() << std::endl;
             } else if (req.getMethod() == Method::POST_ && ctx.getContentLength() > ctx.getConfig()->getClientMaxBodySize()) {
                 req.setError(413);
-                std::cout << "payload too large error " << std::endl;
+                // std::cout << "payload too large error " << std::endl;
             } else if (!res.validatePath()) {
                 req.setError(res.getStatusCode());
+                // std::cout << "error in path not validated so returning " << std::endl;
                 res.serve(); // This will serve the appropriate error page based on the status code set in validatePath
-                std::cout << "error in path not validated so returning " << std::endl;
             } else {
-                std::cout << "path is validated " << std::endl;
+                // std::cout << "path is validated " << std::endl;
                 req.continueFeedingBody(); // Continue feeding body if needed, this will handle the case where headers are completed but body is not fully received yet
             }
-            std::cout << "finished header resolving CL: " << req.getContentLength() << RESET << std::endl;
         }
         if (req.isComplete() || req.hasFailed()) {
-            std::cout << "request " << (req.isComplete() ? "is completed " : "has failed") << " at the end of the loop req.isComplete() || req.hasFailed()" << std::endl;
+            // std::cout << "request " << (req.isComplete() ? "is completed " : "has failed") << " at the end of the loop req.isComplete() || req.hasFailed()" << std::endl;
             res.serve();
             return 0; 
         }

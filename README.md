@@ -51,8 +51,6 @@ This creates the executable:
 ./webserv
 ```
 
-Note: the current `Makefile` builds with `-fsanitize=address -g`, so the binary is intended for development and debugging.
-
 ### Run
 
 Run with the default configuration:

@@ -257,10 +257,9 @@ void Request::parseRequestLine(std::string &line) {
         setError(405);
         return ;
     }
-    // if (uri.size() > 1)
-    //     uri = uri.substr(0, uri.find_last_of('/'));
+
     uri = urlDecode(uri);
-    std::cout << "uri is [" << uri << "]" << std::endl;
+    // std::cout << "uri is [" << uri << "]" << std::endl;
     size_t qpos = uri.find("?");
     if (qpos != std::string::npos) {
         query = uri.substr(qpos + 1);
@@ -271,10 +270,9 @@ void Request::parseRequestLine(std::string &line) {
 State::step Request::getParsingState() const { return parsingState; }
 
 Request::~Request() {
-    // if (!tmpBodyFile.empty()) {
-    //     if (std::remove(tmpBodyFile.c_str()) == 0)
-    //         std::cout << "removed body file " << tmpBodyFile.c_str() << std::endl;
-    // }
+    if (!tmpBodyFile.empty()) {
+        std::remove(tmpBodyFile.c_str());
+    }
 }
 
 Method::type Request::getMethod() const {

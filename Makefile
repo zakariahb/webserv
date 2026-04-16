@@ -1,7 +1,7 @@
 NAME = webserv
 
 CXX = c++
-CXXFLAGS = -Wall -Wextra -Werror -std=c++98 -fsanitize=address -g
+CXXFLAGS = -Wall -Wextra -Werror -std=c++98 #-fsanitize=address -g
 
 SRCS = main.cpp utils.cpp config/ConfigParser.cpp config/Location.cpp config/ServerConfig.cpp server/ServerManager.cpp server/Client.cpp parse/Request.cpp parse/ClientContext.cpp parse/SessionManager.cpp parse/Response.cpp
 OBJS = $(SRCS:.cpp=.o)
