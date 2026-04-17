@@ -33,7 +33,7 @@ public:
     
     void addToWriteBuffer(const std::string &data);
     void addToWriteBuffer(const char *data, size_t size);
-    
+
     void processRequest();
     bool isResponseReady() const;
     RequestStatus getStatus() const;

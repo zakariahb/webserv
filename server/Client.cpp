@@ -1,13 +1,19 @@
 #include "../webserv.hpp"
 
-Client::Client(int fd, std::vector<ServerConfig> &configs) 
-    : _clientFd(fd), _configs(configs), _status(REQUEST_INCOMPLETE), _isResponseReady(false), req(), ctx(configs[0]), res(req, ctx, _writeBuffer)
+#include "../webserv.hpp"
+
+Client::Client(int fd, std::vector<ServerConfig> &configs)
+    : _clientFd(fd),
+      _configs(configs),
+      _status(REQUEST_INCOMPLETE),
+      _isResponseReady(false),
+      req(),
+      ctx(configs[0]),
+      res(req, ctx, _writeBuffer)
 {
 }
 
-Client::~Client()
-{
-}
+Client::~Client() {}
 
 int Client::getFd() const
 {
@@ -31,83 +37,92 @@ std::vector<char> &Client::getWriteBuffer()
 
 int Client::recvData()
 {
-    char buffer[256000];
+    char buffer[8192];
+
     int bytesRead = recv(_clientFd, buffer, sizeof(buffer), 0);
-    // if (bytesRead > 0 && buffer[bytesRead - 1] == (char)EOT) { // EOT (4) 
-    //     std::cout << "oups bytesRead " << bytesRead << std::endl;
-    //     req.setError(400);
-    // }
-    if (bytesRead > 0) {
-        if (!req.isComplete() && !req.hasFailed()) {
+
+    if (bytesRead > 0)
+    {
+        if (!req.isComplete() && !req.hasFailed())
             req.feedData(buffer, bytesRead);
-        }
-        if (req.hasFailed()) {
-            // std::cout << "request failed early no need to read more ...." << std::endl;
+
+        if (req.hasFailed())
+        {
             res.serve();
             return 0;
         }
-        if (req.headersCompleted()) {
-            // std::cout << YELLOW << "headers are completed" << std::endl;
+
+        if (req.headersCompleted())
+        {
             ctx.resolve(req);
-            if (!ctx.getLocation()) {
+
+            if (!ctx.getLocation())
                 req.setError(404);
-                // std::cout << "not found error " << std::endl;
-            } else if (ctx.getResolvedPath().empty()) {
+            else if (ctx.getResolvedPath().empty())
                 req.setError(400);
-                // std::cout << "bad request error " << std::endl;
-            } else if (!ctx.getIsMethodAllowed()) {
+            else if (!ctx.getIsMethodAllowed())
                 req.setError(405);
-                // std::cout << "method not allowed error " << std::endl;
-            } else if (req.getMethod() == Method::POST_ && !ctx.getHasContentLength()) {
+            else if (req.getMethod() == Method::POST_ && !ctx.getHasContentLength())
                 req.setError(411);
-                // std::cout << "length required error " << ctx.getHasContentLength() << std::endl;
-            } else if (req.getMethod() == Method::POST_ && ctx.getContentLength() > ctx.getConfig()->getClientMaxBodySize()) {
+            else if (req.getMethod() == Method::POST_ &&
+                     ctx.getContentLength() > ctx.getConfig()->getClientMaxBodySize())
                 req.setError(413);
-                // std::cout << "payload too large error " << std::endl;
-            } else if (!res.validatePath()) {
+            else if (!res.validatePath())
+            {
                 req.setError(res.getStatusCode());
-                // std::cout << "error in path not validated so returning " << std::endl;
-                res.serve(); // This will serve the appropriate error page based on the status code set in validatePath
-            } else {
-                // std::cout << "path is validated " << std::endl;
-                req.continueFeedingBody(); // Continue feeding body if needed, this will handle the case where headers are completed but body is not fully received yet
+                res.serve();
+            }
+            else
+            {
+                req.continueFeedingBody();
             }
         }
-        if (req.isComplete() || req.hasFailed()) {
-            // std::cout << "request " << (req.isComplete() ? "is completed " : "has failed") << " at the end of the loop req.isComplete() || req.hasFailed()" << std::endl;
+
+        if (req.isComplete() || req.hasFailed())
+        {
             res.serve();
-            return 0; 
+            return 0;
         }
-        
+
         return bytesRead;
     }
-    
-    if (bytesRead == 0) return -1;  // Client closed
-    return (errno == EAGAIN || errno == EWOULDBLOCK) ? bytesRead : -1;
+
+    if (bytesRead == 0)
+        return -1; // client disconnected
+
+    return -1; // error or unexpected case (NO errno allowed)
 }
 
 int Client::sendData()
 {
     if (_writeBuffer.empty() && res.hasFilePending())
         res.streamNextChunk();
-    if (_writeBuffer.empty()) return 0;
-    int bytesSent = send(_clientFd, &_writeBuffer[0], _writeBuffer.size(), 0);
+
+    if (_writeBuffer.empty())
+        return 0;
+
+    size_t chunk = std::min(_writeBuffer.size(), (size_t)8192);
+
+    int bytesSent = send(_clientFd, &_writeBuffer[0], chunk, 0);
+
     if (bytesSent > 0)
     {
-        _writeBuffer.erase(_writeBuffer.begin(), _writeBuffer.begin() + bytesSent);
-        if (_writeBuffer.empty() && !res.hasFilePending() && _status == REQUEST_DONE)
+        _writeBuffer.erase(_writeBuffer.begin(),
+                           _writeBuffer.begin() + bytesSent);
+
+        if (_writeBuffer.empty() && !res.hasFilePending() &&
+            _status == REQUEST_DONE)
         {
-             _isResponseReady = false;
-             _status = REQUEST_INCOMPLETE;
+            _isResponseReady = false;
+            _status = REQUEST_INCOMPLETE;
         }
+
         return bytesSent;
     }
-    else if (bytesSent < 0)
-    {
-        if (errno == EAGAIN || errno == EWOULDBLOCK)
-            return 0;
+
+    if (bytesSent < 0)
         return -1;
-    }
+
     return 0;
 }
 
@@ -133,11 +148,17 @@ void Client::addToWriteBuffer(const char *data, size_t size)
 
 void Client::processRequest()
 {
-    if (_status != REQUEST_READY) return;
+    if (_status != REQUEST_READY)
+        return;
 
     _status = REQUEST_PROCESSING;
 
-    std::string response = "HTTP/1.1 200 OK\r\nContent-Length: 13\r\n\r\nHello World!\n";
+    std::string response =
+        "HTTP/1.1 200 OK\r\n"
+        "Content-Length: 13\r\n"
+        "\r\n"
+        "Hello World!\n";
+
     addToWriteBuffer(response);
 
     _isResponseReady = true;

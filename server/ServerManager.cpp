@@ -1,50 +1,64 @@
 #include "../webserv.hpp"
 
 ServerManager::ServerManager(const std::vector<ServerConfig> &configs)
-    : _serverConfigs(configs) {
-    for (size_t i = 0; i < _serverConfigs.size(); ++i) {
+    : _serverConfigs(configs)
+{
+    for (size_t i = 0; i < _serverConfigs.size(); ++i)
+    {
         if (validatePaths(_serverConfigs[i]))
             setupServer(_serverConfigs[i]);
         else
-            std::cerr << YELLOW << "[WARN] Skipping Block #"
-                      << i << " due to permission/path error."
-                      << RESET << std::endl;
+            std::cerr << "[WARN] Skipping config block #" << i << std::endl;
     }
 }
 
-ServerManager::~ServerManager() {
+ServerManager::~ServerManager()
+{
     for (std::map<int, Client*>::iterator it = _activeClients.begin();
-         it != _activeClients.end(); ++it) {
+         it != _activeClients.end(); ++it)
+    {
         close(it->first);
         delete it->second;
     }
+
     for (size_t i = 0; i < _pollSet.size(); ++i)
         if (_pollSet[i].fd >= 0)
             close(_pollSet[i].fd);
 }
 
-void ServerManager::run() {
-    if (_pollSet.empty()) {
-        std::cerr << RED << "[FATAL] No listeners." << RESET << std::endl;
+void ServerManager::run()
+{
+    if (_pollSet.empty())
         return;
-    }
 
-    while (!shouldStop) {
+    while (!shouldStop)
+    {
         if (poll(&_pollSet[0], _pollSet.size(), -1) < 0)
-            break;
+            continue;
 
-        for (size_t i = 0; i < _pollSet.size(); ++i) {
-            if (_pollSet[i].revents & POLLIN) {
-                // std::cout << MAGENTA << "POLLIN" << RESET << std::endl;
-                if (_listeners.count(_pollSet[i].fd))
-                    acceptConnection(_pollSet[i].fd);
+        for (size_t i = 0; i < _pollSet.size(); )
+        {
+            int fd = _pollSet[i].fd;
+            short revents = _pollSet[i].revents;
+
+            if (revents & (POLLHUP | POLLERR | POLLNVAL))
+            {
+                closeConnection(fd);
+                continue;
+            }
+
+            if (revents & POLLIN)
+            {
+                if (_listeners.count(fd))
+                    acceptConnection(fd);
                 else
-                    handleRead(_pollSet[i].fd);
+                    handleRead(fd);
             }
-            if (_pollSet[i].revents & POLLOUT) {
-                // std::cout << MAGENTA << "POLLOUT" << RESET << std::endl;
-                handleWrite(_pollSet[i].fd);
-            }
+
+            if (revents & POLLOUT)
+                handleWrite(fd);
+
+            ++i;
         }
     }
 }
@@ -137,7 +151,6 @@ bool ServerManager::validatePaths(const ServerConfig &config) {
 
         if (it->second.second.empty() || it->second.second[0] == '<')
             continue;
-        // continue from here
         std::string errPath = it->second.second;
         if (errPath[0] != '/')
             errPath = joinPath(serverRoot, errPath);
@@ -184,15 +197,22 @@ void ServerManager::setupServer(ServerConfig &config) {
     }
 }
 
-int ServerManager::createSocket() {
+int ServerManager::createSocket()
+{
     int fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (fd < 0)
+        return -1;
+
     int opt = 1;
     setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt));
+
     return fd;
 }
 
-void ServerManager::setNonBlocking(int fd) {
-    fcntl(fd, F_SETFL, O_NONBLOCK);
+void ServerManager::setNonBlocking(int fd)
+{
+    int flags = fcntl(fd, F_GETFL, 0);
+    fcntl(fd, F_SETFL, flags | O_NONBLOCK);
 }
 
 bool ServerManager::bindSocket(int fd,
@@ -230,75 +250,90 @@ bool ServerManager::listenSocket(int fd) {
     return listen(fd, SOMAXCONN) == 0;
 }
 
-void ServerManager::acceptConnection(int l_fd) {
+void ServerManager::acceptConnection(int l_fd)
+{
     struct sockaddr_in addr;
     socklen_t len = sizeof(addr);
 
-    int c_fd = accept(l_fd, (struct sockaddr *)&addr, &len);
-    if (c_fd < 0)
-        return;
+    int c_fd;
 
-    setNonBlocking(c_fd);
-    _activeClients[c_fd] = new Client(c_fd, _listeners[l_fd]);
-    addToPoll(c_fd, POLLIN);
+    while ((c_fd = accept(l_fd, (struct sockaddr *)&addr, &len)) >= 0)
+    {
+        setNonBlocking(c_fd);
 
-    std::cout << BLUE << "[INFO] New Client: "
-              << c_fd << RESET << std::endl;
+        _activeClients[c_fd] =
+            new Client(c_fd, _listeners[l_fd]);
+
+        addToPoll(c_fd, POLLIN);
+    }
 }
 
-void ServerManager::handleRead(int fd) {
+void ServerManager::handleRead(int fd)
+{
     Client *c = _activeClients[fd];
-    // std::cout << BLUE << "FD RD: " << fd << RESET << std::endl;
+
     int result = c->recvData();
-    
-    if (result == 0) {  // Request complete, switch to writing
-        for (size_t i = 0; i < _pollSet.size(); ++i) {
-            if (_pollSet[i].fd == fd) {
+
+    if (result == 0)
+    {
+        for (size_t i = 0; i < _pollSet.size(); ++i)
+        {
+            if (_pollSet[i].fd == fd)
+            {
                 _pollSet[i].events = POLLOUT;
                 break;
             }
         }
     }
-    else if (result < 0 && errno != EAGAIN && errno != EWOULDBLOCK) {
+    else if (result < 0)
+    {
         closeConnection(fd);
     }
 }
 
-void ServerManager::handleWrite(int fd) {
+void ServerManager::handleWrite(int fd)
+{
     Client *c = _activeClients[fd];
-    // std::cout << GREEN << "FD WR: " << fd << RESET << std::endl;
-    
-    if (c->sendData() < 0) {
+
+    if (c->sendData() < 0)
+    {
         closeConnection(fd);
         return;
     }
-    
-    if (c->getWriteBuffer().empty() && !c->getRes().hasFilePending()) {
-        closeConnection(fd);  // HTTP/1.0: close after sending
-    }
+
+    if (c->getWriteBuffer().empty() && !c->getRes().hasFilePending())
+        closeConnection(fd);
 }
 
-void ServerManager::closeConnection(int fd) {
-    if (_activeClients.count(fd)) {
+void ServerManager::closeConnection(int fd)
+{
+    if (_activeClients.count(fd))
+    {
         delete _activeClients[fd];
         _activeClients.erase(fd);
     }
+
     close(fd);
     removeFromPoll(fd);
 }
 
-void ServerManager::addToPoll(int fd, short ev) {
+void ServerManager::addToPoll(int fd, short ev)
+{
     struct pollfd p;
     p.fd = fd;
     p.events = ev;
     p.revents = 0;
+
     _pollSet.push_back(p);
 }
 
-void ServerManager::removeFromPoll(int fd) {
+void ServerManager::removeFromPoll(int fd)
+{
     for (std::vector<struct pollfd>::iterator it = _pollSet.begin();
-         it != _pollSet.end(); ++it) {
-        if (it->fd == fd) {
+         it != _pollSet.end(); ++it)
+    {
+        if (it->fd == fd)
+        {
             _pollSet.erase(it);
             break;
         }
