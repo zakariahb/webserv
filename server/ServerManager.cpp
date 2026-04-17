@@ -33,8 +33,20 @@ void ServerManager::run()
 
     while (!shouldStop)
     {
-        if (poll(&_pollSet[0], _pollSet.size(), -1) < 0)
+        int ret = poll(&_pollSet[0], _pollSet.size(), 1000);
+        if (ret < 0)
             continue;
+
+        for (std::map<int, Client*>::iterator it = _activeClients.begin();
+             it != _activeClients.end(); )
+        {
+            int fd = it->first;
+            Client* c = it->second;
+            ++it;
+
+            if (c && c->shouldTimeout())
+                closeConnection(fd);
+        }
 
         for (size_t i = 0; i < _pollSet.size(); )
         {

@@ -12,6 +12,7 @@ private:
     std::vector<char> _writeBuffer;
     RequestStatus _status;
     bool _isResponseReady;
+    std::time_t _lastInteraction;
     Request req;
     ClientContext ctx;
     Response res;
@@ -36,6 +37,8 @@ public:
 
     void processRequest();
     bool isResponseReady() const;
+
+    bool shouldTimeout() const;
     RequestStatus getStatus() const;
     void setStatus(RequestStatus s);
 

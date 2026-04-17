@@ -7,6 +7,7 @@ Client::Client(int fd, std::vector<ServerConfig> &configs)
       _configs(configs),
       _status(REQUEST_INCOMPLETE),
       _isResponseReady(false),
+      _lastInteraction(std::time(NULL)),
       req(),
       ctx(configs[0]),
       res(req, ctx, _writeBuffer)
@@ -43,6 +44,7 @@ int Client::recvData()
 
     if (bytesRead > 0)
     {
+        _lastInteraction = std::time(NULL);
         if (!req.isComplete() && !req.hasFailed())
             req.feedData(buffer, bytesRead);
 
@@ -86,7 +88,6 @@ int Client::recvData()
 
         return bytesRead;
     }
-
     if (bytesRead == 0)
         return -1; // client disconnected
 
@@ -195,4 +196,10 @@ ServerConfig &Client::getConfig()
 
 const Response& Client::getRes() const {
     return res;
+}
+
+bool Client::shouldTimeout() const {
+    std::time_t now = std::time(NULL);
+    double diff = std::difftime(now, _lastInteraction);
+    return diff > static_cast<double>(ctx.getConfig()->getTimeout());
 }

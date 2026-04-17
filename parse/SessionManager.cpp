@@ -2,7 +2,6 @@
 
 SessionManager::SessionManager() {
     std::srand(time(NULL));
-    std::cout << "SessionManager CREATED" << std::endl;
 }
 
 t_session* SessionManager::getSession(const std::string &sessionId) {
