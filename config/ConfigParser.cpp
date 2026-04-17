@@ -21,11 +21,11 @@ static int toInt(const std::string &s, const std::string &err)
 static size_t toSizeT(const std::string &s, const std::string &err)
 {
     std::stringstream ss(s);
-    size_t value;
+    long long value;
     char extra;
-    if (!(ss >> value) || (ss >> extra))
+    if (!(ss >> value) || (ss >> extra) || value < 0)
         throw std::runtime_error(err);
-    return value;
+    return static_cast<size_t>(value);
 }
 
 static std::string readConfigFile(const std::string &filename)
@@ -310,6 +310,12 @@ void parseConfigTokens(const std::vector<Token> &tokens,
                             throw std::runtime_error("root takes one argument");
                         currentLocation.setRoot(args[0]);
                     }
+                    else if (directive == "client_max_body_size")
+                    {
+                        if (args.size() != 1)
+                            throw std::runtime_error("client_max_body_size takes one argument");
+                        currentLocation.setClientMaxBodySize(toSizeT(args[0], "Invalid body size"));
+                    }
                     else if (directive == "index")
                     {
                         for (size_t j = 0; j < args.size(); j++)
@@ -378,7 +384,7 @@ void parseConfigTokens(const std::vector<Token> &tokens,
                     throw std::runtime_error("Invalid token in location block");
             }
         } catch (const std::exception &e) {
-            std::cerr << YELLOW << "[WARN] Skipping malformed server block: " << e.what() << RESET << std::endl;
+            std::cerr << YELLOW << "[WARN] Skipping malformed server/location block: " << e.what() << RESET << std::endl;
             state = NONE;
             while (i < tokens.size() && !(tokens[i].getType_val() == TOKEN_WORD && tokens[i].getToken_val() == "server"))
                 i++;

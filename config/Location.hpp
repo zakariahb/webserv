@@ -20,6 +20,8 @@ private:
     bool upload_set;
     bool upload_path_set;
     bool redirect_set;
+    size_t client_max_body_size;
+    bool client_max_body_size_set;
 
 public:
     Location();
@@ -45,6 +47,8 @@ public:
     void addCgiExtension(const std::string &ext, const std::string &bin);
     bool hasCgiExtension(const std::string &ext) const;
     void inheritFromServer(const ServerConfig &server);
+    size_t getClientMaxBodySize() const;
+    void setClientMaxBodySize(size_t s);
     void print() const;
 };
 

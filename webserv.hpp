@@ -108,7 +108,7 @@ static const struct { const char* ext; const char* mime; } MIME_TABLE[] = {
     { NULL,   NULL }
 };
 
-#define EOT   4
+#define CGI_TIMEOUT   60
 
 #define TMP_PATH "tmps/tmpBody_"
 

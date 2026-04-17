@@ -65,7 +65,7 @@ int Client::recvData()
             else if (req.getMethod() == Method::POST_ && !ctx.getHasContentLength())
                 req.setError(411);
             else if (req.getMethod() == Method::POST_ &&
-                     ctx.getContentLength() > ctx.getConfig()->getClientMaxBodySize())
+                     ctx.getContentLength() > ctx.getLocation()->getClientMaxBodySize())
                 req.setError(413);
             else if (!res.validatePath())
             {

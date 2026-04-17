@@ -168,6 +168,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
     if (pid == 0) {
         dup2(in_fd[0], STDIN_FILENO);       
         dup2(out_fd[1], STDOUT_FILENO);
+
         for (int i = 3; i < 1024; i++)
             close(i);
         execve(args[0], args, &envp[0]);
@@ -197,7 +198,7 @@ void Response::serveCGI(std::string &filePath, std::string method)
         char buffer[4096];
         int status;
         while (true) {
-            if (time(0) - start > 5) {
+            if (time(0) - start > CGI_TIMEOUT) {
                 kill(pid, SIGKILL);
                 waitpid(pid, &status, 0);
                 status_code = 504;
@@ -220,7 +221,6 @@ void Response::serveCGI(std::string &filePath, std::string method)
 }
 
 void Response::serveSessionExample(std::string &filePath) {
-    req.showData();
     // std::cout << YELLOW << "session_manager address ===>" << ctx.getSessionManager() << RESET << std::endl;
     std::string cookieHeader = req.getHeader("cookie");
 
@@ -272,7 +272,7 @@ void Response::serveSessionExample(std::string &filePath) {
         }
 
 
-        // ctx.getSessionManager()->printSessions();
+        ctx.getSessionManager()->printSessions();
 
         size_t pos = response.find("{{ SESSIONS_FROM_SERVER }}");
         if (pos != std::string::npos)
@@ -715,27 +715,11 @@ void Response::streamNextChunk() {
 }
 
 
-
-
-
-
-
-
-
-
-
-/* POST PART */
-
-
-
-
-bool isTarget(char c)
-{
+bool isTarget(char c) {
     return c == '=' || c == '"' || c == ' ';
 }
 
-std::string trimBothEndsMulti(const std::string &str)
-{
+std::string trimBothEndsMulti(const std::string &str) {
     size_t start = 0;
     size_t end = str.length();
 
@@ -754,15 +738,14 @@ void printMap(const std::map<std::string, std::string> &map)
     }
 }
 
-std::string getName()
-{
+std::string getName() {
     time_t timestamp = time(NULL);
     struct tm datetime = *localtime(&timestamp);
     std::string name(intToString(datetime.tm_hour) + ':' + intToString(datetime.tm_min) + ':' + intToString(datetime.tm_sec));
     return name;
 }
-void fill_map(std::string &line, std::map<std::string, std::string> &map)
-{
+
+void fill_map(std::string &line, std::map<std::string, std::string> &map) {
     std::pair<std::string , std::string> pair;
 
     std::stringstream ss(line);
@@ -786,7 +769,6 @@ void fill_map(std::string &line, std::map<std::string, std::string> &map)
         map.insert(pair);
     }
 }
-
 
 
 int execute_stream(std::map<std::string, std::string> &map, std::ifstream &body,
@@ -856,7 +838,7 @@ int execute_stream(std::map<std::string, std::string> &map, std::ifstream &body,
         if (window.size() > GUARD) {
             size_t safe = window.size() - GUARD;
 
-            // 🔥 never flush if boundary could be inside safe zone
+            // never flush if boundary could be inside safe zone
             size_t possible = window.find("\r\n--", safe > 4 ? safe - 4 : 0);
             if (possible != std::string::npos && possible < window.size())
                 safe = possible;
