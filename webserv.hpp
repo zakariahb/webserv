@@ -64,7 +64,6 @@ struct State {
 #include <poll.h>
 #include <errno.h>
 #include <sys/stat.h>
-// #include <signal.h>
 #include <netdb.h>
 #include <dirent.h>
 #include <csignal>
