@@ -18,7 +18,7 @@ enum RequestStatus
     REQUEST_DONE
 };
 
-// Methods in Request class
+// HTTP Methods in Request class
 struct Method {
     enum type {
         NONE_,
@@ -28,7 +28,7 @@ struct Method {
     };
 };
 
-// State in Request class
+// Parsing State in Request class
 struct State {
     enum step {
         REQLINE,
@@ -64,9 +64,10 @@ struct State {
 #include <poll.h>
 #include <errno.h>
 #include <sys/stat.h>
-#include <signal.h>
+// #include <signal.h>
 #include <netdb.h>
 #include <dirent.h>
+#include <csignal>
 
 static const struct { const char* ext; const char* mime; } MIME_TABLE[] = {
     { "mp4",  "video/mp4"},

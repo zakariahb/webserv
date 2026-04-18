@@ -139,30 +139,6 @@ void Request::setError(int code) {
     parsingState = State::FAILED;
 }
 
-// void Request::validateRequest() {
-//     // CHECK_CONFIG if the path is valid and allowed in the current server/location
-//    location = const_cast<Location*>(findMatchingLocation());
-//     if (location == NULL) {
-//         errorCode = 404;
-//         parsingState = State::FAILED;
-//         return ;
-//     }
-//     std::cout << "PATH: " << location->getRoot() << std::endl;
-//     // CHECK_CONFIG if the method is allowed in the current server/location
-//     if (!isMethodAllowed(location)) {
-//         errorCode = 405;
-//         parsingState = State::FAILED;
-//         return ;
-//     }
-    
-//     // CHECK_CONFIG if the body size is within limits
-//     // if (method == Method::POST_ && contentLength > loc->getMaxBodySize()) {
-//     //     errorCode = 413;
-//     //     parsingState = State::FAILED;
-//     //     return ;
-//     // }
-//     // set error code if any of the above checks fail
-// }
 
 void Request::parseFileBody() {
     if (contentLength == 0) {

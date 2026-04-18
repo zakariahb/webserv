@@ -9,8 +9,8 @@ void sigHangler(int sig) {
 
 int main(int argc, char **argv)
 {
-    signal(SIGPIPE, SIG_IGN);
-    signal(SIGINT, sigHangler);
+    std::signal(SIGPIPE, SIG_IGN);
+    std::signal(SIGINT, sigHangler);
     std::srand(time(0));
     try
     {

@@ -56,7 +56,6 @@ static bool isValidCgiExt(const std::string &ext)
 {
     if (ext == ".php") return true;
     if (ext == ".py") return true;
-    if (ext == ".bla") return true;
     return false;
 }
 

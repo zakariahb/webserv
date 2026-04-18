@@ -10,6 +10,8 @@ void Response::serve(){
         status_code = req.getErrorCode();
         // std::cout << MAGENTA << "serving early error Response ===>" << status_code << RESET << std::endl;
         std::string response = getErrorPage();
+        contentLength = response.size();
+        contentType = "text/html";
         serveHeader();
         serveError(response);
         // std::cout << YELLOW << "early error Response done ===>" << status_code << RESET << std::endl;
@@ -20,6 +22,7 @@ void Response::serve(){
         status_code = ctx.getLocation()->getRedirect().first;
         std::string response = buildPlainResponse();
         contentLength = response.size();
+        contentType = "text/html";
         serveHeader();
         wbuff.insert(wbuff.end(), response.begin(), response.end());
         return ;
@@ -138,6 +141,8 @@ void Response::serveCGI(std::string &filePath, std::string method)
     {
         status_code = 502;
         std::string response = getErrorPage();
+        contentLength = response.size();
+        contentType = "text/html";
         serveHeader();
         serveError(response);
         return;
@@ -147,6 +152,8 @@ void Response::serveCGI(std::string &filePath, std::string method)
         close(in_fd[1]);
         status_code = 502;
         std::string response = getErrorPage();
+        contentLength = response.size();
+        contentType = "text/html";
         serveHeader();
         serveError(response);
         return;
@@ -161,6 +168,8 @@ void Response::serveCGI(std::string &filePath, std::string method)
         close(out_fd[1]);
         status_code = 502;
         std::string response = getErrorPage();
+        contentLength = response.size();
+        contentType = "text/html";
         serveHeader();
         serveError(response);
         return;
@@ -174,6 +183,8 @@ void Response::serveCGI(std::string &filePath, std::string method)
         execve(args[0], args, &envp[0]);
         status_code = 502;
         std::string response = getErrorPage();
+        contentLength = response.size();
+        contentType = "text/html";
         serveHeader();
         serveError(response);
         exit(1); 
@@ -203,6 +214,8 @@ void Response::serveCGI(std::string &filePath, std::string method)
                 waitpid(pid, &status, 0);
                 status_code = 504;
                 std::string response = getErrorPage();
+                contentLength = response.size();
+                contentType = "text/html";
                 serveHeader();
                 serveError(response);
                 return;
@@ -254,6 +267,8 @@ void Response::serveSessionExample(std::string &filePath) {
         if (!tmpIfs.is_open()) {
             status_code = 500;
             std::string errResp = getErrorPage();
+            contentLength = errResp.size();
+            contentType = "text/html";
             serveHeader();
             serveError(errResp);
             return;
@@ -310,9 +325,11 @@ void Response::serveSessionExample(std::string &filePath) {
         delete _fileStream;
         _fileStream = NULL;
         status_code = 500;
-        std::string errResp = getErrorPage();
+        std::string response = getErrorPage();
+        contentLength = response.size();
+        contentType = "text/html";
         serveHeader();
-        serveError(errResp);
+        serveError(response);
         return;
     }
     _fileStream->seekg(0, std::ios::end);
@@ -327,12 +344,16 @@ void Response::serveStaticFile(std::string &filePath) {
     if (access(filePath.c_str(), F_OK) != 0) {
         status_code = 404;
         std::string response = getErrorPage();
+        contentLength = response.size();
+        contentType = "text/html";
         serveHeader();
         serveError(response);
         return ;
     } else if (access(filePath.c_str(), R_OK) != 0) {
         status_code = 403;
         std::string response = getErrorPage();
+        contentLength = response.size();
+        contentType = "text/html";
         serveHeader();
         serveError(response);
         return ;
@@ -347,6 +368,8 @@ void Response::serveStaticFile(std::string &filePath) {
         _fileStream = NULL;
         status_code = 500;
         std::string response = getErrorPage();
+        contentLength = response.size();
+        contentType = "text/html";
         serveHeader();
         serveError(response);
         return ;
@@ -370,6 +393,8 @@ void Response::serveFolder(std::string &filePath) {
     if (!dir) {
         status_code = errno == EACCES ? 403 : 404;
         std::string response = getErrorPage();
+        contentLength = response.size();
+        contentType = "text/html";
         serveHeader();
         serveError(response);
         return ;
@@ -503,6 +528,8 @@ void Response::serveDelete(std::string &filePath) {
     if (isCGI) {
         status_code = 501;
         std::string response = getErrorPage();
+        contentLength = response.size();
+        contentType = "text/html";
         serveHeader();
         serveError(response);
         return ;
@@ -520,10 +547,13 @@ void Response::serveDelete(std::string &filePath) {
     if (status_code >= 400) {
         // setContentLength();
         std::string response = getErrorPage();
+        contentLength = response.size();
+        contentType = "text/html";
         serveHeader();
         serveError(response);
     } else if (status_code >= 200 && status_code < 300) {
         std::string response = buildPlainResponse();
+        contentType = "text/html";
         contentLength = response.size();
         serveHeader();
         wbuff.insert(wbuff.end(), response.begin(), response.end());
@@ -859,13 +889,13 @@ int parse_multipart(std::ifstream &body, std::string &boundary, ClientContext &c
     return 0;
 }
 
-void parse_text(std::ifstream &body)
+void parse_text(std::ifstream &body, ClientContext &ctx)
 {
     std::string line;
     std::string value;
     while (std::getline(body, line, '\n'))
         value += line += '\n';
-    std::string name = getName();
+    std::string name = ctx.getLocation()->getUploadPath() + "/" + getName();
     std::ofstream file(name.c_str());
     file << value;
     file.close();
@@ -912,10 +942,20 @@ void Response::servePost(std::string &filePath)
     
     std::string content = req.getHeader("content-type");
     if (content == "text/plain") {
-        parse_text(in);
+        if (!ctx.getLocation()->isUploadEnabled()) {
+            status_code = 403;
+            std::string response = getErrorPage();
+            contentLength = response.size();
+            contentType = "text/html";
+            serveHeader();
+            serveError(response);
+            return ;
+        }
+        parse_text(in, ctx);
         status_code = 200;
         std::string response = buildPlainResponse();
         contentLength = response.size();
+        contentType = "text/html";
         serveHeader();
         wbuff.insert(wbuff.end(), response.begin(), response.end());
         return ;
@@ -926,6 +966,7 @@ void Response::servePost(std::string &filePath)
         status_code = 200;
         std::string response = buildPlainResponse();
         contentLength = response.size();
+        contentType = "text/html";
         serveHeader();
         wbuff.insert(wbuff.end(), response.begin(), response.end());
         return;
@@ -938,6 +979,8 @@ void Response::servePost(std::string &filePath)
             if (!ctx.getLocation()->isUploadEnabled())
                 status_code = 403;
             std::string response = getErrorPage();
+            contentLength = response.size();
+            contentType = "text/html";
             serveHeader();
             serveError(response);
             return ;
@@ -947,6 +990,7 @@ void Response::servePost(std::string &filePath)
         status_code = 201;
         std::string response = buildPlainResponse();
         contentLength = response.size();
+        contentType = "text/html";
         serveHeader();
         wbuff.insert(wbuff.end(), response.begin(), response.end());
         return ;
