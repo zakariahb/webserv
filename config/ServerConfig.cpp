@@ -1,7 +1,7 @@
 #include "../webserv.hpp"
 
 ServerConfig::ServerConfig()
-    : autoindex(false), timeout(5), client_max_body_size(1024),
+    : autoindex(false), timeout(20), client_max_body_size(1024),
       root_set(false), autoindex_set(false), timeout_set(false), client_max_body_size_set(false), _session_manager()
 {}
 

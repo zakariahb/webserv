@@ -4,21 +4,22 @@
 
 ## Description
 
-`webserv` is a small HTTP server written in C++98. The goal of the project is to understand how a real web server works by building the main parts manually: configuration parsing, socket setup, event polling, HTTP request parsing, response generation, static file serving, CGI execution, uploads, redirects, and error handling.
+`webserv` is a small HTTP 1.0 server written in C++98. The goal of the project is to understand how a real web server works by building the main parts manually: configuration parsing, socket setup, event polling, HTTP request parsing, response generation, static file serving, CGI execution, uploads, redirects, and error handling.
 
 This project uses `poll()` to manage multiple clients without creating one process per connection. The server reads one or more `server` blocks from a configuration file, opens the requested listening sockets, matches requests to the right location, and returns the correct response according to the configured rules.
 
 From the current codebase and `default.conf`, the project includes:
 
-- multiple virtual servers and listening ports
-- `GET`, `POST`, and `DELETE` handling
-- static file serving with MIME type detection
-- directory listing with `autoindex`
-- custom error pages
-- file upload endpoints
-- HTTP redirects
-- CGI execution for Python and PHP
-- simple cookie/session support
+- multiple virtual servers and listening ports.
+- `GET`, `POST`, and `DELETE` handling.
+- static file serving with MIME type detection.
+- directory listing with `autoindex`.
+- custom error pages.
+- file upload endpoints.
+- HTTP redirects.
+- CGI execution for Python and PHP.
+- simple cookie/session support.
+- Client timeout when there is no action x seconds ago.
 
 ## Project Structure
 
@@ -157,7 +158,6 @@ Classic references related to HTTP servers and CGI:
 - RFC 3875: The Common Gateway Interface (CGI) Version 1.1
 - Nginx documentation: configuration, location matching, redirects, and error pages
 - MDN Web Docs: HTTP methods, status codes, headers, MIME types, and cookies
-<!-- - Beej's Guide to Network Programming: sockets, binding, listening, and polling -->
 - `man 2 socket`, `man 2 bind`, `man 2 listen`, `man 2 accept`, `man 2 poll`, `man 2 recv`, `man 2 send`
 
 AI usage in this repository for this delivery:
@@ -168,6 +168,7 @@ AI usage in this repository for this delivery:
 
 ## Notes
 
+- This project 
 - Some example routes depend on local binaries such as `/usr/bin/python3` and `/usr/bin/php-cgi`, as configured in `default.conf`.
 - The project contains several example websites and test assets inside `www/`.
 - If you change ports, roots, CGI paths, or upload paths, update your configuration file before running the server.

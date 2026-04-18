@@ -199,6 +199,8 @@ const Response& Client::getRes() const {
 }
 
 bool Client::shouldTimeout() const {
+    if (req.isComplete() || req.hasFailed())
+        return false;
     std::time_t now = std::time(NULL);
     double diff = std::difftime(now, _lastInteraction);
     return diff > static_cast<double>(ctx.getConfig()->getTimeout());
