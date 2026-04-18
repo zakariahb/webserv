@@ -764,11 +764,12 @@ void fill_map(std::string &line, std::map<std::string, std::string> &map) {
 
 void    already_exist(std::string &path){
 
-    if (path.find('.') == std::string::npos)
-        path += getName();
+    size_t pos = path.rfind('.');
+    if (pos == std::string::npos)
+        path += '_' + getName();
     else{
-        std::string new_path = path.substr(0, path.find('.')) + '_' + getName() + path.substr(path.find('.')
-        , path.length() - path.find('.'));
+        std::string new_path = path.substr(0, pos) + '_' + getName() + path.substr(pos
+        , path.length() - pos);
         path = new_path;
         
     }
