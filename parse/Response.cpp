@@ -729,15 +729,6 @@ std::string trimBothEndsMulti(const std::string &str) {
         end--;
     return str.substr(start, end - start);
 }
-
-void printMap(const std::map<std::string, std::string> &map)
-{
-    for (std::map<std::string, std::string>::const_iterator pair = map.begin(); pair != map.end(); ++pair)
-    {
-        std::cout << pair->first << " : " << pair->second << std::endl;
-    }
-}
-
 std::string getName() {
     time_t timestamp = time(NULL);
     struct tm datetime = *localtime(&timestamp);
@@ -771,6 +762,17 @@ void fill_map(std::string &line, std::map<std::string, std::string> &map) {
 }
 
 
+void    already_exist(std::string &path){
+
+    if (path.find('.') == std::string::npos)
+        path += getName();
+    else{
+        std::string new_path = path.substr(0, path.find('.')) + '_' + getName() + path.substr(path.find('.')
+        , path.length() - path.find('.'));
+        path = new_path;
+        
+    }
+}
 int execute_stream(std::map<std::string, std::string> &map, std::ifstream &body,
                    const std::string &start_boundary,
                    ClientContext &ctx)
@@ -778,32 +780,29 @@ int execute_stream(std::map<std::string, std::string> &map, std::ifstream &body,
     std::string path = ctx.getLocation()->getUploadPath();
     bool is_file = map.find("filename") != map.end();
 
+    struct stat s;
+    
     std::ofstream outfile;
     if (is_file) {
         std::string fullPath = path + "/" + map["filename"];
+        if (!stat(fullPath.c_str(), &s))
+            already_exist(fullPath);
         outfile.open(fullPath.c_str(), std::ios::out | std::ios::binary);
         if (!outfile.is_open()) return 1;
     }
-
     const size_t CHUNK = 4096;
-
     std::string delim = "\r\n" + start_boundary;
-
     const size_t GUARD = delim.size() + 4;
-
     std::string window;
     std::string field_value;
-
     while (true) {
         char buf[CHUNK];
         body.read(buf, CHUNK);
         std::streamsize n = body.gcount();
         if (n > 0)
             window.append(buf, n);
-
         size_t pos = window.find(delim);
         if (pos != std::string::npos) {
-            // content ends BEFORE \r\n
             std::string content = window.substr(0, pos);
 
             if (is_file) {
@@ -813,78 +812,53 @@ int execute_stream(std::map<std::string, std::string> &map, std::ifstream &body,
                 field_value += content;
                 ctx.setInfo(std::make_pair(map["name"], field_value));
             }
-
-            // move past "\r\n--boundary"
             size_t i = pos + delim.size();
-
-            // check for end boundary "--"
             bool is_end = false;
             if (window.size() >= i + 2 && window.substr(i, 2) == "--") {
                 is_end = true;
                 i += 2;
             }
-
-            // skip trailing "\r\n"
             if (window.size() >= i + 2 && window.substr(i, 2) == "\r\n")
                 i += 2;
-
-            // remove everything up to next part
             window.erase(0, i);
-
             return is_end ? 2 : 0;
         }
-
-        // flush safe bytes
         if (window.size() > GUARD) {
             size_t safe = window.size() - GUARD;
-
-            // never flush if boundary could be inside safe zone
             size_t possible = window.find("\r\n--", safe > 4 ? safe - 4 : 0);
             if (possible != std::string::npos && possible < window.size())
                 safe = possible;
-
             outfile.write(window.data(), safe);
             window.erase(0, safe);
         }
-
         if (body.eof() && n == 0)
             break;
     }
-
     if (is_file)
         outfile.close();
-
     return 1;
 }
 
-int parce_multipart(std::ifstream &body, std::string &boundary, ClientContext &ctx) {
+int parse_multipart(std::ifstream &body, std::string &boundary, ClientContext &ctx) {
     std::string line;
     std::map<std::string, std::string> part_headers;
 
     std::string start_boundary = "--" + boundary;
-    // std::string end_boundary   = "--" + boundary + "--";
-
-    // skip the first boundary line
     if (!std::getline(body, line)) return 1;
-
     while (true) {
         part_headers.clear();
-
-        // read headers
         while (std::getline(body, line) && line != "\r" && !line.empty())
             fill_map(line, part_headers);
-
         int result = execute_stream(part_headers, body, start_boundary, ctx);
-
-        if (result == 2) return 0;
-        if (result == 1) return 1;
-
-        // do not consume anything here anymore
+        if (result == 2) 
+            return 0;
+        if (result == 1)
+            return 1;
     }
     return 0;
 }
 
-void parce_text(std::ifstream &body)
+void parse_text(std::ifstream &body)
 {
     std::string line;
     std::string value;
@@ -914,7 +888,7 @@ int get_boundary(std::string &content, std::string &boundary)
     return (0);
 }
 
-void parce_urlencoded(std::ifstream &body, ClientContext &ctx)
+void parse_urlencoded(std::ifstream &body, ClientContext &ctx)
 {
     std::string    line;
     while (std::getline(body, line , '&'))
@@ -937,7 +911,7 @@ void Response::servePost(std::string &filePath)
     
     std::string content = req.getHeader("content-type");
     if (content == "text/plain") {
-        parce_text(in);
+        parse_text(in);
         status_code = 200;
         std::string response = buildPlainResponse();
         contentLength = response.size();
@@ -947,7 +921,7 @@ void Response::servePost(std::string &filePath)
     }
     else if (content == "application/x-www-form-urlencoded")
     {
-        parce_urlencoded(in, ctx);
+        parse_urlencoded(in, ctx);
         status_code = 200;
         std::string response = buildPlainResponse();
         contentLength = response.size();
@@ -968,7 +942,7 @@ void Response::servePost(std::string &filePath)
             return ;
             
         }
-        parce_multipart(in, boundary, ctx);
+        parse_multipart(in, boundary, ctx);
         status_code = 201;
         std::string response = buildPlainResponse();
         contentLength = response.size();
