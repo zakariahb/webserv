@@ -1,13 +1,20 @@
 #include "../webserv.hpp"
 
-Client::Client(int fd, const std::vector<ServerConfig> &configs) 
-    : _clientFd(fd), _configs(configs), _status(REQUEST_INCOMPLETE), _isResponseReady(false)
+#include "../webserv.hpp"
+
+Client::Client(int fd, std::vector<ServerConfig> &configs)
+    : _clientFd(fd),
+      _configs(configs),
+      _status(REQUEST_INCOMPLETE),
+      _isResponseReady(false),
+      _lastInteraction(std::time(NULL)),
+      req(),
+      ctx(configs[0]),
+      res(req, ctx, _writeBuffer)
 {
 }
 
-Client::~Client()
-{
-}
+Client::~Client() {}
 
 int Client::getFd() const
 {
@@ -31,44 +38,92 @@ std::vector<char> &Client::getWriteBuffer()
 
 int Client::recvData()
 {
-    char buffer[4096];
+    char buffer[8192];
+
     int bytesRead = recv(_clientFd, buffer, sizeof(buffer), 0);
+
     if (bytesRead > 0)
     {
-        _readBuffer.insert(_readBuffer.end(), buffer, buffer + bytesRead);
-        _status = REQUEST_READY; 
+        _lastInteraction = std::time(NULL);
+        if (!req.isComplete() && !req.hasFailed())
+            req.feedData(buffer, bytesRead);
+
+        if (req.hasFailed())
+        {
+            res.serve();
+            return 0;
+        }
+
+        if (req.headersCompleted())
+        {
+            ctx.resolve(req);
+
+            if (!ctx.getLocation())
+                req.setError(404);
+            else if (ctx.getResolvedPath().empty())
+                req.setError(400);
+            else if (!ctx.getIsMethodAllowed())
+                req.setError(405);
+            else if (req.getMethod() == Method::POST_ && !ctx.getHasContentLength())
+                req.setError(411);
+            else if (req.getMethod() == Method::POST_ &&
+                     ctx.getContentLength() > ctx.getLocation()->getClientMaxBodySize())
+                req.setError(413);
+            else if (!res.validatePath())
+            {
+                req.setError(res.getStatusCode());
+                res.serve();
+            }
+            else
+            {
+                req.continueFeedingBody();
+            }
+        }
+
+        if (req.isComplete() || req.hasFailed())
+        {
+            res.serve();
+            return 0;
+        }
+
         return bytesRead;
     }
-    else if (bytesRead == 0)
-        return 0;
-    else
-    {
-        if (errno == EAGAIN || errno == EWOULDBLOCK)
-            return -2;
-        return -1;
-    }
+    if (bytesRead == 0)
+        return -1; // client disconnected
+
+    return -1; // error or unexpected case (NO errno allowed)
 }
 
 int Client::sendData()
 {
-    if (_writeBuffer.empty()) return 0;
-    int bytesSent = send(_clientFd, &_writeBuffer[0], _writeBuffer.size(), 0);
+    if (_writeBuffer.empty() && res.hasFilePending())
+        res.streamNextChunk();
+
+    if (_writeBuffer.empty())
+        return 0;
+
+    size_t chunk = std::min(_writeBuffer.size(), (size_t)8192);
+
+    int bytesSent = send(_clientFd, &_writeBuffer[0], chunk, 0);
+
     if (bytesSent > 0)
     {
-        _writeBuffer.erase(_writeBuffer.begin(), _writeBuffer.begin() + bytesSent);
-        if (_writeBuffer.empty() && _status == REQUEST_DONE)
+        _writeBuffer.erase(_writeBuffer.begin(),
+                           _writeBuffer.begin() + bytesSent);
+
+        if (_writeBuffer.empty() && !res.hasFilePending() &&
+            _status == REQUEST_DONE)
         {
-             _isResponseReady = false;
-             _status = REQUEST_INCOMPLETE;
+            _isResponseReady = false;
+            _status = REQUEST_INCOMPLETE;
         }
+
         return bytesSent;
     }
-    else if (bytesSent < 0)
-    {
-        if (errno == EAGAIN || errno == EWOULDBLOCK)
-            return 0;
+
+    if (bytesSent < 0)
         return -1;
-    }
+
     return 0;
 }
 
@@ -94,11 +149,17 @@ void Client::addToWriteBuffer(const char *data, size_t size)
 
 void Client::processRequest()
 {
-    if (_status != REQUEST_READY) return;
+    if (_status != REQUEST_READY)
+        return;
 
     _status = REQUEST_PROCESSING;
 
-    std::string response = "HTTP/1.1 200 OK\r\nContent-Length: 13\r\n\r\nHello World!\n";
+    std::string response =
+        "HTTP/1.1 200 OK\r\n"
+        "Content-Length: 13\r\n"
+        "\r\n"
+        "Hello World!\n";
+
     addToWriteBuffer(response);
 
     _isResponseReady = true;
@@ -125,4 +186,22 @@ void Client::setStatus(RequestStatus s)
 const ServerConfig &Client::getConfig() const
 {
     return _configs[0];
+}
+
+ServerConfig &Client::getConfig()
+{
+    std::cout  << GREEN "server manager address " << &_configs[0].getSessionManager() << std::endl;
+    return _configs[0];
+}
+
+const Response& Client::getRes() const {
+    return res;
+}
+
+bool Client::shouldTimeout() const {
+    if (req.isComplete() || req.hasFailed())
+        return false;
+    std::time_t now = std::time(NULL);
+    double diff = std::difftime(now, _lastInteraction);
+    return diff > static_cast<double>(ctx.getConfig()->getTimeout());
 }

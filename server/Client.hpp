@@ -12,9 +12,13 @@ private:
     std::vector<char> _writeBuffer;
     RequestStatus _status;
     bool _isResponseReady;
+    std::time_t _lastInteraction;
+    Request req;
+    ClientContext ctx;
+    Response res;
 
 public:
-    Client(int fd, const std::vector<ServerConfig> &configs);
+    Client(int fd, std::vector<ServerConfig> &configs);
     ~Client();
 
     int getFd() const;
@@ -30,13 +34,18 @@ public:
     
     void addToWriteBuffer(const std::string &data);
     void addToWriteBuffer(const char *data, size_t size);
-    
+
     void processRequest();
     bool isResponseReady() const;
+
+    bool shouldTimeout() const;
     RequestStatus getStatus() const;
     void setStatus(RequestStatus s);
 
     const ServerConfig &getConfig() const;
+    ServerConfig &getConfig();
+
+    const Response& getRes() const;
 };
 
 #endif

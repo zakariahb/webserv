@@ -1,8 +1,8 @@
 #include "../webserv.hpp"
 
 ServerConfig::ServerConfig()
-    : autoindex(false), timeout(5), client_max_body_size(1024),
-      root_set(false), autoindex_set(false), timeout_set(false), client_max_body_size_set(false)
+    : autoindex(false), timeout(20), client_max_body_size(1024),
+      root_set(false), autoindex_set(false), timeout_set(false), client_max_body_size_set(false), _session_manager()
 {}
 
 ServerConfig::~ServerConfig() {}
@@ -13,9 +13,10 @@ std::vector<std::string> ServerConfig::getIndex() const { return index; }
 bool ServerConfig::getAutoindex() const { return autoindex; }
 int ServerConfig::getTimeout() const { return timeout; }
 size_t ServerConfig::getClientMaxBodySize() const { return client_max_body_size; }
-std::map<int,std::string> ServerConfig::getErrorPages() const { return error_pages; }
+std::map<int, std::pair<bool, std::string> > ServerConfig::getErrorPages() const { return error_pages; }
+const std::map<int, std::pair<bool, std::string> >& ServerConfig::getErrorPages_() const { return error_pages; }
 std::vector<Location> ServerConfig::getLocations() const { return locations; }
-
+const std::vector<Location>& ServerConfig::getLocs() const { return locations; }
 void ServerConfig::addListen(const std::string &ip,int port)
 {
     std::pair<std::string,int> p(ip, port);
@@ -27,7 +28,7 @@ void ServerConfig::setIndex(const std::string &i) { index.push_back(i); }
 void ServerConfig::setAutoindex(bool a) { autoindex_set=true; autoindex=a; }
 void ServerConfig::setTimeout(int t) { timeout_set=true; timeout=t; }
 void ServerConfig::setClientMaxBodySize(size_t s) { client_max_body_size_set=true; client_max_body_size=s; }
-void ServerConfig::addErrorPage(int code,const std::string &path) { error_pages[code]=path; }
+void ServerConfig::addErrorPage(int code, std::pair<bool, std::string> path) { error_pages[code]=path; }
 void ServerConfig::addLocation(const Location &loc) { locations.push_back(loc); }
 
 void ServerConfig::applyInheritance()
@@ -57,10 +58,10 @@ void ServerConfig::print() const
     std::cout << GREEN << "Max Body Size:" << RESET << " " << CYAN << client_max_body_size << " bytes" << RESET << "\n";
     
     std::cout << GREEN << "Error Pages:" << RESET << "\n";
-    for (std::map<int,std::string>::const_iterator it = error_pages.begin(); it != error_pages.end(); ++it) {
-        std::cout << "  • " << YELLOW << it->first << RESET << " → ";
-        if (it->second.size() > 50) std::cout << BLUE << "[HARDCODED HTML]" << RESET << "\n";
-        else std::cout << CYAN << it->second << RESET << "\n";
+    for (std::map<int,std::pair<bool, std::string> >::const_iterator it = error_pages.begin(); it != error_pages.end(); ++it) {
+        std::cout << "  • " << YELLOW << it->first << RESET << " → " << (it->second.first == true ? "PATH " : "html ") ;
+        if (it->second.second.size() > 50) std::cout << BLUE << "[HARDCODED HTML]" << RESET << "\n";
+        else std::cout << CYAN << it->second.second << RESET << "\n";
     }
     
     std::cout << GREEN << "Locations (" << locations.size() << "):" << RESET << "\n";
@@ -69,4 +70,6 @@ void ServerConfig::print() const
     std::cout << MAGENTA << "════════════════════════════════════════════\n" << RESET;
 }
 
-
+SessionManager& ServerConfig::getSessionManager() {
+    return _session_manager;
+}

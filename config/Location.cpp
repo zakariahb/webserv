@@ -3,7 +3,8 @@
 Location::Location()
     : autoindex(false), upload_enabled(false), redirect(std::make_pair(0,"")),
       root_set(false), autoindex_set(false),
-      upload_set(false), upload_path_set(false), redirect_set(false)
+      upload_set(false), upload_path_set(false), redirect_set(false),
+      client_max_body_size(1024), client_max_body_size_set(false)
 {
 }
 
@@ -37,12 +38,13 @@ void Location::setUploadPath(const std::string &p) { if(upload_path_set) throw s
 void Location::setRedirect(int code, const std::string &url) { redirect_set=true; redirect.first=code; redirect.second=url; }
 void Location::addCgiExtension(const std::string &ext, const std::string &bin) { cgi_extensions[ext]=bin; }
 bool Location::hasCgiExtension(const std::string &ext) const { return cgi_extensions.find(ext)!=cgi_extensions.end(); }
-
+bool Location::isRedirect() const { return redirect_set; }
 void Location::inheritFromServer(const ServerConfig &server)
 {
     if(!root_set) root = server.getRoot();
     if(index.empty()) index = server.getIndex();
     if(!autoindex_set) autoindex = server.getAutoindex();
+    if(!client_max_body_size_set) client_max_body_size = server.getClientMaxBodySize();
     if(allowed_methods.empty())
     {
         allowed_methods.clear();
@@ -97,3 +99,7 @@ void Location::print() const
     std::cout << "  └─────────────────────────────────────────\n";
 }
 
+
+size_t Location::getClientMaxBodySize() const { return client_max_body_size; }
+
+void Location::setClientMaxBodySize(size_t s) { client_max_body_size_set=true; client_max_body_size=s; }
